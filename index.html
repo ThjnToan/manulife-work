@@ -590,6 +590,74 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px)
 .toast.err { background: #dc2626; color: #fff; }
 .toast.ok { background: #065f34; color: #fff; }
 
+/* ---------------- Project-Focused Hub ---------------- */
+.health-pill, .phase-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 700; border-radius: 999px;
+  padding: 2.5px 9px; white-space: nowrap; border: 1px solid var(--line);
+}
+.health-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.h-on_track { color: var(--green-ink); background: var(--green-soft); border-color: var(--green-line); }
+.h-at_risk { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-line); }
+.h-blocked { color: var(--red); background: var(--red-soft); border-color: var(--red-line); }
+.phase-pill { color: var(--ink-2); background: var(--surface-well); border-color: var(--line); font-weight: 600; }
+.phase-pill.ph-executing { color: var(--blue); background: var(--blue-soft); border-color: var(--blue-line); }
+.phase-pill.ph-wrapping { color: var(--violet); background: var(--violet-soft); border-color: var(--violet-line); }
+.phase-pill.ph-done { color: var(--green-ink); background: var(--green-soft); border-color: var(--green-line); }
+.phase-pill.ph-paused { color: var(--muted); background: var(--surface-2); }
+
+.rm-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.rm-chip {
+  display: flex; flex-direction: column; gap: 4px; text-align: left;
+  padding: 11px 13px; border-radius: var(--r-md); cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line);
+  border-top: 3px solid var(--green); box-shadow: var(--shadow-xs);
+  transition: transform .13s ease, box-shadow .13s ease;
+}
+.rm-chip:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.rm-chip.today { border-top-color: var(--red); }
+.rm-chip.risk { border-top-color: var(--amber); }
+.rm-chip.past { border-top-color: var(--line-strong); opacity: .78; }
+.rm-chip-date { font-size: 11.2px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; display: flex; justify-content: space-between; gap: 6px; }
+.rm-chip-title { font-size: 13.2px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+.rm-chip-meta { font-size: 11.4px; color: var(--muted); }
+
+.proj-hero {
+  background: linear-gradient(135deg, light-dark(#eef8f3, rgba(0,167,88,.14)) 0%, var(--surface) 60%);
+  border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px 22px;
+  box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px;
+}
+.proj-crumb { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); border: 0; background: transparent; padding: 0; cursor: pointer; width: fit-content; }
+.proj-crumb:hover { color: var(--green-ink); }
+.proj-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+.proj-title { margin: 0; font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; }
+.proj-pills { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+.proj-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+.proj-status-box {
+  background: var(--surface); border: 1px solid var(--line); border-left: 3.5px solid var(--green);
+  border-radius: var(--r-sm); padding: 11px 14px; font-size: 13px; color: var(--ink-2); line-height: 1.5;
+}
+.proj-status-box b { color: var(--navy); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: 3px; }
+.proj-obj { font-size: 12.6px; color: var(--muted); margin: 0; }
+.proj-owner { font-size: 11.2px; font-weight: 600; color: var(--ink-2); background: var(--surface-well); border-radius: 6px; padding: 2px 8px; }
+
+.rm-list { display: flex; flex-direction: column; gap: 10px; }
+.rm-row {
+  display: grid; grid-template-columns: 240px minmax(0, 1fr) 110px; gap: 14px; align-items: center;
+  padding: 13px 16px; border-top: 1px solid var(--line-soft); transition: background .12s ease;
+}
+.rm-row:first-child { border-top: 0; }
+.rm-row:hover { background: var(--surface-2); }
+.rm-row-title { font-weight: 700; font-size: 13.4px; color: var(--navy); border: 0; background: transparent; padding: 0; text-align: left; cursor: pointer; display: block; }
+.rm-row-title:hover { color: var(--green-ink); }
+.rm-track { position: relative; height: 22px; background: var(--surface-well); border-radius: 999px; overflow: hidden; display: flex; align-items: center; padding: 0 3px; }
+.rm-bar { height: 14px; border-radius: 999px; background: var(--green); min-width: 14px; }
+.rm-bar.at_risk { background: var(--amber); }
+.rm-bar.blocked { background: var(--red); }
+.rm-bar.done { background: var(--green); opacity: .75; }
+.rm-today { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--red); z-index: 2; }
+@media (max-width: 780px) { .rm-row { grid-template-columns: 1fr; gap: 8px; } }
+
 /* ---------------- Responsive ---------------- */
 @media (max-width: 980px) {
   .app { display: block; }
@@ -730,17 +798,22 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px)
 
     <div class="tablist" id="mainTabs" role="tablist" aria-label="Khu vực bảng điều phối">
       <button type="button" class="tab-btn" role="tab" id="tab-overview" aria-selected="true" tabindex="0" data-tab="overview">
-        <svg class="ico" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-        <span>Tổng quan</span>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+        <span>Dự án</span>
+        <span class="tab-badge" id="badgeProjects">0</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" id="tab-roadmap" aria-selected="false" tabindex="-1" data-tab="roadmap">
+        <svg class="ico" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Lộ trình</span>
       </button>
       <button type="button" class="tab-btn" role="tab" id="tab-tasks" aria-selected="false" tabindex="-1" data-tab="tasks">
         <svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <span>Dự án &amp; Việc</span>
+        <span>Công việc</span>
         <span class="tab-badge" id="badgeTasks">0</span>
       </button>
       <button type="button" class="tab-btn" role="tab" id="tab-budget" aria-selected="false" tabindex="-1" data-tab="budget">
         <svg class="ico" viewBox="0 0 24 24"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
-        <span>Chi phí &amp; Ngân sách</span>
+        <span>Chi phí</span>
         <span class="tab-badge" id="badgeBudget">0</span>
       </button>
       <button type="button" class="tab-btn" role="tab" id="tab-gifts" aria-selected="false" tabindex="-1" data-tab="gifts">
@@ -756,6 +829,10 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px)
 
     <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
       <div class="panel-inner" id="overviewContent"></div>
+    </section>
+
+    <section role="tabpanel" id="panel-roadmap" aria-labelledby="tab-roadmap" hidden>
+      <div class="panel-inner" id="roadmapContent"></div>
     </section>
 
     <section role="tabpanel" id="panel-tasks" aria-labelledby="tab-tasks" hidden>
@@ -888,10 +965,33 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px)
     <div class="dlg-body">
       <input type="hidden" name="id" id="sId">
       <div class="form-grid">
-        <div class="field full"><label for="sName">Tên dự án / luồng <span aria-hidden="true">*</span></label><input id="sName" name="name" type="text" required autofocus placeholder="Ví dụ: Sự kiện Tháng 1"></div>
+        <div class="field full"><label for="sName">Tên dự án <span aria-hidden="true">*</span></label><input id="sName" name="name" type="text" required autofocus placeholder="Ví dụ: Sự kiện Tháng 1"></div>
+        <div class="field">
+          <label for="sPhase">Giai đoạn</label>
+          <select id="sPhase" name="phase">
+            <option value="">Tự suy luận</option>
+            <option value="planning">Lên kế hoạch</option>
+            <option value="preparing">Chuẩn bị</option>
+            <option value="executing">Đang triển khai</option>
+            <option value="wrapping">Nghiệm thu / TT</option>
+            <option value="done">Hoàn tất</option>
+            <option value="paused">Tạm dừng</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sHealth">Sức khoẻ dự án</label>
+          <select id="sHealth" name="health">
+            <option value="">Tự đánh giá theo hạn</option>
+            <option value="on_track">Đúng tiến độ</option>
+            <option value="at_risk">Có rủi ro</option>
+            <option value="blocked">Đang kẹt</option>
+          </select>
+        </div>
         <div class="field"><label for="sDate">Ngày sự kiện / mốc chính</label><input id="sDate" name="date" type="date"></div>
         <div class="field"><label for="sBudget">Ngân sách phân bổ (VND)</label><input id="sBudget" name="budget_allocated" type="number" min="0" step="1000" inputmode="numeric" placeholder="Ví dụ: 15000000"></div>
-        <div class="field full"><label for="sLine">Trạng thái hiện tại</label><textarea id="sLine" name="status_line" placeholder="Ví dụ: Đã chốt báo giá, chờ duyệt ngân sách…"></textarea></div>
+        <div class="field full"><label for="sOwner">Người phụ trách / đầu mối (tuỳ chọn)</label><input id="sOwner" name="owner" type="text" placeholder="Ví dụ: Phụ trách chính, đơn vị phối hợp"></div>
+        <div class="field full"><label for="sObjective">Mục tiêu / đầu ra kỳ vọng</label><input id="sObjective" name="objective" type="text" placeholder="Ví dụ: Hoàn tất sự kiện, thanh toán NCC đúng hạn"></div>
+        <div class="field full"><label for="sLine">Cập nhật trạng thái (đang ở đâu)</label><textarea id="sLine" name="status_line" placeholder="Ví dụ: Đã chốt báo giá, đang chờ duyệt ngân sách…"></textarea></div>
       </div>
       <div class="form-err" id="streamErr" hidden role="alert"></div>
     </div>
@@ -1253,6 +1353,10 @@ async function ghApiMutate(url, method, body) {
     let sid = slugify(name), base = sid, n = 2; while (d.streams.some(x => x.id === sid)) sid = base + "-" + (n++);
     const s = { id: sid, name, status_line: String(body.status_line || "").trim() };
     if (body.date) s.date = body.date;
+    if (body.phase) s.phase = body.phase;
+    if (body.health) s.health = body.health;
+    if (body.owner) s.owner = String(body.owner).trim();
+    if (body.objective) s.objective = String(body.objective).trim();
     if (body.budget_allocated !== null && body.budget_allocated !== undefined && body.budget_allocated !== "") s.budget_allocated = Math.max(0, Math.round(Number(body.budget_allocated)));
     d.streams.push(s); d.meta.updated = nowIso();
     await ghPutFile("work.json", JSON.stringify(d, null, 2) + "\n", "Add stream " + sid);
@@ -1264,6 +1368,8 @@ async function ghApiMutate(url, method, body) {
     if ("name" in body) s.name = String(body.name || "").trim();
     if ("date" in body) { if (body.date) s.date = body.date; else delete s.date; }
     if ("status_line" in body) s.status_line = String(body.status_line || "").trim();
+    ["phase", "health"].forEach(k => { if (k in body) { if (body[k]) s[k] = body[k]; else delete s[k]; } });
+    ["owner", "objective"].forEach(k => { if (k in body) s[k] = String(body[k] || "").trim(); });
     if ("budget_allocated" in body) { if (body.budget_allocated === null || body.budget_allocated === "") delete s.budget_allocated; else s.budget_allocated = Math.max(0, Math.round(Number(body.budget_allocated))); }
     d.meta.updated = nowIso();
     await ghPutFile("work.json", JSON.stringify(d, null, 2) + "\n", "Update stream " + sid);
@@ -1366,7 +1472,23 @@ const SVG = {
   box: '<svg class="ico" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>',
 };
 
-const ui = { tab: "overview", stream: "", qTask: "", status: "open", taskView: "stream", qBudget: "", bCat: "", bStatus: "", qGift: "" };
+const PHASE_VI = { planning: "Lên kế hoạch", preparing: "Chuẩn bị", executing: "Đang triển khai", wrapping: "Nghiệm thu / TT", done: "Hoàn tất", paused: "Tạm dừng" };
+const HEALTH_VI = { on_track: "Đúng tiến độ", at_risk: "Có rủi ro", blocked: "Đang kẹt" };
+const ui = { tab: "overview", stream: "", qTask: "", status: "open", taskView: "stream", projFilter: "all", projView: "cards", qBudget: "", bCat: "", bStatus: "", qGift: "" };
+function projectStats(s) {
+  const its = (STORE.work.items || []).filter(i => i.stream === s.id);
+  const act = its.filter(i => i.status !== "dropped");
+  const done = act.filter(i => i.status === "done").length;
+  const doing = act.filter(i => i.status === "doing").length;
+  const open = act.filter(i => i.status !== "done").length;
+  const over = act.filter(i => i.status !== "done" && deltaDays(i.due) !== null && deltaDays(i.due) < 0).length;
+  const pct = act.length ? Math.round(done / act.length * 100) : (s.phase === "done" ? 100 : 0);
+  const bSum = calcBudgetSummary(s.id);
+  const phase = s.phase || ((act.length > 0 && open === 0) ? "done" : (doing > 0 ? "executing" : (open > 0 ? "preparing" : "planning")));
+  const health = s.health || ((phase === "done") ? "on_track" : (over > 0 ? "at_risk" : "on_track"));
+  const moves = (STORE.gifts.movements || []).filter(m => m.stream === s.id);
+  return { its, act, done, doing, open, over, pct, bSum, phase, health, moves };
+}
 function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
 function todayStr() { const n = new Date(); return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0"); }
 function deltaDays(iso) { if (!iso) return null; const a = Date.parse(iso + "T00:00:00"), b = Date.parse(todayStr() + "T00:00:00"); return isNaN(a) ? null : Math.round((a - b) / 86400000); }
@@ -1505,6 +1627,7 @@ function renderChrome() {
   document.getElementById("rOver").textContent = overItems.length;
   document.getElementById("rDone").textContent = doneItems.length;
   document.getElementById("badgeTasks").textContent = openItems.length;
+  const bp = document.getElementById("badgeProjects"); if (bp) bp.textContent = streams.length;
   document.getElementById("badgeBudget").textContent = (STORE.budget.entries || []).filter(e => e.status !== "cancelled").length;
   document.getElementById("badgeGifts").textContent = (STORE.gifts.items || []).length;
 
@@ -1540,114 +1663,204 @@ function kpiCard(label, val, sub, icon, tone = "") {
 
 function renderOverview() {
   const streams = STORE.work.streams || [], items = STORE.work.items || [], map = sMap();
-  const scoped = ui.stream ? items.filter(i => i.stream === ui.stream) : items;
-  const openItems = scoped.filter(i => !CLOSED.includes(i.status));
-  const active = scoped.filter(i => i.status !== "dropped");
-  const doneCount = active.filter(i => i.status === "done").length;
-  const pctDone = active.length ? Math.round(doneCount / active.length * 100) : 0;
-  const overCount = openItems.filter(i => { const d = deltaDays(i.due); return d !== null && d < 0; }).length;
-  const soonCount = openItems.filter(i => { const d = deltaDays(i.due); return d !== null && d >= 0 && d <= 3; }).length;
-  const bSum = calcBudgetSummary(ui.stream);
-  const gItems = STORE.gifts.items || [], gUnits = gItems.reduce((s, x) => s + (Number(x.stock) || 0), 0);
+
+  // ---- SINGLE PROJECT WORKSPACE (drill-down) ----
+  if (ui.stream && map[ui.stream]) {
+    const s = map[ui.stream], st = projectStats(s), bSum = st.bSum;
+    const dd = s.date ? deltaDays(s.date) : null;
+    const dateBadge = s.date
+      ? '<span class="sdate' + (dd === 0 ? " today" : dd < 0 ? " past" : "") + '">' + esc(fmtShort(s.date) + (dd === 0 ? " · Hôm nay" : dd > 0 ? " · còn " + dd + " ngày" : dd !== null ? " · đã qua" : "")) + '</span>'
+      : '';
+    const gOut = st.moves.filter(m => m.type === "out").reduce((acc, m) => acc + (Number(m.qty) || 0), 0);
+    const gMap = {}; (STORE.gifts.items || []).forEach(g => { gMap[g.id] = g; });
+
+    const hero = '<section class="proj-hero">' +
+      '<button type="button" class="proj-crumb" data-back-portfolio="1">← Về danh mục tất cả dự án</button>' +
+      '<div class="proj-head"><div>' +
+      '<h2 class="proj-title">' + esc(s.name) + '</h2>' +
+      '<div class="proj-pills">' +
+      '<span class="health-pill h-' + esc(st.health) + '">' + esc(HEALTH_VI[st.health] || st.health) + '</span>' +
+      '<span class="phase-pill ph-' + esc(st.phase) + '">' + esc(PHASE_VI[st.phase] || st.phase) + '</span>' +
+      dateBadge +
+      (s.owner ? '<span class="proj-owner">Phụ trách: ' + esc(s.owner) + '</span>' : '') +
+      '</div></div>' +
+      (canEdit() ? '<div class="proj-actions">' +
+        '<button type="button" class="btn btn-sm" data-edit-stream="' + esc(s.id) + '">' + SVG.edit + '<span>Cập nhật dự án</span></button>' +
+        '<button type="button" class="btn btn-sm" data-action="new-expense">+ Khoản chi</button>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-action="new-task">+ Đầu mục việc</button></div>' : '') +
+      '</div>' +
+      (s.objective ? '<p class="proj-obj"><b>Mục tiêu:</b> ' + esc(s.objective) + '</p>' : '') +
+      '<div class="proj-status-box"><b>Cập nhật tiến độ hiện tại</b>' + esc(s.status_line || "Chưa có cập nhật tổng quan — bấm “Cập nhật dự án” để ghi nhanh đang ở bước nào.") + '</div>' +
+      '</section>';
+
+    const pkpis = '<section class="kpis kpis-4">' + [
+      kpiCard("Tiến độ dự án", st.pct + "%", st.done + "/" + st.act.length + " đầu mục hoàn tất", SVG.trend, "k-green"),
+      kpiCard("Đang mở", st.open, st.over ? (st.over + " quá hạn · " + st.doing + " đang làm") : (st.doing + " đang làm"), SVG.tasks, st.over ? "k-red" : ""),
+      kpiCard("Chi phí dự án", fmtCompactVND(bSum.actual), s.budget_allocated ? ("trên NS " + fmtCompactVND(s.budget_allocated)) : (bSum.count ? ("dự toán " + fmtCompactVND(bSum.planned)) : "chưa ghi chi phí"), SVG.wallet, "k-blue"),
+      kpiCard("Quà gắn dự án", gOut, st.moves.length + " giao dịch kho", SVG.gift, "k-violet"),
+    ].join("") + '</section>';
+
+    const openTasks = sortItems(st.its.filter(i => !CLOSED.includes(i.status)));
+    const taskCard = '<section class="card"><div class="card-head"><h2>Đầu mục cần xử lý (' + openTasks.length + ')</h2>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-goto-tab="tasks">Xem Kanban / đầy đủ →</button></div>' +
+      (openTasks.length
+        ? '<ul class="items" style="margin:0;">' + openTasks.slice(0, 12).map(it => renderTaskRow(it, s.name, false)).join("") + '</ul>'
+        : '<div class="empty" style="padding:20px;"><div class="empty-ico">' + SVG.check + '</div><p>Không còn việc đang mở trong dự án này.</p></div>') +
+      '</section>';
+
+    const expCard = '<section class="card"><div class="card-head"><h2>Chi phí dự án (' + bSum.entries.length + ')</h2>' +
+      (canEdit() ? '<button type="button" class="btn btn-sm" data-action="new-expense">+ Chi phí</button>' : '') + '</div>' +
+      (bSum.entries.length
+        ? '<div class="table-wrapper" tabindex="0" role="region" aria-label="Chi phí dự án"><table class="data-table"><thead><tr><th>Nội dung</th><th class="num">Thực chi</th><th>Trạng thái</th><th></th></tr></thead><tbody>' +
+          bSum.entries.map(e => '<tr><th>' + esc(e.title) + '</th><td class="num" data-label="Thực chi">' + fmtCompactVND(e.actual) + '</td><td data-label="Trạng thái"><span class="pill st-' + esc(e.status) + '">' + esc(EXP_STATUS_VI[e.status] || e.status) + '</span></td><td>' + (canEdit() ? '<button type="button" class="btn btn-ghost btn-sm" data-edit-exp="' + esc(e.id) + '">' + SVG.edit + '</button>' : '') + '</td></tr>').join("") +
+          '</tbody></table></div>'
+        : '<div class="empty" style="padding:18px;"><p>Chưa có khoản chi gắn với dự án này.</p></div>') +
+      '</section>';
+
+    const giftCard = '<section class="card"><div class="card-head"><h2>Quà tặng / ấn phẩm gắn dự án</h2><span class="hint">' + st.moves.length + ' lượt</span></div>' +
+      (st.moves.length
+        ? '<div class="table-wrapper" tabindex="0" role="region" aria-label="Quà gắn dự án"><table class="data-table"><thead><tr><th>Mặt hàng</th><th>Loại</th><th class="num">SL</th><th>Ngày</th></tr></thead><tbody>' +
+          st.moves.slice().reverse().map(m => '<tr><th>' + esc(gMap[m.gift_id]?.name || m.gift_id) + '</th><td data-label="Loại">' + esc(MOVE_TYPE_VI[m.type] || m.type) + '</td><td class="num" data-label="SL"><b>' + esc(m.qty) + '</b></td><td data-label="Ngày">' + esc(fmtShort(m.date)) + '</td></tr>').join("") +
+          '</tbody></table></div>'
+        : '<div class="empty" style="padding:16px;"><p>Chưa có lượt xuất/nhập quà cho dự án này.</p></div>') +
+      '</section>';
+
+    document.getElementById("overviewContent").innerHTML = hero + pkpis + '<div class="grid-2">' + taskCard + '<div style="display:flex;flex-direction:column;gap:14px;">' + expCard + giftCard + '</div></div>';
+    return;
+  }
+
+  // ---- PORTFOLIO OVERVIEW (Project-focused home!) ----
+  const pList = streams.map(s => ({ s, st: projectStats(s) }));
+  const activeProjs = pList.filter(p => p.st.phase !== "done" && p.st.phase !== "paused");
+  const riskProjs = pList.filter(p => p.st.phase !== "done" && (p.st.health !== "on_track" || p.st.over > 0));
+  const avgPct = activeProjs.length ? Math.round(activeProjs.reduce((a, p) => a + p.st.pct, 0) / activeProjs.length) : 0;
+  const upcoming = pList
+    .filter(p => p.s.date && deltaDays(p.s.date) >= 0 && p.st.phase !== "done")
+    .sort((a, b) => deltaDays(a.s.date) - deltaDays(b.s.date));
+  const nextEv = upcoming[0];
+  const bSum = calcBudgetSummary("");
+  const gUnits = (STORE.gifts.items || []).reduce((s, x) => s + (Number(x.stock) || 0), 0);
 
   const kpis = [
-    kpiCard("Việc đang mở", openItems.length, esc(ui.stream ? (map[ui.stream]?.name || "") : (streams.length + " luồng dự án")), SVG.tasks),
-    kpiCard("Quá hạn", overCount, "cần xử lý ưu tiên", SVG.alert, overCount > 0 ? "k-red" : ""),
-    kpiCard("Đến hạn ≤ 3 ngày", soonCount, "gồm hôm nay", SVG.clock, soonCount > 0 ? "k-amber" : ""),
-    kpiCard("Tiến độ chung", pctDone + "%", doneCount + "/" + active.length + " việc hoàn thành", SVG.trend, "k-green"),
-    kpiCard("Thực chi", fmtCompactVND(bSum.actual), bSum.total !== null ? "trên NS " + fmtCompactVND(bSum.total) : (bSum.count ? "dự toán " + fmtCompactVND(bSum.planned) : "chưa nhập chi phí"), SVG.wallet, "k-blue"),
-    kpiCard("Kho quà tồn", gUnits, gItems.length + " loại quà / ấn phẩm", SVG.gift, "k-violet"),
+    kpiCard("Dự án đang chạy", activeProjs.length, "trên tổng " + streams.length + " dự án", SVG.tasks),
+    kpiCard("Cần chú ý / Rủi ro", riskProjs.length, "có rủi ro, kẹt hoặc việc quá hạn", SVG.alert, riskProjs.length ? "k-red" : "k-green"),
+    kpiCard("Mốc gần nhất", nextEv ? fmtShort(nextEv.s.date) : "—", nextEv ? esc(nextEv.s.name) + " (còn " + deltaDays(nextEv.s.date) + "n)" : "không có mốc sắp tới", SVG.clock, "k-amber"),
+    kpiCard("Tiến độ TB dự án", avgPct + "%", "trung bình các dự án đang chạy", SVG.trend, "k-green"),
+    kpiCard("Chi phí danh mục", fmtCompactVND(bSum.actual), bSum.total !== null ? "trên NS " + fmtCompactVND(bSum.total) : (bSum.count ? "dự toán " + fmtCompactVND(bSum.planned) : "chưa nhập chi phí"), SVG.wallet, "k-blue"),
+    kpiCard("Kho quà tồn", gUnits, (STORE.gifts.items || []).length + " loại quà / ấn phẩm", SVG.gift, "k-violet"),
   ];
 
-  // Focus card
-  const focus = openItems.filter(i => { const d = deltaDays(i.due); return d !== null && d <= 3; })
-    .sort((a, b) => (deltaDays(a.due) - deltaDays(b.due)) || ((PRIO_ORDER[a.prio] ?? 9) - (PRIO_ORDER[b.prio] ?? 9))).slice(0, 10);
-  let focusCard = '<section class="card"><div class="card-head"><h2>Cần chú ý ngay <span class="hint">· quá hạn hoặc ≤ 3 ngày</span></h2>' +
-    (canEdit() ? '<button type="button" class="btn btn-sm" data-action="new-task">+ Thêm việc</button>' : '') + '</div>';
-  if (focus.length) {
-    focusCard += '<ul class="focus-list">' + focus.map(i => {
-      const d = deltaDays(i.due);
-      const cls = d < 0 ? "over" : (d === 0 ? "today" : "soon");
-      const lbl = d < 0 ? "Quá " + (-d) + "n" : (d === 0 ? "Hôm nay" : "Còn " + d + "n");
-      return '<li><span class="fbadge ' + cls + '">' + esc(lbl) + '</span>' +
-        '<button type="button" class="ftitle" data-edit-task="' + esc(i.id) + '">' + esc(i.title) + '</button>' +
-        '<span class="fstream-chip">' + esc(map[i.stream]?.name || i.stream) + '</span>' +
-        (canEdit() ? '<button type="button" class="btn btn-sm" data-done-task="' + esc(i.id) + '">' + SVG.check + '<span>Xong</span></button>' : '') + '</li>';
-    }).join("") + '</ul>';
+  // Upcoming milestone strip
+  const datedProjs = pList.filter(p => p.s.date).sort((a, b) => a.s.date.localeCompare(b.s.date));
+  const rmStrip = datedProjs.length
+    ? '<section class="card"><div class="card-head"><h2>Mốc sự kiện &amp; dự án theo thời gian</h2><button type="button" class="btn btn-ghost btn-sm" data-goto-tab="roadmap">Xem lộ trình đầy đủ →</button></div>' +
+      '<div class="card-body"><div class="rm-strip">' + datedProjs.map(({ s, st }) => {
+        const dd = deltaDays(s.date);
+        const cls = st.phase === "done" ? "past" : (dd === 0 ? "today" : (dd < 0 ? "past" : (st.health !== "on_track" ? "risk" : "")));
+        const dTxt = dd === 0 ? "Hôm nay" : (dd > 0 ? "Còn " + dd + " ngày" : "Đã qua " + (-dd) + "n");
+        return '<button type="button" class="rm-chip ' + cls + '" data-open-project="' + esc(s.id) + '">' +
+          '<span class="rm-chip-date"><span>' + esc(fmtShort(s.date)) + '</span><span>' + esc(dTxt) + '</span></span>' +
+          '<span class="rm-chip-title">' + esc(s.name) + '</span>' +
+          '<span class="rm-chip-meta">' + esc(PHASE_VI[st.phase]) + ' · ' + st.pct + '% xong</span></button>';
+      }).join("") + '</div></div></section>'
+    : '';
+
+  // Portfolio filter + view toggle
+  const filteredP = pList.filter(({ st }) => {
+    if (ui.projFilter === "risk") return st.phase !== "done" && (st.health !== "on_track" || st.over > 0);
+    if (ui.projFilter === "active") return st.phase !== "done" && st.phase !== "paused";
+    if (ui.projFilter === "done") return st.phase === "done";
+    return true;
+  });
+
+  const pToolbar = '<div class="toolbar">' +
+    '<div class="seg" id="projFilterSeg" role="group" aria-label="Lọc dự án">' +
+    [["all", "Tất cả (" + pList.length + ")"], ["active", "Đang chạy (" + activeProjs.length + ")"], ["risk", "Rủi ro (" + riskProjs.length + ")"], ["done", "Hoàn tất (" + pList.filter(p => p.st.phase === "done").length + ")"]]
+      .map(([k, lbl]) => '<button type="button" data-pfilter="' + k + '"' + (ui.projFilter === k ? ' class="on"' : "") + '>' + esc(lbl) + '</button>').join("") +
+    '</div>' +
+    '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
+    '<div class="seg" id="projViewSeg" role="group" aria-label="Chế độ xem dự án">' +
+    '<button type="button" data-pview="cards"' + (ui.projView === "cards" ? ' class="on"' : "") + '>Thẻ</button>' +
+    '<button type="button" data-pview="table"' + (ui.projView === "table" ? ' class="on"' : "") + '>Bảng</button></div>' +
+    (canEdit() ? '<button type="button" class="btn btn-primary btn-sm" data-action="new-stream">+ Dự án mới</button>' : '') +
+    '</div></div>';
+
+  let portfolioBody = "";
+  if (ui.projView === "table") {
+    portfolioBody = '<section class="card"><div class="table-wrapper" tabindex="0" role="region" aria-label="Danh mục dự án"><table class="data-table">' +
+      '<thead><tr><th>Dự án</th><th>Giai đoạn</th><th>Sức khoẻ</th><th>Mốc</th><th class="num">Tiến độ</th><th class="num">Chi phí / NS</th><th>Cập nhật mới nhất</th><th></th></tr></thead><tbody>' +
+      filteredP.map(({ s, st }) => '<tr>' +
+        '<th><button type="button" class="rm-row-title" data-open-project="' + esc(s.id) + '">' + esc(s.name) + '</button></th>' +
+        '<td data-label="Giai đoạn"><span class="phase-pill ph-' + esc(st.phase) + '">' + esc(PHASE_VI[st.phase]) + '</span></td>' +
+        '<td data-label="Sức khoẻ"><span class="health-pill h-' + esc(st.health) + '">' + esc(HEALTH_VI[st.health]) + '</span></td>' +
+        '<td data-label="Mốc">' + esc(s.date ? fmtShort(s.date) : "—") + '</td>' +
+        '<td class="num" data-label="Tiến độ"><b>' + st.pct + '%</b> <span style="color:var(--muted);font-size:11px;">(' + st.done + '/' + st.act.length + ')</span></td>' +
+        '<td class="num" data-label="Chi phí / NS">' + fmtCompactVND(st.bSum.actual) + (s.budget_allocated ? ' / ' + fmtCompactVND(s.budget_allocated) : '') + '</td>' +
+        '<td data-label="Cập nhật" style="max-width:260px;font-size:12px;color:var(--muted);">' + esc(s.status_line || "—") + '</td>' +
+        '<td data-label=""><button type="button" class="btn btn-sm" data-open-project="' + esc(s.id) + '">Mở →</button></td></tr>').join("") +
+      '</tbody></table></div></section>';
   } else {
-    focusCard += '<div class="empty"><div class="empty-ico">' + SVG.check + '</div><p>Không có việc nào quá hạn hoặc đến hạn trong 3 ngày tới.</p></div>';
-  }
-  focusCard += '</section>';
-
-  // Donut Ring Status Viz
-  const cDone = scoped.filter(i => i.status === "done").length;
-  const cDoing = scoped.filter(i => i.status === "doing").length;
-  const cWait = scoped.filter(i => i.status === "waiting").length;
-  const cTodo = scoped.filter(i => i.status === "todo").length;
-  const tot = Math.max(1, cDone + cDoing + cWait + cTodo);
-  const R = 44, C = 2 * Math.PI * R;
-  const segs = [
-    { lbl: "Xong", val: cDone, col: "#00A758" },
-    { lbl: "Đang làm", val: cDoing, col: "#2563eb" },
-    { lbl: "Chờ", val: cWait, col: "#d97706" },
-    { lbl: "Cần làm", val: cTodo, col: "#94a3b8" },
-  ];
-  let offset = 0;
-  const circles = segs.filter(s => s.val > 0).map(s => {
-    const dash = (s.val / tot) * C;
-    const html = '<circle cx="56" cy="56" r="' + R + '" fill="none" stroke="' + s.col + '" stroke-width="14" stroke-dasharray="' + dash.toFixed(2) + ' ' + C.toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '"/>';
-    offset += dash; return html;
-  }).join("");
-  const statusCard = '<section class="card"><div class="card-head"><h2>Phân bổ trạng thái</h2><span class="hint">' + (cDone + cDoing + cWait + cTodo) + ' việc hoạt động</span></div>' +
-    '<div class="card-body"><div class="status-viz">' +
-    '<div class="ring-wrap"><svg viewBox="0 0 112 112" aria-label="Tiến độ hoàn thành ' + pctDone + '%"><circle cx="56" cy="56" r="' + R + '" fill="none" stroke="var(--surface-well)" stroke-width="14"/>' + circles + '</svg>' +
-    '<div class="ring-center"><b>' + pctDone + '%</b><span>hoàn thành</span></div></div>' +
-    '<div class="viz-legend">' + segs.map(s => '<div class="vl-row"><span class="vl-dot" style="background:' + s.col + '"></span><span class="vl-lbl">' + s.lbl + '</span><span class="vl-val">' + s.val + '</span><span class="vl-pct">' + Math.round(s.val / tot * 100) + '%</span></div>').join("") + '</div>' +
-    '</div></div></section>';
-
-  // Budget chart
-  const bRows = streams.map(s => { const sb = calcBudgetSummary(s.id); return { name: s.name, planned: sb.planned, actual: sb.actual, alloc: s.budget_allocated || 0 }; }).filter(r => r.planned > 0 || r.actual > 0 || r.alloc > 0);
-  const maxB = Math.max(1, ...bRows.map(r => Math.max(r.planned, r.actual, r.alloc)));
-  const budgetCard = '<section class="card"><div class="card-head"><h2>Chi phí theo dự án</h2><span class="hint">Dự toán vs Thực chi</span></div><div class="card-body">' +
-    (bRows.length
-      ? '<div class="hbar-list">' + bRows.map(r => {
-          const isOver = (r.alloc > 0 && r.actual > r.alloc) || (r.planned > 0 && r.actual > r.planned);
-          return '<div class="hbar-row"><span class="hbar-lbl" title="' + esc(r.name) + '">' + esc(r.name) + '</span>' +
-            '<div class="hbar-track"><div class="hbar-fill plan" style="width:' + Math.min(100, r.planned / maxB * 100) + '%"></div>' +
-            '<div class="hbar-fill act' + (isOver ? " over" : "") + '" style="width:' + Math.min(100, r.actual / maxB * 100) + '%"></div></div>' +
-            '<span class="hbar-val">' + fmtCompactVND(r.actual) + '</span></div>';
-        }).join("") + '</div>'
-      : '<div class="empty" style="padding:14px 8px;"><div class="empty-ico">' + SVG.wallet + '</div><p>Chưa có số liệu chi phí. Bấm <b>Chi phí</b> hoặc gửi thông tin thô cho trợ lý để nạp vào <code>budget.json</code>.</p></div>') +
-    '</div></section>';
-
-  // Project progress grid
-  const visStreams = ui.stream ? streams.filter(s => s.id === ui.stream) : streams;
-  const streamGrid = '<section><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">' +
-    '<h2 style="margin:0;font-size:16px;color:var(--navy);letter-spacing:-0.015em;">Tiến độ từng dự án / luồng</h2>' +
-    (canEdit() ? '<button type="button" class="btn btn-sm" data-action="new-stream">+ Thêm dự án</button>' : '') +
-    '</div><div class="grid-streams">' + visStreams.map(s => {
-      const its = items.filter(i => i.stream === s.id), act = its.filter(i => i.status !== "dropped");
-      const done = act.filter(i => i.status === "done").length, open = act.filter(i => i.status !== "done").length;
-      const over = act.filter(i => i.status !== "done" && deltaDays(i.due) !== null && deltaDays(i.due) < 0).length;
-      const pct = act.length ? Math.round(done / act.length * 100) : 0;
+    portfolioBody = '<div class="grid-streams">' + filteredP.map(({ s, st }) => {
       let dBadge = "";
       if (s.date) {
         const dd = deltaDays(s.date), cls = dd === 0 ? " today" : (dd < 0 ? " past" : "");
         const dTxt = dd === 0 ? fmtShort(s.date) + " · Hôm nay" : (dd > 0 ? fmtShort(s.date) + " · còn " + dd + "n" : fmtShort(s.date));
         dBadge = '<span class="sdate' + cls + '">' + esc(dTxt) + '</span>';
       }
-      const sb = calcBudgetSummary(s.id);
-      const bLine = (s.budget_allocated || sb.planned || sb.actual)
-        ? '<div class="scard-budget"><span>Chi phí</span><b>' + fmtCompactVND(sb.actual) + (s.budget_allocated ? ' / ' + fmtCompactVND(s.budget_allocated) : '') + '</b></div>' : '';
-      return '<article class="scard"><div class="scard-top"><button type="button" class="scard-name" data-open-stream="' + esc(s.id) + '">' + esc(s.name) + '</button>' + dBadge + '</div>' +
-        '<p class="scard-line' + (s.status_line ? "" : " empty-line") + '">' + esc(s.status_line || "Chưa ghi trạng thái tóm tắt") + '</p>' +
-        '<div class="progress' + (over > 0 ? " danger" : "") + '"><i style="width:' + pct + '%"></i></div>' +
-        '<div class="scard-meta"><span>' + open + ' mở · ' + done + ' xong' + (over ? ' · <b style="color:var(--red)">' + over + ' quá hạn</b>' : '') + '</span><span>' + pct + '%</span></div>' +
-        bLine + '<div class="scard-foot"><button type="button" class="btn btn-sm" data-open-stream="' + esc(s.id) + '">Xem việc</button>' +
+      return '<article class="scard">' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+        '<span class="health-pill h-' + esc(st.health) + '">' + esc(HEALTH_VI[st.health]) + '</span>' +
+        '<span class="phase-pill ph-' + esc(st.phase) + '">' + esc(PHASE_VI[st.phase]) + '</span>' +
+        (dBadge ? '<span style="margin-left:auto;">' + dBadge + '</span>' : '') + '</div>' +
+        '<button type="button" class="scard-name" style="font-size:15.5px;" data-open-project="' + esc(s.id) + '">' + esc(s.name) + '</button>' +
+        '<p class="scard-line' + (s.status_line ? "" : " empty-line") + '">' + esc(s.status_line || (s.objective || "Chưa ghi cập nhật tổng quan")) + '</p>' +
+        '<div class="progress' + (st.health === "blocked" ? " danger" : st.health === "at_risk" ? " warn" : "") + '"><i style="width:' + st.pct + '%"></i></div>' +
+        '<div class="scard-meta"><span>' + st.open + ' mở · ' + st.done + ' xong' + (st.over ? ' · <b style="color:var(--red)">' + st.over + ' quá hạn</b>' : '') + '</span><b>' + st.pct + '%</b></div>' +
+        ((s.budget_allocated || st.bSum.actual || st.bSum.planned) ? '<div class="scard-budget"><span>Chi phí</span><b>' + fmtCompactVND(st.bSum.actual) + (s.budget_allocated ? ' / NS ' + fmtCompactVND(s.budget_allocated) : '') + '</b></div>' : '') +
+        '<div class="scard-foot"><button type="button" class="btn btn-primary btn-sm" data-open-project="' + esc(s.id) + '">Mở dự án →</button>' +
         (canEdit() ? '<button type="button" class="btn btn-ghost btn-sm" data-edit-stream="' + esc(s.id) + '">Cập nhật</button>' : '') + '</div></article>';
-    }).join("") + '</div></section>';
+    }).join("") + '</div>';
+  }
 
-  document.getElementById("overviewContent").innerHTML = '<section class="kpis">' + kpis.join("") + '</section>' + focusCard + '<div class="grid-2">' + statusCard + budgetCard + '</div>' + streamGrid;
+  document.getElementById("overviewContent").innerHTML = '<section class="kpis">' + kpis.join("") + '</section>' + rmStrip + pToolbar + portfolioBody;
+}
+
+function renderRoadmap() {
+  const streams = STORE.work.streams || [];
+  const pList = streams.map(s => ({ s, st: projectStats(s) }));
+  const dated = pList.filter(p => p.s.date).sort((a, b) => a.s.date.localeCompare(b.s.date));
+  const undated = pList.filter(p => !p.s.date);
+
+  let html = '<section class="card"><div class="card-head"><h2>Lộ trình các dự án có mốc thời gian</h2><span class="hint">tương đối so với hôm nay · bấm để mở Project Hub</span></div>';
+  if (dated.length) {
+    const deltas = dated.map(p => deltaDays(p.s.date));
+    const minD = Math.min(-3, ...deltas), maxD = Math.max(14, ...deltas), span = Math.max(1, maxD - minD);
+    const todayPct = ((0 - minD) / span) * 100;
+    html += '<div class="rm-list">' + dated.map(({ s, st }) => {
+      const dd = deltaDays(s.date);
+      const endPct = Math.max(4, Math.min(100, ((dd - minD) / span) * 100));
+      const dTxt = dd === 0 ? "Hôm nay" : (dd > 0 ? "Còn " + dd + " ngày" : "Đã qua " + (-dd) + " ngày");
+      return '<div class="rm-row"><div><button type="button" class="rm-row-title" data-open-project="' + esc(s.id) + '">' + esc(s.name) + '</button>' +
+        '<div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;"><span class="health-pill h-' + esc(st.health) + '">' + esc(HEALTH_VI[st.health]) + '</span><span class="phase-pill ph-' + esc(st.phase) + '">' + esc(PHASE_VI[st.phase]) + '</span></div></div>' +
+        '<div class="rm-track" title="Mốc ' + esc(fmtLong(s.date)) + ' · ' + st.pct + '% hoàn thành"><span class="rm-today" style="left:' + todayPct.toFixed(1) + '%;"></span>' +
+        '<div class="rm-bar ' + esc(st.phase === "done" ? "done" : st.health) + '" style="width:' + endPct.toFixed(1) + '%;"></div></div>' +
+        '<div style="text-align:right;"><b style="font-variant-numeric:tabular-nums;">' + esc(fmtShort(s.date)) + '</b><div style="font-size:11.5px;color:var(--muted);">' + esc(dTxt) + '</div></div></div>';
+    }).join("") + '</div>';
+  } else {
+    html += '<div class="empty"><p>Chưa có dự án nào gắn ngày mốc.</p></div>';
+  }
+  html += '</section>';
+
+  if (undated.length) {
+    html += '<section class="card"><div class="card-head"><h2>Mảng vận hành thường xuyên (không có mốc cố định)</h2><span class="hint">' + undated.length + ' mảng</span></div>' +
+      '<div class="card-body"><div class="grid-streams">' + undated.map(({ s, st }) =>
+        '<article class="scard"><div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="health-pill h-' + esc(st.health) + '">' + esc(HEALTH_VI[st.health]) + '</span><span class="phase-pill ph-' + esc(st.phase) + '">' + esc(PHASE_VI[st.phase]) + '</span></div>' +
+        '<button type="button" class="scard-name" data-open-project="' + esc(s.id) + '">' + esc(s.name) + '</button>' +
+        '<div class="progress"><i style="width:' + st.pct + '%"></i></div>' +
+        '<div class="scard-meta"><span>' + st.open + ' mở · ' + st.done + ' xong</span><b>' + st.pct + '%</b></div></article>'
+      ).join("") + '</div></div></section>';
+  }
+  document.getElementById("roadmapContent").innerHTML = html;
 }
 
 function taskMatches(it, streamName) {
@@ -1868,7 +2081,7 @@ function renderAudit() {
   document.getElementById("auditContent").innerHTML = html + '</section>';
 }
 
-function renderAll() { renderChrome(); renderOverview(); renderTasks(); renderBudget(); renderGifts(); renderAudit(); }
+function renderAll() { renderChrome(); renderOverview(); renderRoadmap(); renderTasks(); renderBudget(); renderGifts(); renderAudit(); }
 
 // ---------------- Tabs ----------------
 const tabButtons = Array.from(document.querySelectorAll('[role="tab"]'));
@@ -1924,8 +2137,12 @@ function openStreamModal(id = "") {
   document.getElementById("streamDlgTitle").textContent = s ? "Cập nhật dự án / luồng" : "Thêm dự án / luồng";
   document.getElementById("sId").value = s ? s.id : "";
   document.getElementById("sName").value = s ? s.name : "";
+  document.getElementById("sPhase").value = s?.phase || "";
+  document.getElementById("sHealth").value = s?.health || "";
   document.getElementById("sDate").value = s?.date || "";
   document.getElementById("sBudget").value = s?.budget_allocated ?? "";
+  document.getElementById("sOwner").value = s?.owner || "";
+  document.getElementById("sObjective").value = s?.objective || "";
   document.getElementById("sLine").value = s?.status_line || "";
   document.getElementById("streamErr").hidden = true;
   document.getElementById("streamDialog").showModal();
@@ -2033,7 +2250,16 @@ document.getElementById("streamForm").addEventListener("submit", async e => {
   try {
     await apiFetch(id ? "/api/streams/" + encodeURIComponent(id) : "/api/streams", {
       method: id ? "PATCH" : "POST",
-      body: JSON.stringify({ name, date: document.getElementById("sDate").value || null, budget_allocated: ba === "" ? null : Number(ba), status_line: document.getElementById("sLine").value.trim() }),
+      body: JSON.stringify({
+        name,
+        phase: document.getElementById("sPhase").value,
+        health: document.getElementById("sHealth").value,
+        date: document.getElementById("sDate").value || null,
+        budget_allocated: ba === "" ? null : Number(ba),
+        owner: document.getElementById("sOwner").value.trim(),
+        objective: document.getElementById("sObjective").value.trim(),
+        status_line: document.getElementById("sLine").value.trim(),
+      }),
     });
     document.getElementById("streamDialog").close(); toast(id ? "Đã cập nhật dự án" : "Đã thêm dự án mới");
   } catch (err) { errEl.textContent = err.message; errEl.hidden = false; }
@@ -2122,8 +2348,13 @@ document.addEventListener("click", async e => {
     else if (a === "new-gift") openGiftModal();
     return;
   }
-  const ni = e.target.closest(".navitem"); if (ni) { ui.stream = ni.dataset.stream; renderAll(); return; }
-  const openSt = e.target.closest("[data-open-stream]"); if (openSt) { ui.stream = openSt.dataset.openStream; selectTab("tasks"); renderAll(); return; }
+  const ni = e.target.closest(".navitem"); if (ni) { ui.stream = ni.dataset.stream; selectTab("overview"); renderAll(); return; }
+  const openProj = e.target.closest("[data-open-project]"); if (openProj) { ui.stream = openProj.dataset.openProject; selectTab("overview"); renderAll(); return; }
+  const backPort = e.target.closest("[data-back-portfolio]"); if (backPort) { ui.stream = ""; selectTab("overview"); renderAll(); return; }
+  const gotoTab = e.target.closest("[data-goto-tab]"); if (gotoTab) { selectTab(gotoTab.dataset.gotoTab); renderAll(); return; }
+  const pfBtn = e.target.closest("#projFilterSeg button"); if (pfBtn) { ui.projFilter = pfBtn.dataset.pfilter; renderOverview(); return; }
+  const pvBtn = e.target.closest("#projViewSeg button"); if (pvBtn) { ui.projView = pvBtn.dataset.pview; renderOverview(); return; }
+  const openSt = e.target.closest("[data-open-stream]"); if (openSt) { ui.stream = openSt.dataset.openStream; selectTab("overview"); renderAll(); return; }
   const stBtn = e.target.closest("#statusSeg button"); if (stBtn) { ui.status = stBtn.dataset.st; renderTasks(); return; }
   const tvBtn = e.target.closest("#taskViewSeg button"); if (tvBtn) { ui.taskView = tvBtn.dataset.tview; renderTasks(); return; }
   const editTask = e.target.closest("[data-edit-task]"); if (editTask) { openTaskModal(editTask.dataset.editTask); return; }

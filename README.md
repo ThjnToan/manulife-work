@@ -1,10 +1,8 @@
 # Manulife Work
 
-Bảng điều phối việc Manulife của Toàn.
+Giao diện web cho bảng điều phối dự án, công việc, chi phí và kho quà Manulife của Toàn.
 
 https://thjntoan.github.io/manulife-work/
 
-- Trang tĩnh, dữ liệu nhúng sẵn trong `index.html`.
-- Cập nhật bằng `mw.py` và `deploy.py` trên máy Toàn.
-- `noindex` và `robots.txt` chỉ để giảm lập chỉ mục, không phải kiểm soát truy cập.
-  Trang này công khai với bất kỳ ai có đường dẫn.
+- **Không chứa dữ liệu trong repo này:** `index.html` chỉ là giao diện trống.
+- Dữ liệu thật nằm trong repo **private** `ThjnToan/manulife-work-data` và được đồng bộ trực tiếp qua GitHub API bằng Fine-grained token trên trình duyệt.

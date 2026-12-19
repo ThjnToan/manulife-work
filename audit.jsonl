@@ -15,3 +15,9 @@
 {"ts": "2026-12-19T07:22:41", "actor": "ui", "action": "edit", "detail": "m1 status=done"}
 {"ts": "2026-12-19T07:22:43", "actor": "ui", "action": "edit", "detail": "m2 status=done"}
 {"ts": "2026-12-19T07:27:30", "actor": "ui", "action": "del", "detail": "m11 Chốt lịch tuần với sếp (mỗi thứ Hai 08:30)"}
+{"ts": "2026-12-19T07:42:36", "actor": "ui", "action": "edit", "detail": "m5 status=done"}
+{"ts": "2026-12-19T07:44:32", "actor": "cli", "action": "stream edit", "detail": "su-kien-cop-20-12 phase=executing, health=on_track, status_line"}
+{"ts": "2026-12-19T07:44:32", "actor": "cli", "action": "add", "detail": "m24 [Sự kiện COP 20/12] Lên set up bàn sự kiện lúc 07:00 sáng Chủ Nhật"}
+{"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m25 [Sự kiện COP 20/12] Thu thập bảng báo giá gốc có dấu mộc"}
+{"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m26 [Sự kiện CS 22/12] Nhắc toàn bộ NCC nộp bảng giá có dấu mộc + thông tin & SĐT người đại diện"}
+{"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m27 [Báo cáo & vận hành] Nhắc toàn bộ vendor các sự kiện tới: bảng giá có dấu mộc, thông tin & SĐT người đại diện"}

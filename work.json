@@ -3,15 +3,17 @@
     "name": "Manulife Work",
     "note": "So viec Manulife cua Toan. Nguon su that (source of truth) cho moi dau muc viec Manulife. Sua qua mw.py; board.html duoc build lai sau moi thay doi.",
     "created": "2026-12-17T15:30:00",
-    "updated": "2026-12-19T07:27:30"
+    "updated": "2026-12-19T07:44:33"
   },
   "streams": [
     {
       "id": "su-kien-cop-20-12",
       "name": "Sự kiện COP 20/12",
       "date": "2026-12-20",
-      "status_line": "Đã gửi lại báo giá và các giấy tờ liên quan. Còn khai báo NCC và đặt ly theo mã sự kiện.",
-      "note_ref": "notes/cop-event-2026-12-20.md"
+      "status_line": "Đã xong khai báo NCC và đặt ly. Sáng CN 20/12 lên lúc 07:00 set up bàn, sau đó thu thập bảng báo giá gốc có dấu mộc.",
+      "note_ref": "notes/cop-event-2026-12-20.md",
+      "phase": "executing",
+      "health": "on_track"
     },
     {
       "id": "su-kien-cs-22-12",
@@ -103,12 +105,13 @@
       "id": "m5",
       "stream": "su-kien-cs-22-12",
       "title": "Làm vinh danh đại sứ bảo vệ",
-      "status": "todo",
+      "status": "done",
       "prio": "high",
       "due": "2026-12-21",
       "note": "Sự kiện CS 22/12.",
       "created": "2026-12-17T15:30:00",
-      "updated": "2026-12-17T15:30:00"
+      "updated": "2026-12-19T07:42:36",
+      "done_at": "2026-12-19T07:42:36"
     },
     {
       "id": "m6",
@@ -303,6 +306,50 @@
       "created": "2026-12-17T17:13:07",
       "updated": "2026-12-19T07:22:33",
       "done_at": "2026-12-19T07:22:33"
+    },
+    {
+      "id": "m24",
+      "stream": "su-kien-cop-20-12",
+      "title": "Lên set up bàn sự kiện lúc 07:00 sáng Chủ Nhật",
+      "status": "todo",
+      "prio": "high",
+      "due": "2026-12-20",
+      "note": "Sự kiện COP 20/12. Có mặt lúc 07:00 sáng Chủ Nhật.",
+      "created": "2026-12-19T07:44:32",
+      "updated": "2026-12-19T07:44:32"
+    },
+    {
+      "id": "m25",
+      "stream": "su-kien-cop-20-12",
+      "title": "Thu thập bảng báo giá gốc có dấu mộc",
+      "status": "todo",
+      "prio": "high",
+      "due": "2026-12-20",
+      "note": "Thu sau khi set up bàn. Kiểm tra đầy đủ dấu mộc, thông tin người đại diện và SĐT liên hệ của người đại diện.",
+      "created": "2026-12-19T07:44:33",
+      "updated": "2026-12-19T07:44:33"
+    },
+    {
+      "id": "m26",
+      "stream": "su-kien-cs-22-12",
+      "title": "Nhắc toàn bộ NCC nộp bảng giá có dấu mộc + thông tin & SĐT người đại diện",
+      "status": "todo",
+      "prio": "high",
+      "due": "2026-12-20",
+      "note": "Áp dụng cho tất cả vendor sự kiện CS 22/12 (bắt buộc: dấu mộc, họ tên người đại diện, SĐT người đại diện).",
+      "created": "2026-12-19T07:44:33",
+      "updated": "2026-12-19T07:44:33"
+    },
+    {
+      "id": "m27",
+      "stream": "bao-cao-van-hanh",
+      "title": "Nhắc toàn bộ vendor các sự kiện tới: bảng giá có dấu mộc, thông tin & SĐT người đại diện",
+      "status": "todo",
+      "prio": "high",
+      "due": null,
+      "note": "Lưu ý chung khi làm việc với mọi nhà cung cấp cho tất cả sự kiện sắp tới.",
+      "created": "2026-12-19T07:44:33",
+      "updated": "2026-12-19T07:44:33"
     }
   ]
 }

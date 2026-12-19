@@ -14,3 +14,4 @@
 {"ts": "2026-12-19T07:22:38", "actor": "ui", "action": "edit", "detail": "m10 status=done"}
 {"ts": "2026-12-19T07:22:41", "actor": "ui", "action": "edit", "detail": "m1 status=done"}
 {"ts": "2026-12-19T07:22:43", "actor": "ui", "action": "edit", "detail": "m2 status=done"}
+{"ts": "2026-12-19T07:27:30", "actor": "ui", "action": "del", "detail": "m11 Chốt lịch tuần với sếp (mỗi thứ Hai 08:30)"}

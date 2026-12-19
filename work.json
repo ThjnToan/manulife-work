@@ -3,7 +3,7 @@
     "name": "Manulife Work",
     "note": "So viec Manulife cua Toan. Nguon su that (source of truth) cho moi dau muc viec Manulife. Sua qua mw.py; board.html duoc build lai sau moi thay doi.",
     "created": "2026-12-17T15:30:00",
-    "updated": "2026-12-19T07:22:43"
+    "updated": "2026-12-19T07:27:30"
   },
   "streams": [
     {
@@ -167,18 +167,6 @@
       "created": "2026-12-17T15:30:00",
       "updated": "2026-12-19T07:22:38",
       "done_at": "2026-12-19T07:22:38"
-    },
-    {
-      "id": "m11",
-      "stream": "bao-cao-van-hanh",
-      "title": "Chốt lịch tuần với sếp (mỗi thứ Hai 08:30)",
-      "status": "todo",
-      "prio": "high",
-      "due": "2026-12-21",
-      "cadence": "Thứ Hai hàng tuần",
-      "note": "Đã quá hạn từ 16/11; chuyển sang kỳ kế thứ Hai 21/12, 08:30 (nhịp hàng tuần).",
-      "created": "2026-12-17T15:30:00",
-      "updated": "2026-12-17T17:06:28"
     },
     {
       "id": "m12",

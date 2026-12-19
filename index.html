@@ -284,6 +284,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 
 /* ---------------- KPIs ---------------- */
 .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.kpis.kpis-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 780px) { .kpis.kpis-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .kpi {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md);
@@ -1745,7 +1747,7 @@ function renderBudget() {
     kpiCard("Thực chi", fmtVND(sum.actual), "Đã thanh toán: " + fmtVND(sum.paid), SVG.wallet, "k-blue"),
     kpiCard("Còn lại", remaining !== null ? fmtVND(remaining) : "—", sum.total ? burnPct + "% ngân sách đã chi" : "Chưa đặt hạn mức NS", SVG.trend, remaining !== null && remaining < 0 ? "k-red" : "k-green"),
   ];
-  document.getElementById("budgetTop").innerHTML = '<section class="kpis">' + kpis.join("") + '</section>' +
+  document.getElementById("budgetTop").innerHTML = '<section class="kpis kpis-4">' + kpis.join("") + '</section>' +
     (metaTotal ? '<div class="card" style="margin-top:12px;"><div class="card-body"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:7px;"><b>Mức sử dụng ngân sách</b><span class="num-tab">' + burnPct + '%</span></div><div class="progress' + (burnPct >= 95 ? " danger" : burnPct >= 80 ? " warn" : "") + '" style="height:8px;"><i style="width:' + burnPct + '%"></i></div></div></div>' : '');
 
   const catSel = document.getElementById("bCatFilter");
@@ -1795,7 +1797,7 @@ function renderGifts() {
   const totalRes = items.reduce((s, x) => s + (Number(x.reserved) || 0), 0);
   const totalVal = items.reduce((s, x) => s + (Number(x.stock) || 0) * (Number(x.unit_cost) || 0), 0);
 
-  document.getElementById("giftsTop").innerHTML = '<section class="kpis">' + [
+  document.getElementById("giftsTop").innerHTML = '<section class="kpis kpis-4">' + [
     kpiCard("Loại quà / ấn phẩm", items.length, "đang quản lý trong kho", SVG.box, "k-violet"),
     kpiCard("Tổng tồn kho", totalUnits, "đơn vị", SVG.gift, "k-green"),
     kpiCard("Đang giữ chỗ", totalRes, "khả dụng: " + Math.max(0, totalUnits - totalRes), SVG.clock, "k-amber"),

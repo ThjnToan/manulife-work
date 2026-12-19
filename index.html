@@ -832,7 +832,7 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px)
     </section>
 
     <footer class="foot" id="appFoot">
-      <span>Manulife Work · dữ liệu tách riêng khỏi trang công khai (<code>ThjnToan/manulife-work-data</code>).</span>
+      <span id="footText">Manulife Work · Project &amp; Cost Hub.</span>
     </footer>
   </main>
 </div>
@@ -1045,17 +1045,19 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px)
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const APP_MODE = "github";
+const APP_MODE = "public";
 const IS_LOCAL = APP_MODE === "live";
-const IS_GH = APP_MODE === "github";
+const IS_PUBLIC = APP_MODE === "public";
+const IS_GH = APP_MODE === "github" || IS_PUBLIC;
+const DEFAULT_GH_REPO = IS_PUBLIC ? "manulife-work" : "manulife-work-data";
 const GH_STORE_KEY = "mw_gh_sync_v1";
 const GH_FILES = ["work.json", "budget.json", "gifts.json", "audit.jsonl"];
 
 const STORE = {
-  work: {"meta": {"name": "Manulife Work", "updated": ""}, "streams": [], "items": []},
-  budget: {"meta": {"currency": "VND", "total_budget": null, "updated": ""}, "entries": []},
-  gifts: {"meta": {"updated": ""}, "items": [], "movements": []},
-  audit: [],
+  work: {"meta": {"name": "Manulife Work", "note": "So viec Manulife cua Toan. Nguon su that (source of truth) cho moi dau muc viec Manulife. Sua qua mw.py; board.html duoc build lai sau moi thay doi.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:43"}, "streams": [{"id": "su-kien-cop-20-12", "name": "Sự kiện COP 20/12", "date": "2026-12-20", "status_line": "Đã gửi lại báo giá và các giấy tờ liên quan. Còn khai báo NCC và đặt ly theo mã sự kiện.", "note_ref": "notes/cop-event-2026-12-20.md"}, {"id": "su-kien-cs-22-12", "name": "Sự kiện CS 22/12", "date": "2026-12-22", "status_line": "Đang ở bước khai báo NCC; cần gửi lại kế hoạch sự kiện để duyệt NS đám mây.", "note_ref": "notes/cs-event-2026-12-22.md"}, {"id": "su-kien-da-lat-19-12", "name": "Sự kiện Đà Lạt 19/12", "date": "2026-12-19", "status_line": "", "note_ref": "notes/da-lat-event-2026-12-19.md"}, {"id": "ngan-sach-kho-qua", "name": "Ngân sách & kho quà"}, {"id": "bao-cao-van-hanh", "name": "Báo cáo & vận hành"}, {"id": "tuyen-dung", "name": "Tuyển dụng (MAC / AM)"}, {"id": "mba", "name": "MBA & chỉ số kinh doanh"}, {"id": "dao-tao", "name": "Đào tạo (MIT, SBW)"}, {"id": "thu-vien", "name": "Thư viện nghề Manulife"}], "items": [{"id": "m1", "stream": "su-kien-cop-20-12", "title": "Khai báo NCC", "status": "done", "prio": "high", "due": "2026-12-19", "note": "Sự kiện COP 20/12. Bước tiếp theo sau khi đã gửi lại báo giá và các giấy tờ liên quan.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:41", "done_at": "2026-12-19T07:22:41"}, {"id": "m2", "stream": "su-kien-cop-20-12", "title": "Đặt ly theo mã sự kiện", "status": "done", "prio": "high", "due": "2026-12-19", "note": "Sự kiện COP 20/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:43", "done_at": "2026-12-19T07:22:43"}, {"id": "m3", "stream": "su-kien-cs-22-12", "title": "Khai báo NCC", "status": "doing", "prio": "high", "due": "2026-12-21", "note": "Sự kiện CS 22/12. Đang ở bước này.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m4", "stream": "su-kien-cs-22-12", "title": "Gửi lại kế hoạch sự kiện để duyệt NS đám mây", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Sự kiện CS 22/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m5", "stream": "su-kien-cs-22-12", "title": "Làm vinh danh đại sứ bảo vệ", "status": "todo", "prio": "high", "due": "2026-12-21", "note": "Sự kiện CS 22/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m6", "stream": "su-kien-cs-22-12", "title": "In tờ rơi sản phẩm cho sự kiện", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Chừa ngày in. Sự kiện CS 22/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m7", "stream": "su-kien-da-lat-19-12", "title": "Gửi thư mời sự kiện 19/12 cho Đà Lạt", "status": "done", "prio": "high", "due": "2026-12-18", "note": "Sự kiện 19/12 (Đà Lạt).", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:35", "done_at": "2026-12-19T07:22:35"}, {"id": "m8", "stream": "ngan-sach-kho-qua", "title": "Thống kê ngân sách đã dùng, ngân sách còn lại và kho quà hiện có", "status": "todo", "prio": "medium", "due": "2026-12-19", "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m9", "stream": "bao-cao-van-hanh", "title": "Hỏi nguồn: 61 ly kim cương gửi cho anh Quyền là từ đâu", "status": "todo", "prio": "medium", "due": "2026-12-18", "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m10", "stream": "bao-cao-van-hanh", "title": "Gửi báo cáo hằng ngày vào T6 hàng tuần", "status": "done", "prio": "medium", "due": "2026-12-18", "cadence": "T6 hàng tuần", "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:38", "done_at": "2026-12-19T07:22:38"}, {"id": "m11", "stream": "bao-cao-van-hanh", "title": "Chốt lịch tuần với sếp (mỗi thứ Hai 08:30)", "status": "todo", "prio": "high", "due": "2026-12-21", "cadence": "Thứ Hai hàng tuần", "note": "Đã quá hạn từ 16/11; chuyển sang kỳ kế thứ Hai 21/12, 08:30 (nhịp hàng tuần).", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:28"}, {"id": "m12", "stream": "bao-cao-van-hanh", "title": "HR/policy: xin Staff Handbook hoặc Code of Conduct về công việc ngoài giờ, hoặc gửi câu hỏi 1 dòng cho chị Phan Thị Thủy Dương (HR Ops Partner)", "status": "done", "prio": "high", "due": "2026-11-27", "note": "Đóng 17/12: hợp đồng lao động đọc 22/11 không có điều khoản cấm làm ngoài; Toàn xác nhận HR ổn (22/11). Câu hỏi không gửi, bản nháp ở SideVenture/ops/outside-business-question.md.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:29", "done_at": "2026-12-17T17:06:29"}, {"id": "m13", "stream": "bao-cao-van-hanh", "title": "Xin sếp 15 phút chạy 1 đoạn trong buổi training tuần này, xong tự debrief 5 phút", "status": "dropped", "prio": "medium", "due": null, "note": "Đóng 17/12: việc của tuần 23-27/11, đã trôi; mở lại khi có lớp training mới.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:29"}, {"id": "m14", "stream": "tuyen-dung", "title": "MAC: xin anh Sơn approval trước khi liên hệ ứng viên", "status": "todo", "prio": "high", "due": null, "note": "Gộp m15-m17 vào đây (17/12): cả chuỗi quá hạn từ 11/11-21/11, tin xin phép 21/11 chưa gửi. Kế tiếp: Toàn gửi tin Zalo xin anh Sơn duyệt hướng MAC (nháp AgencyRecruiting/reports/zalo-xin-phep-MACD-2026-11-21.md, cập nhật mốc mới). Sau khi duyệt: gửi 1 trang 4 điều kiện thương mại cho Agency Development/Finance/Legal, rồi gọi call sheet 10 người.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:30"}, {"id": "m15", "stream": "tuyen-dung", "title": "MAC: gửi 1 trang 4 điều kiện thương mại cho Agency Development, Finance, Legal", "status": "dropped", "prio": "high", "due": null, "note": "Gộp vào m14 (17/12): chờ anh Sơn duyệt hướng MAC. Bản 4 điều kiện thương mại chưa làm.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:30"}, {"id": "m16", "stream": "tuyen-dung", "title": "MAC: gọi 3 người có số trực tiếp sau khi có approval", "status": "dropped", "prio": "high", "due": null, "note": "Gộp vào m14 (17/12): chờ anh Sơn duyệt hướng MAC.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:31"}, {"id": "m17", "stream": "tuyen-dung", "title": "MAC: gọi/nhắn 8 người còn lại trong call sheet", "status": "dropped", "prio": "high", "due": null, "note": "Gộp vào m14 (17/12): chờ anh Sơn duyệt hướng MAC.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:31"}, {"id": "m18", "stream": "tuyen-dung", "title": "Review đầu ra AM Sourcing miền Trung (thứ Hai 08:00)", "status": "todo", "prio": "medium", "due": null, "cadence": "Thứ Hai hàng tuần", "note": "Cron AM Sourcing đang tắt (kiểm 17/12).", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m19", "stream": "mba", "title": "Draft 3-year Da Nang career plan (MBA staff track: scope growth toward Regional MBA Central)", "status": "todo", "prio": "medium", "due": null, "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m20", "stream": "mba", "title": "Review Manulife catchup prep", "status": "todo", "prio": "low", "due": null, "note": "Đọc Manulife_MFL_catchup_prep.html", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m21", "stream": "dao-tao", "title": "Xin dự 1 lớp MIT 3 ngày với vai trò trợ giảng trong tháng 12 (MIT, rồi SBW)", "status": "todo", "prio": "low", "due": "2026-12-31", "note": "Chờ lịch lớp.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m22", "stream": "thu-vien", "title": "Chốt cấu trúc Library/INDEX.md, nạp 3 nhóm đầu: chính sách FA/UM/PSM, hệ chỉ số MBA, deck MIT", "status": "done", "prio": "medium", "due": "2026-11-30", "note": "Đóng 17/12: Thư viện đã dựng và đăng 12/11 (38 bài: FA 14, UM 8, PSM 7, chỉ số 5, đào tạo 2, tuân thủ 2; 5 công cụ; 6 PDF mã hoá) tại thjntoan.github.io/manulife-library.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:32", "done_at": "2026-12-17T17:06:32"}, {"id": "m23", "stream": "bao-cao-van-hanh", "title": "Gửi lại data cho anh Quyền", "status": "done", "prio": "high", "due": "2026-12-17", "note": "9h tối nay 17/12 (21:00).", "created": "2026-12-17T17:13:07", "updated": "2026-12-19T07:22:33", "done_at": "2026-12-19T07:22:33"}]},
+  budget: {"meta": {"currency": "VND", "total_budget": null, "note": "Sổ ngân sách và chi phí Manulife (lưu local, không đẩy public). Sửa qua Dashboard localhost hoặc mw.py budget.", "updated": "2026-12-19T07:03:00"}, "entries": []},
+  gifts: {"meta": {"note": "Sổ kho quà tặng và ấn phẩm Manulife (lưu local, không đẩy public). Sửa qua Dashboard localhost hoặc mw.py gift.", "updated": "2026-12-19T07:03:00"}, "items": [], "movements": []},
+  audit: [{"ts": "2026-12-19T07:22:43", "actor": "ui", "action": "edit", "detail": "m2 status=done"}, {"ts": "2026-12-19T07:22:41", "actor": "ui", "action": "edit", "detail": "m1 status=done"}, {"ts": "2026-12-19T07:22:38", "actor": "ui", "action": "edit", "detail": "m10 status=done"}, {"ts": "2026-12-19T07:22:35", "actor": "ui", "action": "edit", "detail": "m7 status=done"}, {"ts": "2026-12-19T07:22:33", "actor": "ui", "action": "edit", "detail": "m23 status=done"}, {"ts": "2026-12-17T17:13:07", "action": "add", "detail": "m23 [Báo cáo & vận hành] Gửi lại data cho anh Quyền"}, {"ts": "2026-12-17T17:06:32", "action": "done", "detail": "m22 Chốt cấu trúc Library/INDEX.md, nạp 3 nhóm đầu: chính sách FA/UM/PSM, hệ chỉ số MBA, deck MIT"}, {"ts": "2026-12-17T17:06:32", "action": "edit", "detail": "m22 note"}, {"ts": "2026-12-17T17:06:31", "action": "edit", "detail": "m17 due=None, status=dropped, note"}, {"ts": "2026-12-17T17:06:31", "action": "edit", "detail": "m16 due=None, status=dropped, note"}, {"ts": "2026-12-17T17:06:30", "action": "edit", "detail": "m15 due=None, status=dropped, note"}, {"ts": "2026-12-17T17:06:30", "action": "edit", "detail": "m14 due=None, note"}, {"ts": "2026-12-17T17:06:29", "action": "edit", "detail": "m13 due=None, status=dropped, note"}, {"ts": "2026-12-17T17:06:29", "action": "done", "detail": "m12 HR/policy: xin Staff Handbook hoặc Code of Conduct về công việc ngoài giờ, hoặc gửi câu hỏi 1 dòng cho chị Phan Thị Thủy Dương (HR Ops Partner)"}, {"ts": "2026-12-17T17:06:28", "action": "edit", "detail": "m12 note"}, {"ts": "2026-12-17T17:06:28", "action": "edit", "detail": "m11 due=2026-12-21, note"}],
 };
 
 // ---------------- Theme Toggle (System / Light / Dark) ----------------
@@ -1098,10 +1100,12 @@ function saveGhCfg(cfg, sessionOnly) {
 function clearGhCfg() {
   try { sessionStorage.removeItem(GH_STORE_KEY); localStorage.removeItem(GH_STORE_KEY); } catch (_) {}
   ghState.cfg = null; ghState.shas = {}; ghState.connected = false;
-  STORE.work = { meta: { name: "Manulife Work", updated: "" }, streams: [], items: [] };
-  STORE.budget = { meta: { currency: "VND", total_budget: null, updated: "" }, entries: [] };
-  STORE.gifts = { meta: { updated: "" }, items: [], movements: [] };
-  STORE.audit = [];
+  if (!IS_PUBLIC) {
+    STORE.work = { meta: { name: "Manulife Work", updated: "" }, streams: [], items: [] };
+    STORE.budget = { meta: { currency: "VND", total_budget: null, updated: "" }, entries: [] };
+    STORE.gifts = { meta: { updated: "" }, items: [], movements: [] };
+    STORE.audit = [];
+  }
 }
 ghState.cfg = IS_GH ? loadGhCfg() : null;
 function canEdit() { return IS_LOCAL || (IS_GH && ghState.connected && !!ghState.cfg?.token); }
@@ -1451,18 +1455,32 @@ function renderChrome() {
   const navEl = document.getElementById("nav"), railFoot = document.getElementById("railFoot"), subLine = document.getElementById("subLine");
   const panels = document.querySelectorAll('[role="tabpanel"]');
 
-  const ghLocked = IS_GH && !(ghState.connected && ghState.cfg?.token);
+  const ghLocked = (APP_MODE === "github") && !(ghState.connected && ghState.cfg?.token);
+  const footText = document.getElementById("footText");
 
   if (IS_LOCAL) {
     chip.className = "sync-pill live"; modeText.textContent = "Đang đồng bộ localhost";
     snapBanner.hidden = true; refreshBtn.hidden = false; ghBtn.hidden = true; ghGate.hidden = true;
     mainTabs.hidden = false; exportBtn.hidden = false; quickActions.hidden = false; navHead.hidden = false; navEl.hidden = false; railFoot.hidden = false; subLine.hidden = false;
+    if (footText) footText.textContent = "Manulife Work · chạy local tại 127.0.0.1 (work.json, budget.json, gifts.json, audit.jsonl).";
+  } else if (IS_PUBLIC) {
+    snapBanner.hidden = true; ghBtn.hidden = false; ghGate.hidden = true;
+    mainTabs.hidden = false; exportBtn.hidden = false; quickActions.hidden = false; navHead.hidden = false; navEl.hidden = false; railFoot.hidden = false; subLine.hidden = false;
+    refreshBtn.hidden = false;
+    if (ghState.connected && ghState.cfg?.token) {
+      chip.className = "sync-pill live"; modeText.textContent = "GitHub Sync (" + (ghState.storage === "session" ? "phiên" : "lưu") + ")";
+      if (footText) footText.textContent = "Manulife Work · đang sửa trực tiếp trên repo " + ghState.cfg.owner + "/" + ghState.cfg.repo + ".";
+    } else {
+      chip.className = "sync-pill warn"; modeText.textContent = "Public (chỉ xem)";
+      if (footText) footText.textContent = "Manulife Work · GitHub Pages công khai (bấm nút GitHub góc phải nếu muốn đăng nhập token để sửa trực tiếp).";
+    }
   } else if (IS_GH) {
     snapBanner.hidden = true; ghBtn.hidden = false;
     if (!ghLocked) {
       chip.className = "sync-pill live"; modeText.textContent = "GitHub Private (" + (ghState.storage === "session" ? "phiên" : "lưu") + ")";
       refreshBtn.hidden = false; ghGate.hidden = true; mainTabs.hidden = false; exportBtn.hidden = false;
       quickActions.hidden = false; navHead.hidden = false; navEl.hidden = false; railFoot.hidden = false; subLine.hidden = false;
+      if (footText) footText.textContent = "Manulife Work · dữ liệu tách riêng tại " + ghState.cfg.owner + "/" + ghState.cfg.repo + ".";
     } else {
       chip.className = "sync-pill warn"; modeText.textContent = "Chưa kết nối kho riêng";
       refreshBtn.hidden = true; ghGate.hidden = false; mainTabs.hidden = true; exportBtn.hidden = true;
@@ -1968,8 +1986,11 @@ function openMoveModal(giftId) {
 }
 function openGhModal() {
   const cfg = ghState.cfg || {};
+  document.getElementById("ghDlgTitle").textContent = IS_PUBLIC ? "Kết nối GitHub để chỉnh sửa" : "Kết nối GitHub Private Repo";
+  const repoLbl = document.querySelector('label[for="ghRepo"]');
+  if (repoLbl) repoLbl.textContent = IS_PUBLIC ? "Repo" : "Repo (private)";
   document.getElementById("ghOwner").value = cfg.owner || "ThjnToan";
-  document.getElementById("ghRepo").value = cfg.repo || "manulife-work-data";
+  document.getElementById("ghRepo").value = cfg.repo || DEFAULT_GH_REPO;
   document.getElementById("ghBranch").value = cfg.branch || "main";
   document.getElementById("ghToken").value = cfg.token || "";
   document.getElementById("ghSessionOnly").checked = cfg.token ? (ghState.storage === "session") : true;
@@ -2142,16 +2163,39 @@ document.addEventListener("drop", async e => {
 
 document.getElementById("exportBtn").addEventListener("click", downloadJsonBundle);
 document.getElementById("dlExportSnap").addEventListener("click", downloadJsonBundle);
+async function publicPullAll() {
+  const ts = "?_t=" + Date.now();
+  const [rw, rb, rg, ra] = await Promise.all([
+    fetch("./work.json" + ts, { cache: "no-store" }),
+    fetch("./budget.json" + ts, { cache: "no-store" }),
+    fetch("./gifts.json" + ts, { cache: "no-store" }),
+    fetch("./audit.jsonl" + ts, { cache: "no-store" }),
+  ]);
+  if (!rw.ok) throw new Error("Không tải được work.json (HTTP " + rw.status + ")");
+  STORE.work = await rw.json();
+  if (rb.ok) STORE.budget = await rb.json();
+  if (rg.ok) STORE.gifts = await rg.json();
+  if (ra.ok) {
+    const txt = await ra.text();
+    STORE.audit = txt.trim().split(/\r?\n/).filter(Boolean).slice(-60).map(l => { try { return JSON.parse(l); } catch (_) { return { ts: "", action: "raw", detail: l }; } }).reverse();
+  }
+  renderAll();
+}
+
 document.getElementById("refreshBtn").addEventListener("click", async () => {
   try {
-    if (IS_GH) { await ghPullAll(); toast("Đã đồng bộ dữ liệu mới nhất từ GitHub Private"); }
+    if (IS_GH && ghState.connected && ghState.cfg?.token) { await ghPullAll(); toast("Đã đồng bộ mới nhất từ GitHub API"); }
+    else if (IS_PUBLIC) { await publicPullAll(); toast("Đã làm mới dữ liệu công khai"); }
     else { const res = await fetch("/api/state", { cache: "no-store" }); if (!res.ok) throw new Error("HTTP " + res.status); applyState(await res.json()); toast("Đã làm mới dữ liệu"); }
   } catch (err) { toast("Không tải lại được: " + err.message, "err"); }
 });
 
 if (IS_GH && ghState.cfg?.token) {
   renderChrome();
-  ghPullAll().then(() => { selectTab(ui.tab); renderChrome(); }).catch(err => { toast(err.message, "err"); ghState.connected = false; renderChrome(); });
+  ghPullAll().then(() => { selectTab(ui.tab); renderChrome(); }).catch(err => {
+    toast(err.message, "err"); ghState.connected = false;
+    if (IS_PUBLIC) renderAll(); else renderChrome();
+  });
 } else {
   renderAll();
 }

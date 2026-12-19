@@ -1,0 +1,16 @@
+{"ts": "2026-12-17T17:06:28", "action": "edit", "detail": "m11 due=2026-12-21, note"}
+{"ts": "2026-12-17T17:06:28", "action": "edit", "detail": "m12 note"}
+{"ts": "2026-12-17T17:06:29", "action": "done", "detail": "m12 HR/policy: xin Staff Handbook hoặc Code of Conduct về công việc ngoài giờ, hoặc gửi câu hỏi 1 dòng cho chị Phan Thị Thủy Dương (HR Ops Partner)"}
+{"ts": "2026-12-17T17:06:29", "action": "edit", "detail": "m13 due=None, status=dropped, note"}
+{"ts": "2026-12-17T17:06:30", "action": "edit", "detail": "m14 due=None, note"}
+{"ts": "2026-12-17T17:06:30", "action": "edit", "detail": "m15 due=None, status=dropped, note"}
+{"ts": "2026-12-17T17:06:31", "action": "edit", "detail": "m16 due=None, status=dropped, note"}
+{"ts": "2026-12-17T17:06:31", "action": "edit", "detail": "m17 due=None, status=dropped, note"}
+{"ts": "2026-12-17T17:06:32", "action": "edit", "detail": "m22 note"}
+{"ts": "2026-12-17T17:06:32", "action": "done", "detail": "m22 Chốt cấu trúc Library/INDEX.md, nạp 3 nhóm đầu: chính sách FA/UM/PSM, hệ chỉ số MBA, deck MIT"}
+{"ts": "2026-12-17T17:13:07", "action": "add", "detail": "m23 [Báo cáo & vận hành] Gửi lại data cho anh Quyền"}
+{"ts": "2026-12-19T07:22:33", "actor": "ui", "action": "edit", "detail": "m23 status=done"}
+{"ts": "2026-12-19T07:22:35", "actor": "ui", "action": "edit", "detail": "m7 status=done"}
+{"ts": "2026-12-19T07:22:38", "actor": "ui", "action": "edit", "detail": "m10 status=done"}
+{"ts": "2026-12-19T07:22:41", "actor": "ui", "action": "edit", "detail": "m1 status=done"}
+{"ts": "2026-12-19T07:22:43", "actor": "ui", "action": "edit", "detail": "m2 status=done"}

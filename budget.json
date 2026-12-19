@@ -1,0 +1,9 @@
+{
+  "meta": {
+    "currency": "VND",
+    "total_budget": null,
+    "note": "Sổ ngân sách và chi phí Manulife (lưu local, không đẩy public). Sửa qua Dashboard localhost hoặc mw.py budget.",
+    "updated": "2026-12-19T07:03:00"
+  },
+  "entries": []
+}

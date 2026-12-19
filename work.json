@@ -3,7 +3,7 @@
     "name": "Manulife Work",
     "note": "So viec Manulife cua Toan. Nguon su that (source of truth) cho moi dau muc viec Manulife. Sua qua mw.py; board.html duoc build lai sau moi thay doi.",
     "created": "2026-12-17T15:30:00",
-    "updated": "2026-12-19T07:44:33"
+    "updated": "2026-12-19T07:47:59"
   },
   "streams": [
     {
@@ -21,13 +21,6 @@
       "date": "2026-12-22",
       "status_line": "Đang ở bước khai báo NCC; cần gửi lại kế hoạch sự kiện để duyệt NS đám mây.",
       "note_ref": "notes/cs-event-2026-12-22.md"
-    },
-    {
-      "id": "su-kien-da-lat-19-12",
-      "name": "Sự kiện Đà Lạt 19/12",
-      "date": "2026-12-19",
-      "status_line": "",
-      "note_ref": "notes/da-lat-event-2026-12-19.md"
     },
     {
       "id": "ngan-sach-kho-qua",
@@ -123,18 +116,6 @@
       "note": "Chừa ngày in. Sự kiện CS 22/12.",
       "created": "2026-12-17T15:30:00",
       "updated": "2026-12-17T15:30:00"
-    },
-    {
-      "id": "m7",
-      "stream": "su-kien-da-lat-19-12",
-      "title": "Gửi thư mời sự kiện 19/12 cho Đà Lạt",
-      "status": "done",
-      "prio": "high",
-      "due": "2026-12-18",
-      "note": "Sự kiện 19/12 (Đà Lạt).",
-      "created": "2026-12-17T15:30:00",
-      "updated": "2026-12-19T07:22:35",
-      "done_at": "2026-12-19T07:22:35"
     },
     {
       "id": "m8",

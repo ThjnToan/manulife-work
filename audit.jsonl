@@ -21,3 +21,4 @@
 {"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m25 [Sự kiện COP 20/12] Thu thập bảng báo giá gốc có dấu mộc"}
 {"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m26 [Sự kiện CS 22/12] Nhắc toàn bộ NCC nộp bảng giá có dấu mộc + thông tin & SĐT người đại diện"}
 {"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m27 [Báo cáo & vận hành] Nhắc toàn bộ vendor các sự kiện tới: bảng giá có dấu mộc, thông tin & SĐT người đại diện"}
+{"ts": "2026-12-19T07:47:59", "actor": "cli", "action": "stream del", "detail": "su-kien-da-lat-19-12 (completed, removed per user)"}

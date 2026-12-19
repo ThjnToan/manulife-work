@@ -103,15 +103,14 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .brand-sub { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
 
 .sync-pill {
-  display: flex; align-items: center; gap: 8px;
-  padding: 7px 10px; border-radius: var(--r-sm);
-  border: 1px solid var(--line); background: var(--surface-2);
-  font-size: 11.8px; font-weight: 600; color: var(--ink-2);
+  display: flex; align-items: center; gap: 7px;
+  padding: 2px 6px; border: 0; background: transparent;
+  font-size: 11.8px; font-weight: 600; color: var(--muted);
 }
 .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex: 0 0 7px; }
-.sync-pill.live { background: var(--green-soft); border-color: var(--green-line); color: var(--green-ink); }
-.sync-pill.live .sync-dot { background: var(--green); box-shadow: 0 0 0 3px rgba(0, 167, 88, 0.22); }
-.sync-pill.warn { background: var(--amber-soft); border-color: var(--amber-line); color: var(--amber); }
+.sync-pill.live { color: var(--green-ink); }
+.sync-pill.live .sync-dot { background: var(--green); }
+.sync-pill.warn { color: var(--amber); }
 .sync-pill.warn .sync-dot { background: var(--amber); }
 
 .rail-cta { display: flex; flex-direction: column; gap: 7px; }
@@ -147,8 +146,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .nav-dot.has-over { background: var(--red); }
 .ni-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ni-over { font-size: 10.5px; font-weight: 700; color: var(--red); background: var(--red-soft); border-radius: 999px; padding: 0 6px; font-variant-numeric: tabular-nums; }
-.ni-count { font-size: 11px; font-weight: 600; color: var(--muted); background: var(--surface-well); border-radius: 999px; padding: 1px 7px; font-variant-numeric: tabular-nums; }
-.navitem.on .ni-count { background: light-dark(rgba(0,167,88,.16), rgba(0,167,88,.28)); color: var(--green-ink); }
+.ni-count { font-size: 11px; font-weight: 600; color: var(--muted); background: transparent; padding: 0 2px; font-variant-numeric: tabular-nums; }
+.navitem.on .ni-count { background: transparent; color: var(--green-ink); }
 .ni-count.zero { opacity: 0.55; }
 
 .rail-foot {
@@ -241,10 +240,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
   border-radius: 3px 3px 0 0;
 }
 .tab-badge {
-  font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
-  background: var(--surface-well); color: var(--muted); font-variant-numeric: tabular-nums;
+  font-size: 11px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums;
 }
-.tab-btn[aria-selected="true"] .tab-badge { background: var(--green-soft); color: var(--green-ink); }
+.tab-btn[aria-selected="true"] .tab-badge { color: var(--green-ink); }
 
 [role="tabpanel"] { display: block; }
 [role="tabpanel"][hidden] { display: none !important; }
@@ -359,7 +357,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .fbadge.soon { color: var(--amber); background: var(--amber-soft); border: 1px solid var(--amber-line); }
 .ftitle { flex: 1; min-width: 0; font-size: 13.2px; font-weight: 600; color: var(--ink); border: 0; background: transparent; text-align: left; cursor: pointer; padding: 0; }
 .ftitle:hover { color: var(--green-ink); }
-.fstream-chip { font-size: 11.2px; font-weight: 600; color: var(--muted); background: var(--surface-well); border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
+.fstream-chip { font-size: 11.5px; font-weight: 500; color: var(--muted); white-space: nowrap; }
 
 /* ---------------- Stream Overview Cards ---------------- */
 .scard {
@@ -371,9 +369,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .scard-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .scard-name { font-size: 14.5px; font-weight: 700; color: var(--navy); cursor: pointer; border: 0; background: transparent; text-align: left; padding: 0; line-height: 1.3; }
 .scard-name:hover { color: var(--green-ink); }
-.sdate { font-size: 11px; font-weight: 700; color: var(--green-ink); background: var(--green-soft); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
-.sdate.today { color: var(--red); background: var(--red-soft); }
-.sdate.past { color: var(--muted); background: var(--surface-well); }
+.sdate { font-size: 11.6px; font-weight: 600; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sdate.today { color: var(--red); font-weight: 700; }
+.sdate.past { color: var(--muted); opacity: .75; }
 .scard-line { font-size: 12.2px; color: var(--ink-2); margin: 0; min-height: 18px; line-height: 1.45; }
 .scard-line.empty-line { color: var(--muted); font-style: italic; opacity: 0.8; }
 .progress { height: 6px; background: var(--surface-well); border-radius: 999px; overflow: hidden; }
@@ -446,29 +444,29 @@ search { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1 
 .due.done { color: var(--green-ink); }
 .prio-pill {
   display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  font-size: 11.4px; font-weight: 600; padding: 0; background: transparent;
 }
-.prio-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.prio-pill.p-high { color: var(--red); background: var(--red-soft); }
-.prio-pill.p-medium { color: var(--amber); background: var(--amber-soft); }
-.prio-pill.p-low { color: var(--muted); background: var(--surface-well); }
+.prio-pill::before { content: ""; width: 6.5px; height: 6.5px; border-radius: 50%; background: currentColor; }
+.prio-pill.p-high { color: var(--red); }
+.prio-pill.p-medium { color: var(--amber); }
+.prio-pill.p-low { color: var(--muted); }
 .cad { color: var(--violet); font-weight: 600; font-size: 11.2px; }
-.iid { font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; color: var(--muted); opacity: 0.75; }
+.iid { font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; color: var(--muted); opacity: 0.72; }
 
-/* ---------------- Pills ---------------- */
+/* ---------------- Flat Status Indicators (less pill fatigue) ---------------- */
 .pill {
   display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11px; font-weight: 700; border-radius: 999px;
-  padding: 2px 9px; border: 1px solid var(--line);
-  color: var(--muted); background: var(--surface-2); white-space: nowrap;
+  font-size: 11.5px; font-weight: 600; padding: 0;
+  border: 0; background: transparent; color: var(--muted); white-space: nowrap;
 }
-.pill.st-todo, .pill.st-planned { color: var(--ink-2); background: var(--surface-well); border-color: var(--line); }
-.pill.st-doing, .pill.st-approved { color: var(--blue); background: var(--blue-soft); border-color: var(--blue-line); }
-.pill.st-waiting, .pill.st-pending_approval, .pill.st-pending { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-line); }
-.pill.st-done, .pill.st-paid, .pill.st-received { color: var(--green-ink); background: var(--green-soft); border-color: var(--green-line); }
-.pill.st-submitted { color: var(--violet); background: var(--violet-soft); border-color: var(--violet-line); }
-.pill.actor-ui, .pill.actor-web { color: var(--green-ink); background: var(--green-soft); border-color: var(--green-line); }
-.pill.actor-cli { color: var(--blue); background: var(--blue-soft); border-color: var(--blue-line); }
+.pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: 0 0 6px; }
+.pill.st-todo, .pill.st-planned { color: var(--ink-2); }
+.pill.st-doing, .pill.st-approved { color: var(--blue); }
+.pill.st-waiting, .pill.st-pending_approval, .pill.st-pending { color: var(--amber); }
+.pill.st-done, .pill.st-paid, .pill.st-received { color: var(--green-ink); }
+.pill.st-submitted { color: var(--violet); }
+.pill.actor-ui, .pill.actor-web { color: var(--green-ink); }
+.pill.actor-cli { color: var(--blue); }
 
 /* ---------------- Kanban (Linear-style) ---------------- */
 .kanban { display: grid; grid-template-columns: repeat(4, minmax(185px, 1fr)); gap: 14px; align-items: start; }
@@ -499,7 +497,7 @@ search { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1 
 .kcard:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
 .kcard:active { cursor: grabbing; }
 .kcard-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
-.kcard-stream { font-size: 10.8px; font-weight: 600; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line-soft); border-radius: 5px; padding: 2px 7px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kcard-stream { font-size: 11px; font-weight: 500; color: var(--muted); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kcard-title { font-size: 13.1px; font-weight: 600; color: var(--ink); line-height: 1.4; }
 .kcard-due { font-size: 11.4px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
 .kcard-due.over, .kcard-due.today { color: var(--red); }
@@ -593,18 +591,46 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px)
 /* ---------------- Project-Focused Hub ---------------- */
 .health-pill, .phase-pill {
   display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11px; font-weight: 700; border-radius: 999px;
-  padding: 2.5px 9px; white-space: nowrap; border: 1px solid var(--line);
+  font-size: 11.8px; font-weight: 600; white-space: nowrap; border: 0; background: transparent; padding: 0;
 }
-.health-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.h-on_track { color: var(--green-ink); background: var(--green-soft); border-color: var(--green-line); }
-.h-at_risk { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-line); }
-.h-blocked { color: var(--red); background: var(--red-soft); border-color: var(--red-line); }
-.phase-pill { color: var(--ink-2); background: var(--surface-well); border-color: var(--line); font-weight: 600; }
-.phase-pill.ph-executing { color: var(--blue); background: var(--blue-soft); border-color: var(--blue-line); }
-.phase-pill.ph-wrapping { color: var(--violet); background: var(--violet-soft); border-color: var(--violet-line); }
-.phase-pill.ph-done { color: var(--green-ink); background: var(--green-soft); border-color: var(--green-line); }
-.phase-pill.ph-paused { color: var(--muted); background: var(--surface-2); }
+.health-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.h-on_track { color: var(--green-ink); }
+.h-at_risk { color: var(--amber); }
+.h-blocked { color: var(--red); }
+.phase-pill { color: var(--ink-2); }
+.phase-pill.ph-executing { color: var(--blue); }
+.phase-pill.ph-wrapping { color: var(--violet); }
+.phase-pill.ph-done { color: var(--green-ink); }
+.phase-pill.ph-paused { color: var(--muted); }
+.meta-sep { color: var(--line-strong); font-weight: 400; user-select: none; }
+.meta-line { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 11.8px; color: var(--muted); }
+
+/* ---------------- Phase Stepper ---------------- */
+.stepper {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0;
+  padding-top: 6px; margin-top: 2px;
+}
+.step-item { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+.step-item::before {
+  content: ""; position: absolute; top: 10px; left: -50%; width: 100%; height: 2px;
+  background: var(--line); z-index: 0;
+}
+.step-item:first-child::before { display: none; }
+.step-item.done::before, .step-item.cur::before { background: var(--green); }
+.step-node {
+  position: relative; z-index: 1; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--line-strong);
+  display: grid; place-items: center; font-size: 10.5px; font-weight: 700; color: var(--muted);
+}
+.step-item.done .step-node { background: var(--green); border-color: var(--green); color: #fff; }
+.step-item.cur .step-node {
+  background: var(--surface); border-color: var(--green); color: var(--green);
+  box-shadow: 0 0 0 4px var(--green-soft);
+}
+.step-lbl { font-size: 11.2px; font-weight: 600; color: var(--muted); line-height: 1.25; padding: 0 4px; }
+.step-item.done .step-lbl { color: var(--ink-2); }
+.step-item.cur .step-lbl { color: var(--navy); font-weight: 700; }
+@media (max-width: 620px) { .step-lbl { font-size: 10.2px; } }
 
 .rm-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
 .rm-chip {
@@ -623,23 +649,26 @@ dialog::backdrop { background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px)
 .rm-chip-meta { font-size: 11.4px; color: var(--muted); }
 
 .proj-hero {
-  background: linear-gradient(135deg, light-dark(#eef8f3, rgba(0,167,88,.14)) 0%, var(--surface) 60%);
-  border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px 22px;
-  box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 12px;
+  background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--green);
+  border-radius: var(--r-md); padding: 18px 22px 20px;
+  box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 14px;
 }
+.proj-hero.h-at_risk { border-top-color: var(--amber); }
+.proj-hero.h-blocked { border-top-color: var(--red); }
 .proj-crumb { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--muted); border: 0; background: transparent; padding: 0; cursor: pointer; width: fit-content; }
 .proj-crumb:hover { color: var(--green-ink); }
 .proj-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
 .proj-title { margin: 0; font-size: 22px; font-weight: 700; color: var(--navy); letter-spacing: -0.02em; }
-.proj-pills { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+.proj-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
 .proj-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
 .proj-status-box {
-  background: var(--surface); border: 1px solid var(--line); border-left: 3.5px solid var(--green);
-  border-radius: var(--r-sm); padding: 11px 14px; font-size: 13px; color: var(--ink-2); line-height: 1.5;
+  border-left: 2.5px solid var(--green); padding: 2px 0 2px 12px;
+  font-size: 13.2px; color: var(--ink-2); line-height: 1.55; background: transparent;
 }
-.proj-status-box b { color: var(--navy); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: 3px; }
 .proj-obj { font-size: 12.6px; color: var(--muted); margin: 0; }
-.proj-owner { font-size: 11.2px; font-weight: 600; color: var(--ink-2); background: var(--surface-well); border-radius: 6px; padding: 2px 8px; }
+.proj-owner { font-size: 11.6px; font-weight: 500; color: var(--muted); }
+.proj-prog-bar { margin-top: 6px; height: 6px; background: var(--surface-well); border-radius: 999px; overflow: hidden; }
+.proj-prog-bar i { display: block; height: 100%; background: var(--green); border-radius: 999px; }
 
 .rm-list { display: flex; flex-direction: column; gap: 10px; }
 .rm-row {
@@ -1154,10 +1183,10 @@ const GH_STORE_KEY = "mw_gh_sync_v1";
 const GH_FILES = ["work.json", "budget.json", "gifts.json", "audit.jsonl"];
 
 const STORE = {
-  work: {"meta": {"name": "Manulife Work", "note": "So viec Manulife cua Toan. Nguon su that (source of truth) cho moi dau muc viec Manulife. Sua qua mw.py; board.html duoc build lai sau moi thay doi.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:44:33"}, "streams": [{"id": "su-kien-cop-20-12", "name": "Sự kiện COP 20/12", "date": "2026-12-20", "status_line": "Đã xong khai báo NCC và đặt ly. Sáng CN 20/12 lên lúc 07:00 set up bàn, sau đó thu thập bảng báo giá gốc có dấu mộc.", "note_ref": "notes/cop-event-2026-12-20.md", "phase": "executing", "health": "on_track"}, {"id": "su-kien-cs-22-12", "name": "Sự kiện CS 22/12", "date": "2026-12-22", "status_line": "Đang ở bước khai báo NCC; cần gửi lại kế hoạch sự kiện để duyệt NS đám mây.", "note_ref": "notes/cs-event-2026-12-22.md"}, {"id": "su-kien-da-lat-19-12", "name": "Sự kiện Đà Lạt 19/12", "date": "2026-12-19", "status_line": "", "note_ref": "notes/da-lat-event-2026-12-19.md"}, {"id": "ngan-sach-kho-qua", "name": "Ngân sách & kho quà"}, {"id": "bao-cao-van-hanh", "name": "Báo cáo & vận hành"}, {"id": "tuyen-dung", "name": "Tuyển dụng (MAC / AM)"}, {"id": "mba", "name": "MBA & chỉ số kinh doanh"}, {"id": "dao-tao", "name": "Đào tạo (MIT, SBW)"}, {"id": "thu-vien", "name": "Thư viện nghề Manulife"}], "items": [{"id": "m1", "stream": "su-kien-cop-20-12", "title": "Khai báo NCC", "status": "done", "prio": "high", "due": "2026-12-19", "note": "Sự kiện COP 20/12. Bước tiếp theo sau khi đã gửi lại báo giá và các giấy tờ liên quan.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:41", "done_at": "2026-12-19T07:22:41"}, {"id": "m2", "stream": "su-kien-cop-20-12", "title": "Đặt ly theo mã sự kiện", "status": "done", "prio": "high", "due": "2026-12-19", "note": "Sự kiện COP 20/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:43", "done_at": "2026-12-19T07:22:43"}, {"id": "m3", "stream": "su-kien-cs-22-12", "title": "Khai báo NCC", "status": "doing", "prio": "high", "due": "2026-12-21", "note": "Sự kiện CS 22/12. Đang ở bước này.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m4", "stream": "su-kien-cs-22-12", "title": "Gửi lại kế hoạch sự kiện để duyệt NS đám mây", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Sự kiện CS 22/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m5", "stream": "su-kien-cs-22-12", "title": "Làm vinh danh đại sứ bảo vệ", "status": "done", "prio": "high", "due": "2026-12-21", "note": "Sự kiện CS 22/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:42:36", "done_at": "2026-12-19T07:42:36"}, {"id": "m6", "stream": "su-kien-cs-22-12", "title": "In tờ rơi sản phẩm cho sự kiện", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Chừa ngày in. Sự kiện CS 22/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m7", "stream": "su-kien-da-lat-19-12", "title": "Gửi thư mời sự kiện 19/12 cho Đà Lạt", "status": "done", "prio": "high", "due": "2026-12-18", "note": "Sự kiện 19/12 (Đà Lạt).", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:35", "done_at": "2026-12-19T07:22:35"}, {"id": "m8", "stream": "ngan-sach-kho-qua", "title": "Thống kê ngân sách đã dùng, ngân sách còn lại và kho quà hiện có", "status": "todo", "prio": "medium", "due": "2026-12-19", "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m9", "stream": "bao-cao-van-hanh", "title": "Hỏi nguồn: 61 ly kim cương gửi cho anh Quyền là từ đâu", "status": "todo", "prio": "medium", "due": "2026-12-18", "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m10", "stream": "bao-cao-van-hanh", "title": "Gửi báo cáo hằng ngày vào T6 hàng tuần", "status": "done", "prio": "medium", "due": "2026-12-18", "cadence": "T6 hàng tuần", "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:38", "done_at": "2026-12-19T07:22:38"}, {"id": "m12", "stream": "bao-cao-van-hanh", "title": "HR/policy: xin Staff Handbook hoặc Code of Conduct về công việc ngoài giờ, hoặc gửi câu hỏi 1 dòng cho chị Phan Thị Thủy Dương (HR Ops Partner)", "status": "done", "prio": "high", "due": "2026-11-27", "note": "Đóng 17/12: hợp đồng lao động đọc 22/11 không có điều khoản cấm làm ngoài; Toàn xác nhận HR ổn (22/11). Câu hỏi không gửi, bản nháp ở SideVenture/ops/outside-business-question.md.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:29", "done_at": "2026-12-17T17:06:29"}, {"id": "m13", "stream": "bao-cao-van-hanh", "title": "Xin sếp 15 phút chạy 1 đoạn trong buổi training tuần này, xong tự debrief 5 phút", "status": "dropped", "prio": "medium", "due": null, "note": "Đóng 17/12: việc của tuần 23-27/11, đã trôi; mở lại khi có lớp training mới.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:29"}, {"id": "m14", "stream": "tuyen-dung", "title": "MAC: xin anh Sơn approval trước khi liên hệ ứng viên", "status": "todo", "prio": "high", "due": null, "note": "Gộp m15-m17 vào đây (17/12): cả chuỗi quá hạn từ 11/11-21/11, tin xin phép 21/11 chưa gửi. Kế tiếp: Toàn gửi tin Zalo xin anh Sơn duyệt hướng MAC (nháp AgencyRecruiting/reports/zalo-xin-phep-MACD-2026-11-21.md, cập nhật mốc mới). Sau khi duyệt: gửi 1 trang 4 điều kiện thương mại cho Agency Development/Finance/Legal, rồi gọi call sheet 10 người.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:30"}, {"id": "m15", "stream": "tuyen-dung", "title": "MAC: gửi 1 trang 4 điều kiện thương mại cho Agency Development, Finance, Legal", "status": "dropped", "prio": "high", "due": null, "note": "Gộp vào m14 (17/12): chờ anh Sơn duyệt hướng MAC. Bản 4 điều kiện thương mại chưa làm.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:30"}, {"id": "m16", "stream": "tuyen-dung", "title": "MAC: gọi 3 người có số trực tiếp sau khi có approval", "status": "dropped", "prio": "high", "due": null, "note": "Gộp vào m14 (17/12): chờ anh Sơn duyệt hướng MAC.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:31"}, {"id": "m17", "stream": "tuyen-dung", "title": "MAC: gọi/nhắn 8 người còn lại trong call sheet", "status": "dropped", "prio": "high", "due": null, "note": "Gộp vào m14 (17/12): chờ anh Sơn duyệt hướng MAC.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:31"}, {"id": "m18", "stream": "tuyen-dung", "title": "Review đầu ra AM Sourcing miền Trung (thứ Hai 08:00)", "status": "todo", "prio": "medium", "due": null, "cadence": "Thứ Hai hàng tuần", "note": "Cron AM Sourcing đang tắt (kiểm 17/12).", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m19", "stream": "mba", "title": "Draft 3-year Da Nang career plan (MBA staff track: scope growth toward Regional MBA Central)", "status": "todo", "prio": "medium", "due": null, "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m20", "stream": "mba", "title": "Review Manulife catchup prep", "status": "todo", "prio": "low", "due": null, "note": "Đọc Manulife_MFL_catchup_prep.html", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m21", "stream": "dao-tao", "title": "Xin dự 1 lớp MIT 3 ngày với vai trò trợ giảng trong tháng 12 (MIT, rồi SBW)", "status": "todo", "prio": "low", "due": "2026-12-31", "note": "Chờ lịch lớp.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m22", "stream": "thu-vien", "title": "Chốt cấu trúc Library/INDEX.md, nạp 3 nhóm đầu: chính sách FA/UM/PSM, hệ chỉ số MBA, deck MIT", "status": "done", "prio": "medium", "due": "2026-11-30", "note": "Đóng 17/12: Thư viện đã dựng và đăng 12/11 (38 bài: FA 14, UM 8, PSM 7, chỉ số 5, đào tạo 2, tuân thủ 2; 5 công cụ; 6 PDF mã hoá) tại thjntoan.github.io/manulife-library.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:32", "done_at": "2026-12-17T17:06:32"}, {"id": "m23", "stream": "bao-cao-van-hanh", "title": "Gửi lại data cho anh Quyền", "status": "done", "prio": "high", "due": "2026-12-17", "note": "9h tối nay 17/12 (21:00).", "created": "2026-12-17T17:13:07", "updated": "2026-12-19T07:22:33", "done_at": "2026-12-19T07:22:33"}, {"id": "m24", "stream": "su-kien-cop-20-12", "title": "Lên set up bàn sự kiện lúc 07:00 sáng Chủ Nhật", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Sự kiện COP 20/12. Có mặt lúc 07:00 sáng Chủ Nhật.", "created": "2026-12-19T07:44:32", "updated": "2026-12-19T07:44:32"}, {"id": "m25", "stream": "su-kien-cop-20-12", "title": "Thu thập bảng báo giá gốc có dấu mộc", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Thu sau khi set up bàn. Kiểm tra đầy đủ dấu mộc, thông tin người đại diện và SĐT liên hệ của người đại diện.", "created": "2026-12-19T07:44:33", "updated": "2026-12-19T07:44:33"}, {"id": "m26", "stream": "su-kien-cs-22-12", "title": "Nhắc toàn bộ NCC nộp bảng giá có dấu mộc + thông tin & SĐT người đại diện", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Áp dụng cho tất cả vendor sự kiện CS 22/12 (bắt buộc: dấu mộc, họ tên người đại diện, SĐT người đại diện).", "created": "2026-12-19T07:44:33", "updated": "2026-12-19T07:44:33"}, {"id": "m27", "stream": "bao-cao-van-hanh", "title": "Nhắc toàn bộ vendor các sự kiện tới: bảng giá có dấu mộc, thông tin & SĐT người đại diện", "status": "todo", "prio": "high", "due": null, "note": "Lưu ý chung khi làm việc với mọi nhà cung cấp cho tất cả sự kiện sắp tới.", "created": "2026-12-19T07:44:33", "updated": "2026-12-19T07:44:33"}]},
+  work: {"meta": {"name": "Manulife Work", "note": "So viec Manulife cua Toan. Nguon su that (source of truth) cho moi dau muc viec Manulife. Sua qua mw.py; board.html duoc build lai sau moi thay doi.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:47:59"}, "streams": [{"id": "su-kien-cop-20-12", "name": "Sự kiện COP 20/12", "date": "2026-12-20", "status_line": "Đã xong khai báo NCC và đặt ly. Sáng CN 20/12 lên lúc 07:00 set up bàn, sau đó thu thập bảng báo giá gốc có dấu mộc.", "note_ref": "notes/cop-event-2026-12-20.md", "phase": "executing", "health": "on_track"}, {"id": "su-kien-cs-22-12", "name": "Sự kiện CS 22/12", "date": "2026-12-22", "status_line": "Đang ở bước khai báo NCC; cần gửi lại kế hoạch sự kiện để duyệt NS đám mây.", "note_ref": "notes/cs-event-2026-12-22.md"}, {"id": "ngan-sach-kho-qua", "name": "Ngân sách & kho quà"}, {"id": "bao-cao-van-hanh", "name": "Báo cáo & vận hành"}, {"id": "tuyen-dung", "name": "Tuyển dụng (MAC / AM)"}, {"id": "mba", "name": "MBA & chỉ số kinh doanh"}, {"id": "dao-tao", "name": "Đào tạo (MIT, SBW)"}, {"id": "thu-vien", "name": "Thư viện nghề Manulife"}], "items": [{"id": "m1", "stream": "su-kien-cop-20-12", "title": "Khai báo NCC", "status": "done", "prio": "high", "due": "2026-12-19", "note": "Sự kiện COP 20/12. Bước tiếp theo sau khi đã gửi lại báo giá và các giấy tờ liên quan.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:41", "done_at": "2026-12-19T07:22:41"}, {"id": "m2", "stream": "su-kien-cop-20-12", "title": "Đặt ly theo mã sự kiện", "status": "done", "prio": "high", "due": "2026-12-19", "note": "Sự kiện COP 20/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:43", "done_at": "2026-12-19T07:22:43"}, {"id": "m3", "stream": "su-kien-cs-22-12", "title": "Khai báo NCC", "status": "doing", "prio": "high", "due": "2026-12-21", "note": "Sự kiện CS 22/12. Đang ở bước này.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m4", "stream": "su-kien-cs-22-12", "title": "Gửi lại kế hoạch sự kiện để duyệt NS đám mây", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Sự kiện CS 22/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m5", "stream": "su-kien-cs-22-12", "title": "Làm vinh danh đại sứ bảo vệ", "status": "done", "prio": "high", "due": "2026-12-21", "note": "Sự kiện CS 22/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:42:36", "done_at": "2026-12-19T07:42:36"}, {"id": "m6", "stream": "su-kien-cs-22-12", "title": "In tờ rơi sản phẩm cho sự kiện", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Chừa ngày in. Sự kiện CS 22/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m8", "stream": "ngan-sach-kho-qua", "title": "Thống kê ngân sách đã dùng, ngân sách còn lại và kho quà hiện có", "status": "todo", "prio": "medium", "due": "2026-12-19", "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m9", "stream": "bao-cao-van-hanh", "title": "Hỏi nguồn: 61 ly kim cương gửi cho anh Quyền là từ đâu", "status": "todo", "prio": "medium", "due": "2026-12-18", "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m10", "stream": "bao-cao-van-hanh", "title": "Gửi báo cáo hằng ngày vào T6 hàng tuần", "status": "done", "prio": "medium", "due": "2026-12-18", "cadence": "T6 hàng tuần", "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:38", "done_at": "2026-12-19T07:22:38"}, {"id": "m12", "stream": "bao-cao-van-hanh", "title": "HR/policy: xin Staff Handbook hoặc Code of Conduct về công việc ngoài giờ, hoặc gửi câu hỏi 1 dòng cho chị Phan Thị Thủy Dương (HR Ops Partner)", "status": "done", "prio": "high", "due": "2026-11-27", "note": "Đóng 17/12: hợp đồng lao động đọc 22/11 không có điều khoản cấm làm ngoài; Toàn xác nhận HR ổn (22/11). Câu hỏi không gửi, bản nháp ở SideVenture/ops/outside-business-question.md.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:29", "done_at": "2026-12-17T17:06:29"}, {"id": "m13", "stream": "bao-cao-van-hanh", "title": "Xin sếp 15 phút chạy 1 đoạn trong buổi training tuần này, xong tự debrief 5 phút", "status": "dropped", "prio": "medium", "due": null, "note": "Đóng 17/12: việc của tuần 23-27/11, đã trôi; mở lại khi có lớp training mới.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:29"}, {"id": "m14", "stream": "tuyen-dung", "title": "MAC: xin anh Sơn approval trước khi liên hệ ứng viên", "status": "todo", "prio": "high", "due": null, "note": "Gộp m15-m17 vào đây (17/12): cả chuỗi quá hạn từ 11/11-21/11, tin xin phép 21/11 chưa gửi. Kế tiếp: Toàn gửi tin Zalo xin anh Sơn duyệt hướng MAC (nháp AgencyRecruiting/reports/zalo-xin-phep-MACD-2026-11-21.md, cập nhật mốc mới). Sau khi duyệt: gửi 1 trang 4 điều kiện thương mại cho Agency Development/Finance/Legal, rồi gọi call sheet 10 người.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:30"}, {"id": "m15", "stream": "tuyen-dung", "title": "MAC: gửi 1 trang 4 điều kiện thương mại cho Agency Development, Finance, Legal", "status": "dropped", "prio": "high", "due": null, "note": "Gộp vào m14 (17/12): chờ anh Sơn duyệt hướng MAC. Bản 4 điều kiện thương mại chưa làm.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:30"}, {"id": "m16", "stream": "tuyen-dung", "title": "MAC: gọi 3 người có số trực tiếp sau khi có approval", "status": "dropped", "prio": "high", "due": null, "note": "Gộp vào m14 (17/12): chờ anh Sơn duyệt hướng MAC.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:31"}, {"id": "m17", "stream": "tuyen-dung", "title": "MAC: gọi/nhắn 8 người còn lại trong call sheet", "status": "dropped", "prio": "high", "due": null, "note": "Gộp vào m14 (17/12): chờ anh Sơn duyệt hướng MAC.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:31"}, {"id": "m18", "stream": "tuyen-dung", "title": "Review đầu ra AM Sourcing miền Trung (thứ Hai 08:00)", "status": "todo", "prio": "medium", "due": null, "cadence": "Thứ Hai hàng tuần", "note": "Cron AM Sourcing đang tắt (kiểm 17/12).", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m19", "stream": "mba", "title": "Draft 3-year Da Nang career plan (MBA staff track: scope growth toward Regional MBA Central)", "status": "todo", "prio": "medium", "due": null, "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m20", "stream": "mba", "title": "Review Manulife catchup prep", "status": "todo", "prio": "low", "due": null, "note": "Đọc Manulife_MFL_catchup_prep.html", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m21", "stream": "dao-tao", "title": "Xin dự 1 lớp MIT 3 ngày với vai trò trợ giảng trong tháng 12 (MIT, rồi SBW)", "status": "todo", "prio": "low", "due": "2026-12-31", "note": "Chờ lịch lớp.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m22", "stream": "thu-vien", "title": "Chốt cấu trúc Library/INDEX.md, nạp 3 nhóm đầu: chính sách FA/UM/PSM, hệ chỉ số MBA, deck MIT", "status": "done", "prio": "medium", "due": "2026-11-30", "note": "Đóng 17/12: Thư viện đã dựng và đăng 12/11 (38 bài: FA 14, UM 8, PSM 7, chỉ số 5, đào tạo 2, tuân thủ 2; 5 công cụ; 6 PDF mã hoá) tại thjntoan.github.io/manulife-library.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:32", "done_at": "2026-12-17T17:06:32"}, {"id": "m23", "stream": "bao-cao-van-hanh", "title": "Gửi lại data cho anh Quyền", "status": "done", "prio": "high", "due": "2026-12-17", "note": "9h tối nay 17/12 (21:00).", "created": "2026-12-17T17:13:07", "updated": "2026-12-19T07:22:33", "done_at": "2026-12-19T07:22:33"}, {"id": "m24", "stream": "su-kien-cop-20-12", "title": "Lên set up bàn sự kiện lúc 07:00 sáng Chủ Nhật", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Sự kiện COP 20/12. Có mặt lúc 07:00 sáng Chủ Nhật.", "created": "2026-12-19T07:44:32", "updated": "2026-12-19T07:44:32"}, {"id": "m25", "stream": "su-kien-cop-20-12", "title": "Thu thập bảng báo giá gốc có dấu mộc", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Thu sau khi set up bàn. Kiểm tra đầy đủ dấu mộc, thông tin người đại diện và SĐT liên hệ của người đại diện.", "created": "2026-12-19T07:44:33", "updated": "2026-12-19T07:44:33"}, {"id": "m26", "stream": "su-kien-cs-22-12", "title": "Nhắc toàn bộ NCC nộp bảng giá có dấu mộc + thông tin & SĐT người đại diện", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Áp dụng cho tất cả vendor sự kiện CS 22/12 (bắt buộc: dấu mộc, họ tên người đại diện, SĐT người đại diện).", "created": "2026-12-19T07:44:33", "updated": "2026-12-19T07:44:33"}, {"id": "m27", "stream": "bao-cao-van-hanh", "title": "Nhắc toàn bộ vendor các sự kiện tới: bảng giá có dấu mộc, thông tin & SĐT người đại diện", "status": "todo", "prio": "high", "due": null, "note": "Lưu ý chung khi làm việc với mọi nhà cung cấp cho tất cả sự kiện sắp tới.", "created": "2026-12-19T07:44:33", "updated": "2026-12-19T07:44:33"}]},
   budget: {"meta": {"currency": "VND", "total_budget": null, "note": "Sổ ngân sách và chi phí Manulife (lưu local, không đẩy public). Sửa qua Dashboard localhost hoặc mw.py budget.", "updated": "2026-12-19T07:03:00"}, "entries": []},
   gifts: {"meta": {"note": "Sổ kho quà tặng và ấn phẩm Manulife (lưu local, không đẩy public). Sửa qua Dashboard localhost hoặc mw.py gift.", "updated": "2026-12-19T07:03:00"}, "items": [], "movements": []},
-  audit: [{"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m27 [Báo cáo & vận hành] Nhắc toàn bộ vendor các sự kiện tới: bảng giá có dấu mộc, thông tin & SĐT người đại diện"}, {"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m26 [Sự kiện CS 22/12] Nhắc toàn bộ NCC nộp bảng giá có dấu mộc + thông tin & SĐT người đại diện"}, {"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m25 [Sự kiện COP 20/12] Thu thập bảng báo giá gốc có dấu mộc"}, {"ts": "2026-12-19T07:44:32", "actor": "cli", "action": "add", "detail": "m24 [Sự kiện COP 20/12] Lên set up bàn sự kiện lúc 07:00 sáng Chủ Nhật"}, {"ts": "2026-12-19T07:44:32", "actor": "cli", "action": "stream edit", "detail": "su-kien-cop-20-12 phase=executing, health=on_track, status_line"}, {"ts": "2026-12-19T07:42:36", "actor": "ui", "action": "edit", "detail": "m5 status=done"}, {"ts": "2026-12-19T07:27:30", "actor": "ui", "action": "del", "detail": "m11 Chốt lịch tuần với sếp (mỗi thứ Hai 08:30)"}, {"ts": "2026-12-19T07:22:43", "actor": "ui", "action": "edit", "detail": "m2 status=done"}, {"ts": "2026-12-19T07:22:41", "actor": "ui", "action": "edit", "detail": "m1 status=done"}, {"ts": "2026-12-19T07:22:38", "actor": "ui", "action": "edit", "detail": "m10 status=done"}, {"ts": "2026-12-19T07:22:35", "actor": "ui", "action": "edit", "detail": "m7 status=done"}, {"ts": "2026-12-19T07:22:33", "actor": "ui", "action": "edit", "detail": "m23 status=done"}, {"ts": "2026-12-17T17:13:07", "action": "add", "detail": "m23 [Báo cáo & vận hành] Gửi lại data cho anh Quyền"}, {"ts": "2026-12-17T17:06:32", "action": "done", "detail": "m22 Chốt cấu trúc Library/INDEX.md, nạp 3 nhóm đầu: chính sách FA/UM/PSM, hệ chỉ số MBA, deck MIT"}, {"ts": "2026-12-17T17:06:32", "action": "edit", "detail": "m22 note"}, {"ts": "2026-12-17T17:06:31", "action": "edit", "detail": "m17 due=None, status=dropped, note"}, {"ts": "2026-12-17T17:06:31", "action": "edit", "detail": "m16 due=None, status=dropped, note"}, {"ts": "2026-12-17T17:06:30", "action": "edit", "detail": "m15 due=None, status=dropped, note"}, {"ts": "2026-12-17T17:06:30", "action": "edit", "detail": "m14 due=None, note"}, {"ts": "2026-12-17T17:06:29", "action": "edit", "detail": "m13 due=None, status=dropped, note"}, {"ts": "2026-12-17T17:06:29", "action": "done", "detail": "m12 HR/policy: xin Staff Handbook hoặc Code of Conduct về công việc ngoài giờ, hoặc gửi câu hỏi 1 dòng cho chị Phan Thị Thủy Dương (HR Ops Partner)"}, {"ts": "2026-12-17T17:06:28", "action": "edit", "detail": "m12 note"}, {"ts": "2026-12-17T17:06:28", "action": "edit", "detail": "m11 due=2026-12-21, note"}],
+  audit: [{"ts": "2026-12-19T07:47:59", "actor": "cli", "action": "stream del", "detail": "su-kien-da-lat-19-12 (completed, removed per user)"}, {"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m27 [Báo cáo & vận hành] Nhắc toàn bộ vendor các sự kiện tới: bảng giá có dấu mộc, thông tin & SĐT người đại diện"}, {"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m26 [Sự kiện CS 22/12] Nhắc toàn bộ NCC nộp bảng giá có dấu mộc + thông tin & SĐT người đại diện"}, {"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m25 [Sự kiện COP 20/12] Thu thập bảng báo giá gốc có dấu mộc"}, {"ts": "2026-12-19T07:44:32", "actor": "cli", "action": "add", "detail": "m24 [Sự kiện COP 20/12] Lên set up bàn sự kiện lúc 07:00 sáng Chủ Nhật"}, {"ts": "2026-12-19T07:44:32", "actor": "cli", "action": "stream edit", "detail": "su-kien-cop-20-12 phase=executing, health=on_track, status_line"}, {"ts": "2026-12-19T07:42:36", "actor": "ui", "action": "edit", "detail": "m5 status=done"}, {"ts": "2026-12-19T07:27:30", "actor": "ui", "action": "del", "detail": "m11 Chốt lịch tuần với sếp (mỗi thứ Hai 08:30)"}, {"ts": "2026-12-19T07:22:43", "actor": "ui", "action": "edit", "detail": "m2 status=done"}, {"ts": "2026-12-19T07:22:41", "actor": "ui", "action": "edit", "detail": "m1 status=done"}, {"ts": "2026-12-19T07:22:38", "actor": "ui", "action": "edit", "detail": "m10 status=done"}, {"ts": "2026-12-19T07:22:35", "actor": "ui", "action": "edit", "detail": "m7 status=done"}, {"ts": "2026-12-19T07:22:33", "actor": "ui", "action": "edit", "detail": "m23 status=done"}, {"ts": "2026-12-17T17:13:07", "action": "add", "detail": "m23 [Báo cáo & vận hành] Gửi lại data cho anh Quyền"}, {"ts": "2026-12-17T17:06:32", "action": "done", "detail": "m22 Chốt cấu trúc Library/INDEX.md, nạp 3 nhóm đầu: chính sách FA/UM/PSM, hệ chỉ số MBA, deck MIT"}, {"ts": "2026-12-17T17:06:32", "action": "edit", "detail": "m22 note"}, {"ts": "2026-12-17T17:06:31", "action": "edit", "detail": "m17 due=None, status=dropped, note"}, {"ts": "2026-12-17T17:06:31", "action": "edit", "detail": "m16 due=None, status=dropped, note"}, {"ts": "2026-12-17T17:06:30", "action": "edit", "detail": "m15 due=None, status=dropped, note"}, {"ts": "2026-12-17T17:06:30", "action": "edit", "detail": "m14 due=None, note"}, {"ts": "2026-12-17T17:06:29", "action": "edit", "detail": "m13 due=None, status=dropped, note"}, {"ts": "2026-12-17T17:06:29", "action": "done", "detail": "m12 HR/policy: xin Staff Handbook hoặc Code of Conduct về công việc ngoài giờ, hoặc gửi câu hỏi 1 dòng cho chị Phan Thị Thủy Dương (HR Ops Partner)"}, {"ts": "2026-12-17T17:06:28", "action": "edit", "detail": "m12 note"}, {"ts": "2026-12-17T17:06:28", "action": "edit", "detail": "m11 due=2026-12-21, note"}],
 };
 
 // ---------------- Theme Toggle (System / Light / Dark) ----------------
@@ -1674,27 +1703,48 @@ function renderOverview() {
     const gOut = st.moves.filter(m => m.type === "out").reduce((acc, m) => acc + (Number(m.qty) || 0), 0);
     const gMap = {}; (STORE.gifts.items || []).forEach(g => { gMap[g.id] = g; });
 
-    const hero = '<section class="proj-hero">' +
-      '<button type="button" class="proj-crumb" data-back-portfolio="1">← Về danh mục tất cả dự án</button>' +
+    const PHASE_STEPS = [
+      ["planning", "Lên kế hoạch"],
+      ["preparing", "Chuẩn bị"],
+      ["executing", "Triển khai"],
+      ["wrapping", "Nghiệm thu / TT"],
+      ["done", "Hoàn tất"],
+    ];
+    const curStepIdx = st.phase === "paused" ? -1 : PHASE_STEPS.findIndex(x => x[0] === st.phase);
+    const stepperHtml = '<div class="stepper" role="list" aria-label="Tiến trình dự án">' +
+      PHASE_STEPS.map(([k, lbl], idx) => {
+        const cls = curStepIdx >= 0 && idx < curStepIdx ? "done" : (idx === curStepIdx ? "cur" : "");
+        return '<div class="step-item ' + cls + '" role="listitem"><span class="step-node">' + (cls === "done" ? "✓" : (idx + 1)) + '</span><span class="step-lbl">' + esc(lbl) + '</span></div>';
+      }).join("") + '</div>';
+
+    const hero = '<section class="proj-hero h-' + esc(st.health) + '">' +
+      '<button type="button" class="proj-crumb" data-back-portfolio="1">← Tất cả dự án</button>' +
       '<div class="proj-head"><div>' +
       '<h2 class="proj-title">' + esc(s.name) + '</h2>' +
-      '<div class="proj-pills">' +
+      '<div class="meta-line" style="margin-top:6px;">' +
       '<span class="health-pill h-' + esc(st.health) + '">' + esc(HEALTH_VI[st.health] || st.health) + '</span>' +
+      '<span class="meta-sep">·</span>' +
       '<span class="phase-pill ph-' + esc(st.phase) + '">' + esc(PHASE_VI[st.phase] || st.phase) + '</span>' +
-      dateBadge +
-      (s.owner ? '<span class="proj-owner">Phụ trách: ' + esc(s.owner) + '</span>' : '') +
+      (dateBadge ? '<span class="meta-sep">·</span>' + dateBadge : '') +
+      (s.owner ? '<span class="meta-sep">·</span><span class="proj-owner">' + esc(s.owner) + '</span>' : '') +
       '</div></div>' +
       (canEdit() ? '<div class="proj-actions">' +
-        '<button type="button" class="btn btn-sm" data-edit-stream="' + esc(s.id) + '">' + SVG.edit + '<span>Cập nhật dự án</span></button>' +
-        '<button type="button" class="btn btn-sm" data-action="new-expense">+ Khoản chi</button>' +
-        '<button type="button" class="btn btn-primary btn-sm" data-action="new-task">+ Đầu mục việc</button></div>' : '') +
+        '<button type="button" class="btn btn-sm" data-edit-stream="' + esc(s.id) + '">' + SVG.edit + '<span>Cập nhật</span></button>' +
+        '<button type="button" class="btn btn-sm" data-action="new-expense">+ Chi phí</button>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-action="new-task">+ Đầu mục</button></div>' : '') +
       '</div>' +
+      stepperHtml +
       (s.objective ? '<p class="proj-obj"><b>Mục tiêu:</b> ' + esc(s.objective) + '</p>' : '') +
-      '<div class="proj-status-box"><b>Cập nhật tiến độ hiện tại</b>' + esc(s.status_line || "Chưa có cập nhật tổng quan — bấm “Cập nhật dự án” để ghi nhanh đang ở bước nào.") + '</div>' +
+      '<div class="proj-status-box">' + esc(s.status_line || "Chưa có cập nhật tổng quan — bấm “Cập nhật” để ghi nhanh đang ở bước nào.") + '</div>' +
       '</section>';
 
+    const progKpi = '<div class="kpi k-green"><div class="kpi-top"><span class="klbl">Tiến độ đầu mục</span><span class="kpi-ico">' + SVG.trend + '</span></div>' +
+      '<b>' + st.pct + '%</b>' +
+      '<div class="proj-prog-bar"><i style="width:' + st.pct + '%"></i></div>' +
+      '<small>' + st.done + '/' + st.act.length + ' hoàn tất' + (st.doing ? ' · ' + st.doing + ' đang làm' : '') + '</small></div>';
+
     const pkpis = '<section class="kpis kpis-4">' + [
-      kpiCard("Tiến độ dự án", st.pct + "%", st.done + "/" + st.act.length + " đầu mục hoàn tất", SVG.trend, "k-green"),
+      progKpi,
       kpiCard("Đang mở", st.open, st.over ? (st.over + " quá hạn · " + st.doing + " đang làm") : (st.doing + " đang làm"), SVG.tasks, st.over ? "k-red" : ""),
       kpiCard("Chi phí dự án", fmtCompactVND(bSum.actual), s.budget_allocated ? ("trên NS " + fmtCompactVND(s.budget_allocated)) : (bSum.count ? ("dự toán " + fmtCompactVND(bSum.planned)) : "chưa ghi chi phí"), SVG.wallet, "k-blue"),
       kpiCard("Quà gắn dự án", gOut, st.moves.length + " giao dịch kho", SVG.gift, "k-violet"),
@@ -1808,8 +1858,9 @@ function renderOverview() {
         dBadge = '<span class="sdate' + cls + '">' + esc(dTxt) + '</span>';
       }
       return '<article class="scard">' +
-        '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+        '<div class="meta-line">' +
         '<span class="health-pill h-' + esc(st.health) + '">' + esc(HEALTH_VI[st.health]) + '</span>' +
+        '<span class="meta-sep">·</span>' +
         '<span class="phase-pill ph-' + esc(st.phase) + '">' + esc(PHASE_VI[st.phase]) + '</span>' +
         (dBadge ? '<span style="margin-left:auto;">' + dBadge + '</span>' : '') + '</div>' +
         '<button type="button" class="scard-name" style="font-size:15.5px;" data-open-project="' + esc(s.id) + '">' + esc(s.name) + '</button>' +

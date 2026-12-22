@@ -27,3 +27,25 @@
 {"ts": "2026-12-20T21:07:23", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-22-12 health=blocked, status_line"}
 {"ts": "2026-12-20T21:07:23", "actor": "cli", "action": "edit", "detail": "m3 status=waiting, note"}
 {"ts": "2026-12-20T21:07:24", "actor": "cli", "action": "add", "detail": "m29 [Báo cáo & vận hành] Ban nhạc: chờ kết quả onboard NCC"}
+{"ts": "2026-12-22T07:34:09", "actor": "cli", "action": "stream edit", "detail": "su-kien-cop-20-12 phase=wrapping, health=on_track, status_line"}
+{"ts": "2026-12-22T07:34:10", "actor": "cli", "action": "done", "detail": "m24 Lên set up bàn sự kiện lúc 07:00 sáng Chủ Nhật"}
+{"ts": "2026-12-22T07:34:10", "actor": "cli", "action": "edit", "detail": "m28 status=waiting, note"}
+{"ts": "2026-12-22T07:34:10", "actor": "cli", "action": "add", "detail": "m30 [Sự kiện COP 20/12] Chờ công ty TT trực tiếp 3.000.000đ cho NCC và hoàn lại 1.500.000đ cho anh Sơn"}
+{"ts": "2026-12-22T07:34:11", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-22-12 phase=executing, health=on_track, status_line"}
+{"ts": "2026-12-22T07:34:11", "actor": "cli", "action": "done", "detail": "m3 Khai báo NCC"}
+{"ts": "2026-12-22T07:34:11", "actor": "cli", "action": "done", "detail": "m26 Nhắc toàn bộ NCC nộp bảng giá có dấu mộc + thông tin & SĐT người đại diện"}
+{"ts": "2026-12-22T07:34:12", "actor": "cli", "action": "add", "detail": "m31 [Sự kiện CS 22/12] Thu biên bản xác nhận hoàn thành dịch vụ & báo giá mộc đỏ bản in — Coco Green"}
+{"ts": "2026-12-22T07:34:12", "actor": "cli", "action": "add", "detail": "m32 [Sự kiện CS 22/12] Thu biên bản xác nhận hoàn thành dịch vụ & báo giá mộc đỏ bản in — Top Show Event"}
+{"ts": "2026-12-22T07:34:12", "actor": "cli", "action": "add", "detail": "m33 [Sự kiện CS 22/12] Gửi lại danh sách tham dự sự kiện CS 22/12"}
+{"ts": "2026-12-22T07:34:13", "actor": "cli", "action": "add", "detail": "m34 [Sự kiện CS 22/12] Gửi lại hoá đơn sự kiện CS 22/12"}
+{"ts": "2026-12-22T07:34:13", "actor": "cli", "action": "add", "detail": "m35 [Tuyển dụng (MAC / AM)] Xử lý trường hợp ngoại lệ cho ứng viên ở Quy Nhơn"}
+{"ts": "2026-12-22T07:34:13", "actor": "cli", "action": "stream add", "detail": "su-kien-thu-sau-25-12 Sự kiện Thứ Sáu 25/12"}
+{"ts": "2026-12-22T07:34:14", "actor": "cli", "action": "stream edit", "detail": "su-kien-thu-sau-25-12 phase=preparing, health=on_track, status_line"}
+{"ts": "2026-12-22T07:34:14", "actor": "cli", "action": "add", "detail": "m36 [Sự kiện Thứ Sáu 25/12] Xuất vinh danh cho sự kiện Thứ Sáu 25/12"}
+{"ts": "2026-12-22T07:34:14", "actor": "cli", "action": "add", "detail": "m37 [Sự kiện Thứ Sáu 25/12] Làm slide cho sự kiện Thứ Sáu 25/12"}
+{"ts": "2026-12-22T07:34:15", "actor": "cli", "action": "add", "detail": "m38 [Sự kiện Thứ Sáu 25/12] Tổ chức sự kiện Thứ Sáu 25/12"}
+{"ts": "2026-12-22T07:34:15", "actor": "cli", "action": "budget add", "detail": "b1 Chi phí NCC COP 20/12 (anh Sơn ứng trước 1,5tr) (planned=3000000, actual=1500000)"}
+{"ts": "2026-12-22T07:34:15", "actor": "cli", "action": "budget add", "detail": "b2 Tiền bút sự kiện COP 20/12 (Toàn trả) (planned=120000, actual=120000)"}
+{"ts": "2026-12-22T07:34:16", "actor": "cli", "action": "budget add", "detail": "b3 Coco Green — chuyển trước sự kiện CS 22/12 (planned=7560000, actual=7560000)"}
+{"ts": "2026-12-22T07:34:16", "actor": "cli", "action": "budget add", "detail": "b4 Top Show Event — sự kiện CS 22/12 (chưa thanh toán) (planned=0, actual=0)"}
+{"ts": "2026-12-22T07:34:16", "actor": "cli", "action": "budget add", "detail": "b5 Ban nhạc — sự kiện CS 22/12 (chưa thanh toán) (planned=0, actual=0)"}

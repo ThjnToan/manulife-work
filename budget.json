@@ -3,7 +3,83 @@
     "currency": "VND",
     "total_budget": null,
     "note": "Sổ ngân sách và chi phí Manulife (lưu local, không đẩy public). Sửa qua Dashboard localhost hoặc mw.py budget.",
-    "updated": "2026-12-19T07:03:00"
+    "updated": "2026-12-22T07:34:16"
   },
-  "entries": []
+  "entries": [
+    {
+      "id": "b1",
+      "stream": "su-kien-cop-20-12",
+      "title": "Chi phí NCC COP 20/12 (anh Sơn ứng trước 1,5tr)",
+      "vendor": "",
+      "category": "other",
+      "planned": 3000000,
+      "actual": 1500000,
+      "status": "pending_approval",
+      "invoice_status": "submitted",
+      "date": "2026-12-20",
+      "note": "Anh Sơn đã chuyển trước 1.500.000đ. Chờ công ty TT trực tiếp 3.000.000đ cho NCC rồi hoàn lại 1.500.000đ cho anh Sơn.",
+      "created": "2026-12-22T07:34:15",
+      "updated": "2026-12-22T07:34:15"
+    },
+    {
+      "id": "b2",
+      "stream": "su-kien-cop-20-12",
+      "title": "Tiền bút sự kiện COP 20/12 (Toàn trả)",
+      "vendor": "",
+      "category": "other",
+      "planned": 120000,
+      "actual": 120000,
+      "status": "paid",
+      "invoice_status": "none",
+      "date": "2026-12-20",
+      "note": "Toàn đã tự thanh toán 120.000đ.",
+      "created": "2026-12-22T07:34:15",
+      "updated": "2026-12-22T07:34:15"
+    },
+    {
+      "id": "b3",
+      "stream": "su-kien-cs-22-12",
+      "title": "Coco Green — chuyển trước sự kiện CS 22/12",
+      "vendor": "Coco Green",
+      "category": "other",
+      "planned": 7560000,
+      "actual": 7560000,
+      "status": "paid",
+      "invoice_status": "pending",
+      "date": "2026-12-22",
+      "note": "Đã chuyển trước 7.560.000đ. Chờ biên bản nghiệm thu, báo giá mộc đỏ bản in và hoá đơn.",
+      "created": "2026-12-22T07:34:16",
+      "updated": "2026-12-22T07:34:16"
+    },
+    {
+      "id": "b4",
+      "stream": "su-kien-cs-22-12",
+      "title": "Top Show Event — sự kiện CS 22/12 (chưa thanh toán)",
+      "vendor": "Top Show Event",
+      "category": "other",
+      "planned": 0,
+      "actual": 0,
+      "status": "pending_approval",
+      "invoice_status": "pending",
+      "date": "2026-12-22",
+      "note": "Chưa thanh toán. Cập nhật số tiền khi có báo giá mộc đỏ bản in & biên bản nghiệm thu.",
+      "created": "2026-12-22T07:34:16",
+      "updated": "2026-12-22T07:34:16"
+    },
+    {
+      "id": "b5",
+      "stream": "su-kien-cs-22-12",
+      "title": "Ban nhạc — sự kiện CS 22/12 (chưa thanh toán)",
+      "vendor": "Ban nhạc",
+      "category": "other",
+      "planned": 0,
+      "actual": 0,
+      "status": "pending_approval",
+      "invoice_status": "pending",
+      "date": "2026-12-22",
+      "note": "Chưa thanh toán (liên quan m29 chờ kết quả onboard NCC). Cập nhật số tiền sau.",
+      "created": "2026-12-22T07:34:16",
+      "updated": "2026-12-22T07:34:16"
+    }
+  ]
 }

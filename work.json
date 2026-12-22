@@ -3,25 +3,26 @@
     "name": "Manulife Work",
     "note": "So viec Manulife cua Toan. Nguon su that (source of truth) cho moi dau muc viec Manulife. Sua qua mw.py; board.html duoc build lai sau moi thay doi.",
     "created": "2026-12-17T15:30:00",
-    "updated": "2026-12-20T21:07:24"
+    "updated": "2026-12-22T07:34:15"
   },
   "streams": [
     {
       "id": "su-kien-cop-20-12",
       "name": "Sự kiện COP 20/12",
       "date": "2026-12-20",
-      "status_line": "Đang ở bước gửi lại chứng từ (đã gửi ngày 20/12); đang chờ onboard NCC và các bước tiếp theo từ chị Hà.",
+      "status_line": "Sự kiện đã diễn ra xong (20/12). Đang đợi onboard NCC và công ty thanh toán trực tiếp 3.000.000đ để hoàn lại 1.500.000đ cho anh Sơn. Đã chi 120.000đ tiền bút (Toàn trả).",
       "note_ref": "notes/cop-event-2026-12-20.md",
-      "phase": "executing",
+      "phase": "wrapping",
       "health": "on_track"
     },
     {
       "id": "su-kien-cs-22-12",
       "name": "Sự kiện CS 22/12",
       "date": "2026-12-22",
-      "status_line": "Đang dừng ở bước onboard NCC — đang đợi giấy báo giá có mộc đỏ từ NCC. Vẫn cần gửi lại kế hoạch duyệt NS đám mây và in tờ rơi.",
+      "status_line": "Đã xử lý hết hậu cần & onboard NCC. Đợi sự kiện xong thu biên bản xác nhận hoàn thành dịch vụ + báo giá mộc đỏ bản in (Coco Green, Top Show Event), gửi lại danh sách tham dự và hoá đơn. Đã chuyển trước Coco Green 7.560.000đ; chưa TT ban nhạc & Top Show Event.",
       "note_ref": "notes/cs-event-2026-12-22.md",
-      "health": "blocked"
+      "health": "on_track",
+      "phase": "executing"
     },
     {
       "id": "ngan-sach-kho-qua",
@@ -46,6 +47,14 @@
     {
       "id": "thu-vien",
       "name": "Thư viện nghề Manulife"
+    },
+    {
+      "id": "su-kien-thu-sau-25-12",
+      "name": "Sự kiện Thứ Sáu 25/12",
+      "status_line": "Thứ Tư 23/12 xuất vinh danh và làm slide. Thứ Sáu 25/12 diễn ra sự kiện.",
+      "date": "2026-12-25",
+      "phase": "preparing",
+      "health": "on_track"
     }
   ],
   "items": [
@@ -77,12 +86,13 @@
       "id": "m3",
       "stream": "su-kien-cs-22-12",
       "title": "Khai báo NCC",
-      "status": "waiting",
+      "status": "done",
       "prio": "high",
       "due": "2026-12-21",
       "note": "Sự kiện CS 22/12. Cập nhật 20/12: đang dừng ở bước onboard NCC, đang đợi giấy báo giá có mộc đỏ từ NCC.",
       "created": "2026-12-17T15:30:00",
-      "updated": "2026-12-20T21:07:23"
+      "updated": "2026-12-22T07:34:11",
+      "done_at": "2026-12-22T07:34:11"
     },
     {
       "id": "m4",
@@ -293,12 +303,13 @@
       "id": "m24",
       "stream": "su-kien-cop-20-12",
       "title": "Lên set up bàn sự kiện lúc 07:00 sáng Chủ Nhật",
-      "status": "todo",
+      "status": "done",
       "prio": "high",
       "due": "2026-12-20",
       "note": "Sự kiện COP 20/12. Có mặt lúc 07:00 sáng Chủ Nhật.",
       "created": "2026-12-19T07:44:32",
-      "updated": "2026-12-19T07:44:32"
+      "updated": "2026-12-22T07:34:10",
+      "done_at": "2026-12-22T07:34:10"
     },
     {
       "id": "m25",
@@ -315,12 +326,13 @@
       "id": "m26",
       "stream": "su-kien-cs-22-12",
       "title": "Nhắc toàn bộ NCC nộp bảng giá có dấu mộc + thông tin & SĐT người đại diện",
-      "status": "todo",
+      "status": "done",
       "prio": "high",
       "due": "2026-12-20",
       "note": "Áp dụng cho tất cả vendor sự kiện CS 22/12 (bắt buộc: dấu mộc, họ tên người đại diện, SĐT người đại diện).",
       "created": "2026-12-19T07:44:33",
-      "updated": "2026-12-19T07:44:33"
+      "updated": "2026-12-22T07:34:11",
+      "done_at": "2026-12-22T07:34:11"
     },
     {
       "id": "m27",
@@ -340,9 +352,9 @@
       "status": "waiting",
       "prio": "high",
       "due": null,
-      "note": "Cập nhật 20/12: đang ở bước gửi lại các chứng từ, đã gửi kể từ ngày 20/12/2026. Chờ onboard NCC và các bước tiếp theo từ chị Hà.",
+      "note": "Đang đợi onboard NCC và công ty thanh toán trực tiếp 3.000.000đ (rồi hoàn lại 1.500.000đ anh Sơn ứng trước).",
       "created": "2026-12-20T21:07:23",
-      "updated": "2026-12-20T21:07:23"
+      "updated": "2026-12-22T07:34:10"
     },
     {
       "id": "m29",
@@ -354,6 +366,105 @@
       "note": "Cập nhật 20/12: đã gửi lại các giấy tờ để onboard NCC thành công, đang chờ kết quả. (Chưa xác định thuộc sự kiện nào — cần gắn vào COP 20/12, CS 22/12 hoặc luồng riêng nếu cần.)",
       "created": "2026-12-20T21:07:24",
       "updated": "2026-12-20T21:07:24"
+    },
+    {
+      "id": "m30",
+      "stream": "su-kien-cop-20-12",
+      "title": "Chờ công ty TT trực tiếp 3.000.000đ cho NCC và hoàn lại 1.500.000đ cho anh Sơn",
+      "status": "waiting",
+      "prio": "high",
+      "due": null,
+      "note": "Anh Sơn đã chuyển trước 1.500.000đ. Sau khi công ty TT 3.000.000đ trực tiếp cho NCC thì hoàn lại 1.500.000đ cho anh Sơn.",
+      "created": "2026-12-22T07:34:10",
+      "updated": "2026-12-22T07:34:10"
+    },
+    {
+      "id": "m31",
+      "stream": "su-kien-cs-22-12",
+      "title": "Thu biên bản xác nhận hoàn thành dịch vụ & báo giá mộc đỏ bản in — Coco Green",
+      "status": "todo",
+      "prio": "high",
+      "due": "2026-12-22",
+      "note": "Thu sau khi sự kiện CS 22/12 kết thúc.",
+      "created": "2026-12-22T07:34:12",
+      "updated": "2026-12-22T07:34:12"
+    },
+    {
+      "id": "m32",
+      "stream": "su-kien-cs-22-12",
+      "title": "Thu biên bản xác nhận hoàn thành dịch vụ & báo giá mộc đỏ bản in — Top Show Event",
+      "status": "todo",
+      "prio": "high",
+      "due": "2026-12-22",
+      "note": "Thu sau khi sự kiện CS 22/12 kết thúc.",
+      "created": "2026-12-22T07:34:12",
+      "updated": "2026-12-22T07:34:12"
+    },
+    {
+      "id": "m33",
+      "stream": "su-kien-cs-22-12",
+      "title": "Gửi lại danh sách tham dự sự kiện CS 22/12",
+      "status": "todo",
+      "prio": "high",
+      "due": "2026-12-23",
+      "note": "Bổ sung chứng từ sau sự kiện CS 22/12.",
+      "created": "2026-12-22T07:34:12",
+      "updated": "2026-12-22T07:34:12"
+    },
+    {
+      "id": "m34",
+      "stream": "su-kien-cs-22-12",
+      "title": "Gửi lại hoá đơn sự kiện CS 22/12",
+      "status": "todo",
+      "prio": "high",
+      "due": "2026-12-23",
+      "note": "Bổ sung chứng từ thanh toán sau sự kiện CS 22/12.",
+      "created": "2026-12-22T07:34:13",
+      "updated": "2026-12-22T07:34:13"
+    },
+    {
+      "id": "m35",
+      "stream": "tuyen-dung",
+      "title": "Xử lý trường hợp ngoại lệ cho ứng viên ở Quy Nhơn",
+      "status": "todo",
+      "prio": "high",
+      "due": null,
+      "note": "Cần bổ sung tên ứng viên và chi tiết ngoại lệ.",
+      "created": "2026-12-22T07:34:13",
+      "updated": "2026-12-22T07:34:13"
+    },
+    {
+      "id": "m36",
+      "stream": "su-kien-thu-sau-25-12",
+      "title": "Xuất vinh danh cho sự kiện Thứ Sáu 25/12",
+      "status": "todo",
+      "prio": "high",
+      "due": "2026-12-23",
+      "note": "Chuẩn bị trước sự kiện Thứ Sáu 25/12.",
+      "created": "2026-12-22T07:34:14",
+      "updated": "2026-12-22T07:34:14"
+    },
+    {
+      "id": "m37",
+      "stream": "su-kien-thu-sau-25-12",
+      "title": "Làm slide cho sự kiện Thứ Sáu 25/12",
+      "status": "todo",
+      "prio": "high",
+      "due": "2026-12-23",
+      "note": "Chuẩn bị trước sự kiện Thứ Sáu 25/12.",
+      "created": "2026-12-22T07:34:14",
+      "updated": "2026-12-22T07:34:14"
+    },
+    {
+      "id": "m38",
+      "stream": "su-kien-thu-sau-25-12",
+      "title": "Tổ chức sự kiện Thứ Sáu 25/12",
+      "status": "todo",
+      "prio": "high",
+      "due": "2026-12-25",
+      "note": "Theo dõi hậu cần và chứng từ sự kiện.",
+      "created": "2026-12-22T07:34:15",
+      "updated": "2026-12-22T07:34:15"
     }
   ]
 }

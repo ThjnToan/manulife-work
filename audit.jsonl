@@ -64,3 +64,12 @@
 {"ts": "2026-12-22T07:39:13", "actor": "cli", "action": "add", "detail": "m39 [Báo cáo & vận hành] Xuất data báo cáo & gửi lại hình ảnh báo cáo"}
 {"ts": "2026-12-22T07:39:13", "actor": "cli", "action": "add", "detail": "m40 [Báo cáo & vận hành] Làm slide cập nhật với CAO"}
 {"ts": "2026-12-22T07:39:14", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-22-12 status_line"}
+{"ts": "2026-12-22T07:46:16", "actor": "cli", "action": "stream add", "detail": "su-kien-cs-13-12 Sự kiện CS 13/12"}
+{"ts": "2026-12-22T07:46:17", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-13-12 phase=wrapping, health=on_track, status_line"}
+{"ts": "2026-12-22T07:46:17", "actor": "cli", "action": "add", "detail": "m41 [Sự kiện CS 13/12] Chờ công ty TT 29.000.000đ cho NCC & vendor hoàn ngược lại anh Sơn"}
+{"ts": "2026-12-22T07:46:17", "actor": "cli", "action": "budget add", "detail": "b8 Chi phí NCC sự kiện CS 13/12 (anh Sơn ứng toàn bộ) (planned=29000000, actual=29000000)"}
+{"ts": "2026-12-22T07:46:18", "actor": "cli", "action": "budget edit", "detail": "b3 Coco Green — chuyển trước sự kiện CS 22/12"}
+{"ts": "2026-12-22T07:46:18", "actor": "cli", "action": "budget edit", "detail": "b6 In ấn sự kiện CS 22/12"}
+{"ts": "2026-12-22T07:46:18", "actor": "cli", "action": "budget edit", "detail": "b7 In ấn sự kiện COP/SUB (Toàn tiền túi)"}
+{"ts": "2026-12-22T07:46:19", "actor": "cli", "action": "stream edit", "detail": "su-kien-thu-sau-25-12 status_line"}
+{"ts": "2026-12-22T07:46:19", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-22-12 status_line"}

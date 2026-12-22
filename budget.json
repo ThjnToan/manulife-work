@@ -3,7 +3,7 @@
     "currency": "VND",
     "total_budget": null,
     "note": "Sổ ngân sách và chi phí Manulife (lưu local, không đẩy public). Sửa qua Dashboard localhost hoặc mw.py budget.",
-    "updated": "2026-12-22T07:39:11"
+    "updated": "2026-12-22T07:46:18"
   },
   "entries": [
     {
@@ -49,10 +49,10 @@
       "status": "paid",
       "invoice_status": "pending",
       "date": "2026-12-22",
-      "note": "Tổng báo giá theo lời kể: 15.000.000đ (lưu ý: 7.560.000đ x 2 = 15.120.000đ — cần kiểm tra lại chênh 120.000đ/VAT). Còn lại dự kiến: 7.440.000đ. Chờ biên bản nghiệm thu, báo giá mộc đỏ bản in & hoá đơn.",
+      "note": "Tổng báo giá theo lời kể: 15.000.000đ (lưu ý: 7.560.000 x 2 = 15.120.000đ — cần check lại lệch 120k/VAT). Anh Sơn đã ứng trước 7.560.000đ. Còn lại dự kiến: 7.440.000đ. Chờ biên bản nghiệm thu, báo giá mộc đỏ bản in & hoá đơn.",
       "created": "2026-12-22T07:34:16",
-      "updated": "2026-12-22T07:39:10",
-      "payer": "Đã chuyển trước (đợi đối chiếu)"
+      "updated": "2026-12-22T07:46:18",
+      "payer": "Anh Sơn (ứng trước)"
     },
     {
       "id": "b4",
@@ -93,19 +93,19 @@
       "vendor": "",
       "category": "print",
       "planned": 140000,
-      "actual": 140000,
-      "status": "paid",
+      "actual": 0,
+      "status": "pending_approval",
       "invoice_status": "none",
-      "payer": "Chưa rõ (cần xác nhận)",
+      "payer": "Chưa thanh toán",
       "date": "2026-12-22",
-      "note": "Chi phí in ấn 140.000đ cho sự kiện CS 22/12. Cần xác nhận ai đã chi trả khoản này.",
+      "note": "Phải trả 140.000đ chi phí in ấn CS 22/12 nhưng CHƯA thanh toán.",
       "created": "2026-12-22T07:39:11",
-      "updated": "2026-12-22T07:39:11"
+      "updated": "2026-12-22T07:46:18"
     },
     {
       "id": "b7",
       "stream": "su-kien-cop-20-12",
-      "title": "In ấn sự kiện SUB (Toàn tiền túi)",
+      "title": "In ấn sự kiện COP/SUB (Toàn tiền túi)",
       "vendor": "",
       "category": "print",
       "planned": 30000,
@@ -114,9 +114,25 @@
       "invoice_status": "none",
       "payer": "Toàn (tiền túi)",
       "date": "2026-12-20",
-      "note": "Toàn tự chi tiền túi 30.000đ tiền in ấn ở sự kiện SUB vừa rồi (cần xác nhận 'SUB' là sự kiện riêng hay COP 20/12).",
+      "note": "Toàn tự trả tiền túi 30.000đ tiền in ấn (xem lại nếu gộp/tách với b2 120.000đ mua bút COP 20/12).",
       "created": "2026-12-22T07:39:11",
-      "updated": "2026-12-22T07:39:11"
+      "updated": "2026-12-22T07:46:18"
+    },
+    {
+      "id": "b8",
+      "stream": "su-kien-cs-13-12",
+      "title": "Chi phí NCC sự kiện CS 13/12 (anh Sơn ứng toàn bộ)",
+      "vendor": "",
+      "category": "other",
+      "planned": 29000000,
+      "actual": 29000000,
+      "status": "pending_approval",
+      "invoice_status": "submitted",
+      "payer": "Anh Sơn (ứng trước)",
+      "date": "2026-12-13",
+      "note": "Anh Sơn đã trả trước toàn bộ 29.000.000đ. Chờ công ty TT cho NCC rồi vendor chi trả ngược lại cho anh Sơn.",
+      "created": "2026-12-22T07:46:17",
+      "updated": "2026-12-22T07:46:17"
     }
   ]
 }

@@ -3,7 +3,7 @@
     "name": "Manulife Work",
     "note": "So viec Manulife cua Toan. Nguon su that (source of truth) cho moi dau muc viec Manulife. Sua qua mw.py; board.html duoc build lai sau moi thay doi.",
     "created": "2026-12-17T15:30:00",
-    "updated": "2026-12-22T07:39:14"
+    "updated": "2026-12-22T07:46:19"
   },
   "streams": [
     {
@@ -19,7 +19,7 @@
       "id": "su-kien-cs-22-12",
       "name": "Sự kiện CS 22/12",
       "date": "2026-12-22",
-      "status_line": "Đã xong hậu cần & onboard NCC. Đợi sự kiện xong thu biên bản nghiệm thu + báo giá mộc đỏ bản in (Coco Green, Top Show Event), gửi DS tham dự & hoá đơn. Chi phí: Coco Green 15tr (đã ứng 7,56tr), Ban nhạc 14tr (chưa TT), In ấn 140k, Top Show Event (chưa có giá/chưa TT).",
+      "status_line": "Đã xong hậu cần & onboard NCC. Đợi sự kiện xong thu biên bản nghiệm thu + báo giá mộc đỏ bản in (Coco Green, Top Show Event), gửi DS tham dự & hoá đơn. Chi phí: Coco Green 15tr (anh Sơn ứng 7,56tr), Ban nhạc 14tr (chưa TT), In ấn 140k (chưa TT), Top Show Event (chưa có giá/chưa TT).",
       "note_ref": "notes/cs-event-2026-12-22.md",
       "health": "on_track",
       "phase": "executing"
@@ -51,9 +51,17 @@
     {
       "id": "su-kien-thu-sau-25-12",
       "name": "Sự kiện Thứ Sáu hàng tuần",
-      "status_line": "Diễn ra Thứ Sáu hàng tuần (TRỪ NGÀY LỄ — loại trừ Thứ Sáu 01/01/2027). Thứ Tư hàng tuần xuất vinh danh & làm slide. Kỳ gần nhất: 25/12/2026; kỳ kế sau nghỉ lễ: 08/01/2027.",
+      "status_line": "Xác nhận Thứ Sáu 25/12 VẪN DIỄN RA bình thường. Lặp Thứ Sáu hàng tuần, trừ ngày lễ (loại trừ 01/01/2027 → kỳ kế tiếp 08/01/2027). Thứ Tư hàng tuần xuất vinh danh & làm slide.",
       "date": "2026-12-25",
       "phase": "preparing",
+      "health": "on_track"
+    },
+    {
+      "id": "su-kien-cs-13-12",
+      "name": "Sự kiện CS 13/12",
+      "status_line": "Anh Sơn đã trả trước toàn bộ 29.000.000đ. Đang đợi công ty TT cho NCC rồi vendor hoàn lại 29.000.000đ cho anh Sơn.",
+      "date": "2026-12-13",
+      "phase": "wrapping",
       "health": "on_track"
     }
   ],
@@ -492,6 +500,17 @@
       "created": "2026-12-22T07:39:13",
       "updated": "2026-12-22T07:39:13",
       "cadence": "Thứ Bảy hàng tuần"
+    },
+    {
+      "id": "m41",
+      "stream": "su-kien-cs-13-12",
+      "title": "Chờ công ty TT 29.000.000đ cho NCC & vendor hoàn ngược lại anh Sơn",
+      "status": "waiting",
+      "prio": "high",
+      "due": null,
+      "note": "Anh Sơn đã ứng toàn bộ 29.000.000đ cho sự kiện CS 13/12.",
+      "created": "2026-12-22T07:46:17",
+      "updated": "2026-12-22T07:46:17"
     }
   ]
 }

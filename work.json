@@ -3,7 +3,7 @@
     "name": "Manulife Work",
     "note": "So viec Manulife cua Toan. Nguon su that (source of truth) cho moi dau muc viec Manulife. Sua qua mw.py; board.html duoc build lai sau moi thay doi.",
     "created": "2026-12-17T15:30:00",
-    "updated": "2026-12-22T07:46:19"
+    "updated": "2026-12-22T08:52:49"
   },
   "streams": [
     {
@@ -511,6 +511,17 @@
       "note": "Anh Sơn đã ứng toàn bộ 29.000.000đ cho sự kiện CS 13/12.",
       "created": "2026-12-22T07:46:17",
       "updated": "2026-12-22T07:46:17"
+    },
+    {
+      "id": "m42",
+      "stream": "bao-cao-van-hanh",
+      "title": "Hỏi bên UCM phân khách hàng mồ côi từ SCB về cho Central",
+      "status": "todo",
+      "prio": "medium",
+      "due": null,
+      "note": "Phối hợp với UCM về việc phân bổ tệp khách hàng mồ côi từ SCB về miền Trung (Central).",
+      "created": "2026-12-22T08:52:49",
+      "updated": "2026-12-22T08:52:49"
     }
   ]
 }

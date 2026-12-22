@@ -73,3 +73,4 @@
 {"ts": "2026-12-22T07:46:18", "actor": "cli", "action": "budget edit", "detail": "b7 In ấn sự kiện COP/SUB (Toàn tiền túi)"}
 {"ts": "2026-12-22T07:46:19", "actor": "cli", "action": "stream edit", "detail": "su-kien-thu-sau-25-12 status_line"}
 {"ts": "2026-12-22T07:46:19", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-22-12 status_line"}
+{"ts": "2026-12-22T08:52:49", "actor": "cli", "action": "add", "detail": "m42 [Báo cáo & vận hành] Hỏi bên UCM phân khách hàng mồ côi từ SCB về cho Central"}

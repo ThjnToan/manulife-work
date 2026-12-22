@@ -1,6 +1,6 @@
 # Manulife Work
 
-Bảng điều phối dự án, công việc, chi phí và kho quà Manulife của Toàn.
+Bảng điều phối dự án, công việc, nhà cung cấp (NCC), chi phí và kho quà Manulife của Toàn.
 
 https://thjntoan.github.io/manulife-work/
 

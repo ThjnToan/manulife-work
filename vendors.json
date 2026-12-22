@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "note": "Sổ theo dõi nhà cung cấp (NCC / Vendor) và tiến độ onboard, chứng từ Manulife. Không đưa số điện thoại cá nhân nhạy cảm nếu publish public.",
+    "updated": "2026-12-22T07:16:00"
+  },
+  "vendors": [
+    {
+      "id": "v1",
+      "name": "NCC Sự kiện COP 20/12",
+      "category": "other",
+      "stream": "su-kien-cop-20-12",
+      "contact_name": "",
+      "contact_phone": "",
+      "owner": "chị Hà",
+      "status": "submitted",
+      "quote_stamped": false,
+      "rep_info": false,
+      "docs_submitted": true,
+      "onboarded": false,
+      "quoted_amount": 0,
+      "due": "2026-12-20",
+      "note": "Khởi tạo từ m28: đã gửi lại chứng từ ngày 20/12/2026, đang chờ onboard NCC và các bước tiếp theo từ chị Hà. Cập nhật tên NCC thực tế khi chốt.",
+      "created": "2026-12-22T07:16:00",
+      "updated": "2026-12-22T07:16:00"
+    },
+    {
+      "id": "v2",
+      "name": "NCC Sự kiện CS 22/12",
+      "category": "other",
+      "stream": "su-kien-cs-22-12",
+      "contact_name": "",
+      "contact_phone": "",
+      "owner": "",
+      "status": "blocked",
+      "quote_stamped": false,
+      "rep_info": false,
+      "docs_submitted": false,
+      "onboarded": false,
+      "quoted_amount": 0,
+      "due": "2026-12-21",
+      "note": "Khởi tạo từ m3/m26: đang dừng ở bước onboard NCC — đợi giấy báo giá có dấu mộc đỏ và thông tin + SĐT người đại diện.",
+      "created": "2026-12-22T07:16:00",
+      "updated": "2026-12-22T07:16:00"
+    },
+    {
+      "id": "v3",
+      "name": "Ban nhạc",
+      "category": "media",
+      "stream": "bao-cao-van-hanh",
+      "contact_name": "",
+      "contact_phone": "",
+      "owner": "",
+      "status": "submitted",
+      "quote_stamped": false,
+      "rep_info": false,
+      "docs_submitted": true,
+      "onboarded": false,
+      "quoted_amount": 0,
+      "due": null,
+      "note": "Khởi tạo từ m29: đã gửi lại giấy tờ để onboard NCC (20/12), đang chờ kết quả. Gắn vào đúng sự kiện (COP 20/12 hoặc CS 22/12) khi xác nhận.",
+      "created": "2026-12-22T07:16:00",
+      "updated": "2026-12-22T07:16:00"
+    }
+  ]
+}

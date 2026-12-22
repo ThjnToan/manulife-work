@@ -3,14 +3,14 @@
     "name": "Manulife Work",
     "note": "So viec Manulife cua Toan. Nguon su that (source of truth) cho moi dau muc viec Manulife. Sua qua mw.py; board.html duoc build lai sau moi thay doi.",
     "created": "2026-12-17T15:30:00",
-    "updated": "2026-12-19T07:47:59"
+    "updated": "2026-12-20T21:07:24"
   },
   "streams": [
     {
       "id": "su-kien-cop-20-12",
       "name": "Sự kiện COP 20/12",
       "date": "2026-12-20",
-      "status_line": "Đã xong khai báo NCC và đặt ly. Sáng CN 20/12 lên lúc 07:00 set up bàn, sau đó thu thập bảng báo giá gốc có dấu mộc.",
+      "status_line": "Đang ở bước gửi lại chứng từ (đã gửi ngày 20/12); đang chờ onboard NCC và các bước tiếp theo từ chị Hà.",
       "note_ref": "notes/cop-event-2026-12-20.md",
       "phase": "executing",
       "health": "on_track"
@@ -19,8 +19,9 @@
       "id": "su-kien-cs-22-12",
       "name": "Sự kiện CS 22/12",
       "date": "2026-12-22",
-      "status_line": "Đang ở bước khai báo NCC; cần gửi lại kế hoạch sự kiện để duyệt NS đám mây.",
-      "note_ref": "notes/cs-event-2026-12-22.md"
+      "status_line": "Đang dừng ở bước onboard NCC — đang đợi giấy báo giá có mộc đỏ từ NCC. Vẫn cần gửi lại kế hoạch duyệt NS đám mây và in tờ rơi.",
+      "note_ref": "notes/cs-event-2026-12-22.md",
+      "health": "blocked"
     },
     {
       "id": "ngan-sach-kho-qua",
@@ -76,12 +77,12 @@
       "id": "m3",
       "stream": "su-kien-cs-22-12",
       "title": "Khai báo NCC",
-      "status": "doing",
+      "status": "waiting",
       "prio": "high",
       "due": "2026-12-21",
-      "note": "Sự kiện CS 22/12. Đang ở bước này.",
+      "note": "Sự kiện CS 22/12. Cập nhật 20/12: đang dừng ở bước onboard NCC, đang đợi giấy báo giá có mộc đỏ từ NCC.",
       "created": "2026-12-17T15:30:00",
-      "updated": "2026-12-17T15:30:00"
+      "updated": "2026-12-20T21:07:23"
     },
     {
       "id": "m4",
@@ -331,6 +332,28 @@
       "note": "Lưu ý chung khi làm việc với mọi nhà cung cấp cho tất cả sự kiện sắp tới.",
       "created": "2026-12-19T07:44:33",
       "updated": "2026-12-19T07:44:33"
+    },
+    {
+      "id": "m28",
+      "stream": "su-kien-cop-20-12",
+      "title": "Chờ onboard NCC và các bước tiếp theo từ chị Hà",
+      "status": "waiting",
+      "prio": "high",
+      "due": null,
+      "note": "Cập nhật 20/12: đang ở bước gửi lại các chứng từ, đã gửi kể từ ngày 20/12/2026. Chờ onboard NCC và các bước tiếp theo từ chị Hà.",
+      "created": "2026-12-20T21:07:23",
+      "updated": "2026-12-20T21:07:23"
+    },
+    {
+      "id": "m29",
+      "stream": "bao-cao-van-hanh",
+      "title": "Ban nhạc: chờ kết quả onboard NCC",
+      "status": "waiting",
+      "prio": "high",
+      "due": null,
+      "note": "Cập nhật 20/12: đã gửi lại các giấy tờ để onboard NCC thành công, đang chờ kết quả. (Chưa xác định thuộc sự kiện nào — cần gắn vào COP 20/12, CS 22/12 hoặc luồng riêng nếu cần.)",
+      "created": "2026-12-20T21:07:24",
+      "updated": "2026-12-20T21:07:24"
     }
   ]
 }

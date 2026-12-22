@@ -22,3 +22,8 @@
 {"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m26 [Sự kiện CS 22/12] Nhắc toàn bộ NCC nộp bảng giá có dấu mộc + thông tin & SĐT người đại diện"}
 {"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m27 [Báo cáo & vận hành] Nhắc toàn bộ vendor các sự kiện tới: bảng giá có dấu mộc, thông tin & SĐT người đại diện"}
 {"ts": "2026-12-19T07:47:59", "actor": "cli", "action": "stream del", "detail": "su-kien-da-lat-19-12 (completed, removed per user)"}
+{"ts": "2026-12-20T21:07:23", "actor": "cli", "action": "stream edit", "detail": "su-kien-cop-20-12 status_line"}
+{"ts": "2026-12-20T21:07:23", "actor": "cli", "action": "add", "detail": "m28 [Sự kiện COP 20/12] Chờ onboard NCC và các bước tiếp theo từ chị Hà"}
+{"ts": "2026-12-20T21:07:23", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-22-12 health=blocked, status_line"}
+{"ts": "2026-12-20T21:07:23", "actor": "cli", "action": "edit", "detail": "m3 status=waiting, note"}
+{"ts": "2026-12-20T21:07:24", "actor": "cli", "action": "add", "detail": "m29 [Báo cáo & vận hành] Ban nhạc: chờ kết quả onboard NCC"}

@@ -3,7 +3,7 @@
     "name": "Manulife Work",
     "note": "So viec Manulife cua Toan. Nguon su that (source of truth) cho moi dau muc viec Manulife. Sua qua mw.py; board.html duoc build lai sau moi thay doi.",
     "created": "2026-12-17T15:30:00",
-    "updated": "2026-12-22T07:34:15"
+    "updated": "2026-12-22T07:39:14"
   },
   "streams": [
     {
@@ -19,7 +19,7 @@
       "id": "su-kien-cs-22-12",
       "name": "Sự kiện CS 22/12",
       "date": "2026-12-22",
-      "status_line": "Đã xử lý hết hậu cần & onboard NCC. Đợi sự kiện xong thu biên bản xác nhận hoàn thành dịch vụ + báo giá mộc đỏ bản in (Coco Green, Top Show Event), gửi lại danh sách tham dự và hoá đơn. Đã chuyển trước Coco Green 7.560.000đ; chưa TT ban nhạc & Top Show Event.",
+      "status_line": "Đã xong hậu cần & onboard NCC. Đợi sự kiện xong thu biên bản nghiệm thu + báo giá mộc đỏ bản in (Coco Green, Top Show Event), gửi DS tham dự & hoá đơn. Chi phí: Coco Green 15tr (đã ứng 7,56tr), Ban nhạc 14tr (chưa TT), In ấn 140k, Top Show Event (chưa có giá/chưa TT).",
       "note_ref": "notes/cs-event-2026-12-22.md",
       "health": "on_track",
       "phase": "executing"
@@ -50,8 +50,8 @@
     },
     {
       "id": "su-kien-thu-sau-25-12",
-      "name": "Sự kiện Thứ Sáu 25/12",
-      "status_line": "Thứ Tư 23/12 xuất vinh danh và làm slide. Thứ Sáu 25/12 diễn ra sự kiện.",
+      "name": "Sự kiện Thứ Sáu hàng tuần",
+      "status_line": "Diễn ra Thứ Sáu hàng tuần (TRỪ NGÀY LỄ — loại trừ Thứ Sáu 01/01/2027). Thứ Tư hàng tuần xuất vinh danh & làm slide. Kỳ gần nhất: 25/12/2026; kỳ kế sau nghỉ lễ: 08/01/2027.",
       "date": "2026-12-25",
       "phase": "preparing",
       "health": "on_track"
@@ -436,35 +436,62 @@
     {
       "id": "m36",
       "stream": "su-kien-thu-sau-25-12",
-      "title": "Xuất vinh danh cho sự kiện Thứ Sáu 25/12",
+      "title": "Xuất vinh danh cho sự kiện Thứ Sáu",
       "status": "todo",
       "prio": "high",
       "due": "2026-12-23",
-      "note": "Chuẩn bị trước sự kiện Thứ Sáu 25/12.",
+      "note": "Chuẩn bị trước sự kiện Thứ Sáu hàng tuần (loại trừ tuần 01/01/2027).",
       "created": "2026-12-22T07:34:14",
-      "updated": "2026-12-22T07:34:14"
+      "updated": "2026-12-22T07:39:12",
+      "cadence": "Thứ Tư hàng tuần (trừ tuần lễ)"
     },
     {
       "id": "m37",
       "stream": "su-kien-thu-sau-25-12",
-      "title": "Làm slide cho sự kiện Thứ Sáu 25/12",
+      "title": "Làm slide cho sự kiện Thứ Sáu",
       "status": "todo",
       "prio": "high",
       "due": "2026-12-23",
-      "note": "Chuẩn bị trước sự kiện Thứ Sáu 25/12.",
+      "note": "Chuẩn bị trước sự kiện Thứ Sáu hàng tuần (loại trừ tuần 01/01/2027).",
       "created": "2026-12-22T07:34:14",
-      "updated": "2026-12-22T07:34:14"
+      "updated": "2026-12-22T07:39:12",
+      "cadence": "Thứ Tư hàng tuần (trừ tuần lễ)"
     },
     {
       "id": "m38",
       "stream": "su-kien-thu-sau-25-12",
-      "title": "Tổ chức sự kiện Thứ Sáu 25/12",
+      "title": "Tổ chức sự kiện Thứ Sáu (trừ lễ 01/01/2027)",
       "status": "todo",
       "prio": "high",
       "due": "2026-12-25",
-      "note": "Theo dõi hậu cần và chứng từ sự kiện.",
+      "note": "Lặp hàng tuần vào Thứ Sáu. Loại trừ ngày lễ 01/01/2027 (Tết Dương lịch) → kỳ kế tiếp sau 25/12 là 08/01/2027.",
       "created": "2026-12-22T07:34:15",
-      "updated": "2026-12-22T07:34:15"
+      "updated": "2026-12-22T07:39:13",
+      "cadence": "Thứ Sáu hàng tuần (trừ lễ)"
+    },
+    {
+      "id": "m39",
+      "stream": "bao-cao-van-hanh",
+      "title": "Xuất data báo cáo & gửi lại hình ảnh báo cáo",
+      "status": "todo",
+      "prio": "high",
+      "due": "2026-12-26",
+      "note": "Cần làm ngay Thứ Bảy 26/12.",
+      "created": "2026-12-22T07:39:13",
+      "updated": "2026-12-22T07:39:13",
+      "cadence": "Thứ Bảy hàng tuần"
+    },
+    {
+      "id": "m40",
+      "stream": "bao-cao-van-hanh",
+      "title": "Làm slide cập nhật với CAO",
+      "status": "todo",
+      "prio": "high",
+      "due": "2026-12-26",
+      "note": "Cần làm ngay Thứ Bảy 26/12.",
+      "created": "2026-12-22T07:39:13",
+      "updated": "2026-12-22T07:39:13",
+      "cadence": "Thứ Bảy hàng tuần"
     }
   ]
 }

@@ -49,3 +49,18 @@
 {"ts": "2026-12-22T07:34:16", "actor": "cli", "action": "budget add", "detail": "b3 Coco Green — chuyển trước sự kiện CS 22/12 (planned=7560000, actual=7560000)"}
 {"ts": "2026-12-22T07:34:16", "actor": "cli", "action": "budget add", "detail": "b4 Top Show Event — sự kiện CS 22/12 (chưa thanh toán) (planned=0, actual=0)"}
 {"ts": "2026-12-22T07:34:16", "actor": "cli", "action": "budget add", "detail": "b5 Ban nhạc — sự kiện CS 22/12 (chưa thanh toán) (planned=0, actual=0)"}
+{"ts": "2026-12-22T07:39:09", "actor": "cli", "action": "budget edit", "detail": "b1 Chi phí NCC COP 20/12 (anh Sơn ứng trước 1,5tr)"}
+{"ts": "2026-12-22T07:39:10", "actor": "cli", "action": "budget edit", "detail": "b2 Tiền bút sự kiện COP 20/12 (Toàn trả)"}
+{"ts": "2026-12-22T07:39:10", "actor": "cli", "action": "budget edit", "detail": "b3 Coco Green — chuyển trước sự kiện CS 22/12"}
+{"ts": "2026-12-22T07:39:10", "actor": "cli", "action": "budget edit", "detail": "b4 Top Show Event — sự kiện CS 22/12 (chưa thanh toán)"}
+{"ts": "2026-12-22T07:39:11", "actor": "cli", "action": "budget edit", "detail": "b5 Ban nhạc — sự kiện CS 22/12 (chưa thanh toán)"}
+{"ts": "2026-12-22T07:39:11", "actor": "cli", "action": "budget add", "detail": "b6 In ấn sự kiện CS 22/12 (planned=140000, actual=140000)"}
+{"ts": "2026-12-22T07:39:11", "actor": "cli", "action": "budget add", "detail": "b7 In ấn sự kiện SUB (Toàn tiền túi) (planned=30000, actual=30000)"}
+{"ts": "2026-12-22T07:39:11", "actor": "cli", "action": "stream rename", "detail": "su-kien-thu-sau-25-12 -> Sự kiện Thứ Sáu hàng tuần"}
+{"ts": "2026-12-22T07:39:12", "actor": "cli", "action": "stream edit", "detail": "su-kien-thu-sau-25-12 phase=preparing, health=on_track, status_line, date=2026-12-25"}
+{"ts": "2026-12-22T07:39:12", "actor": "cli", "action": "edit", "detail": "m36 title, note, cadence"}
+{"ts": "2026-12-22T07:39:12", "actor": "cli", "action": "edit", "detail": "m37 title, note, cadence"}
+{"ts": "2026-12-22T07:39:13", "actor": "cli", "action": "edit", "detail": "m38 title, note, cadence"}
+{"ts": "2026-12-22T07:39:13", "actor": "cli", "action": "add", "detail": "m39 [Báo cáo & vận hành] Xuất data báo cáo & gửi lại hình ảnh báo cáo"}
+{"ts": "2026-12-22T07:39:13", "actor": "cli", "action": "add", "detail": "m40 [Báo cáo & vận hành] Làm slide cập nhật với CAO"}
+{"ts": "2026-12-22T07:39:14", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-22-12 status_line"}

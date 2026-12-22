@@ -3,7 +3,7 @@
     "currency": "VND",
     "total_budget": null,
     "note": "Sổ ngân sách và chi phí Manulife (lưu local, không đẩy public). Sửa qua Dashboard localhost hoặc mw.py budget.",
-    "updated": "2026-12-22T07:34:16"
+    "updated": "2026-12-22T07:39:11"
   },
   "entries": [
     {
@@ -19,7 +19,8 @@
       "date": "2026-12-20",
       "note": "Anh Sơn đã chuyển trước 1.500.000đ. Chờ công ty TT trực tiếp 3.000.000đ cho NCC rồi hoàn lại 1.500.000đ cho anh Sơn.",
       "created": "2026-12-22T07:34:15",
-      "updated": "2026-12-22T07:34:15"
+      "updated": "2026-12-22T07:39:09",
+      "payer": "Anh Sơn (ứng trước)"
     },
     {
       "id": "b2",
@@ -34,7 +35,8 @@
       "date": "2026-12-20",
       "note": "Toàn đã tự thanh toán 120.000đ.",
       "created": "2026-12-22T07:34:15",
-      "updated": "2026-12-22T07:34:15"
+      "updated": "2026-12-22T07:39:10",
+      "payer": "Toàn (tiền túi)"
     },
     {
       "id": "b3",
@@ -42,14 +44,15 @@
       "title": "Coco Green — chuyển trước sự kiện CS 22/12",
       "vendor": "Coco Green",
       "category": "other",
-      "planned": 7560000,
+      "planned": 15000000,
       "actual": 7560000,
       "status": "paid",
       "invoice_status": "pending",
       "date": "2026-12-22",
-      "note": "Đã chuyển trước 7.560.000đ. Chờ biên bản nghiệm thu, báo giá mộc đỏ bản in và hoá đơn.",
+      "note": "Tổng báo giá theo lời kể: 15.000.000đ (lưu ý: 7.560.000đ x 2 = 15.120.000đ — cần kiểm tra lại chênh 120.000đ/VAT). Còn lại dự kiến: 7.440.000đ. Chờ biên bản nghiệm thu, báo giá mộc đỏ bản in & hoá đơn.",
       "created": "2026-12-22T07:34:16",
-      "updated": "2026-12-22T07:34:16"
+      "updated": "2026-12-22T07:39:10",
+      "payer": "Đã chuyển trước (đợi đối chiếu)"
     },
     {
       "id": "b4",
@@ -64,7 +67,8 @@
       "date": "2026-12-22",
       "note": "Chưa thanh toán. Cập nhật số tiền khi có báo giá mộc đỏ bản in & biên bản nghiệm thu.",
       "created": "2026-12-22T07:34:16",
-      "updated": "2026-12-22T07:34:16"
+      "updated": "2026-12-22T07:39:10",
+      "payer": "Chưa thanh toán"
     },
     {
       "id": "b5",
@@ -72,14 +76,47 @@
       "title": "Ban nhạc — sự kiện CS 22/12 (chưa thanh toán)",
       "vendor": "Ban nhạc",
       "category": "other",
-      "planned": 0,
+      "planned": 14000000,
       "actual": 0,
       "status": "pending_approval",
       "invoice_status": "pending",
       "date": "2026-12-22",
-      "note": "Chưa thanh toán (liên quan m29 chờ kết quả onboard NCC). Cập nhật số tiền sau.",
+      "note": "Tổng chi phí ban nhạc: 14.000.000đ. Chưa thanh toán (xem thêm m29 chờ kết quả onboard NCC).",
       "created": "2026-12-22T07:34:16",
-      "updated": "2026-12-22T07:34:16"
+      "updated": "2026-12-22T07:39:11",
+      "payer": "Chưa thanh toán"
+    },
+    {
+      "id": "b6",
+      "stream": "su-kien-cs-22-12",
+      "title": "In ấn sự kiện CS 22/12",
+      "vendor": "",
+      "category": "print",
+      "planned": 140000,
+      "actual": 140000,
+      "status": "paid",
+      "invoice_status": "none",
+      "payer": "Chưa rõ (cần xác nhận)",
+      "date": "2026-12-22",
+      "note": "Chi phí in ấn 140.000đ cho sự kiện CS 22/12. Cần xác nhận ai đã chi trả khoản này.",
+      "created": "2026-12-22T07:39:11",
+      "updated": "2026-12-22T07:39:11"
+    },
+    {
+      "id": "b7",
+      "stream": "su-kien-cop-20-12",
+      "title": "In ấn sự kiện SUB (Toàn tiền túi)",
+      "vendor": "",
+      "category": "print",
+      "planned": 30000,
+      "actual": 30000,
+      "status": "paid",
+      "invoice_status": "none",
+      "payer": "Toàn (tiền túi)",
+      "date": "2026-12-20",
+      "note": "Toàn tự chi tiền túi 30.000đ tiền in ấn ở sự kiện SUB vừa rồi (cần xác nhận 'SUB' là sự kiện riêng hay COP 20/12).",
+      "created": "2026-12-22T07:39:11",
+      "updated": "2026-12-22T07:39:11"
     }
   ]
 }

@@ -436,6 +436,12 @@ code { font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono",
 .kpi-cell.tone-red .kval { color: var(--red); }
 .kpi-cell.tone-amber .kval { color: var(--amber); }
 .kpi-cell.tone-green .kval { color: var(--green-ink); }
+.kpi-cell[data-kpi], .kpi-cell[data-goto-tab] { cursor: pointer; }
+.kpi-cell[data-kpi]:hover, .kpi-cell[data-goto-tab]:hover { background: var(--surface-2); }
+.attn-sum { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); align-items: center; }
+.attn-sum .as-over { color: var(--red); font-weight: 600; }
+.attn-sum .as-today { color: var(--amber); font-weight: 600; }
+.attn-more { padding: 10px 16px; border-top: 1px solid var(--line-soft); }
 .ksub { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .kpi-mini-bar { margin-top: 4px; height: 3px; background: var(--line); border-radius: 999px; overflow: hidden; }
 .kpi-mini-bar i { display: block; height: 100%; background: var(--green); }
@@ -726,6 +732,10 @@ table.data-table tbody tr:hover td, table.data-table tbody tr:hover th { backgro
   table.data-table tbody th { position: sticky; inset-block-start: 0; background: var(--surface-2); border-bottom: 1px solid var(--line); }
   table.data-table tbody td { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: right !important; padding: 8px 12px; }
   table.data-table tbody td::before { content: attr(data-label); font-weight: 500; color: var(--muted); text-align: left; font-size: 12px; }
+}
+
+@container (width >= 860px) {
+  table.data-table.wide { min-width: 1140px; }
 }
 
 /* ---------------- Project Drill-down ---------------- */
@@ -1401,7 +1411,7 @@ dialog::backdrop { background: rgba(12, 16, 14, 0.44); backdrop-filter: blur(2px
         <div class="field full">
           <label style="display:flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;">
             <input id="ghSessionOnly" type="checkbox" checked style="min-height:18px;width:18px;accent-color:var(--green);">
-            <span>Chỉ nhớ trong phiên mở tab này (<code>sessionStorage</code> — an toàn cho máy công ty)</span>
+            <span>Chỉ nhớ trong phiên mở tab này (<code>sessionStorage</code>, an toàn cho máy công ty)</span>
           </label>
           <span class="hint">Bỏ tích để lưu lâu dài trên máy cá nhân. Token chỉ gửi thẳng tới <code>api.github.com</code>.</span>
         </div>
@@ -1655,7 +1665,7 @@ async function ghPutFile(path, contentText, commitMsg) {
   });
   if (res.status === 409 || res.status === 422) {
     await ghPullAll().catch(() => {});
-    throw new Error("Dữ liệu vừa thay đổi ở nơi khác — đã tải bản mới nhất, hãy thử lưu lại.");
+    throw new Error("Dữ liệu vừa thay đổi ở nơi khác. Đã tải bản mới nhất, hãy thử lưu lại.");
   }
   if (!res.ok) {
     let msg = "HTTP " + res.status;
@@ -1946,6 +1956,7 @@ function fmtCompactVND(n) {
   return v + "đ";
 }
 function sMap() { const m = {}; (STORE.work.streams || []).forEach(s => { m[s.id] = s; }); return m; }
+function shortStreamName(id) { const s = sMap()[id]; return s ? s.name.replace(/^Sự kiện\s+/i, "") : (id || "Chung"); }
 function dueBits(it) {
   if (!it.due) return { txt: "", cls: "" };
   const d = deltaDays(it.due);
@@ -2091,7 +2102,22 @@ function renderChrome() {
   navEl.innerHTML = nav.join("");
 
   const stamps = [STORE.work.meta?.updated, STORE.vendors?.meta?.updated, STORE.budget.meta?.updated, STORE.gifts.meta?.updated].filter(Boolean).sort();
-  document.getElementById("built").textContent = stamps.length ? stamps[stamps.length - 1].replace("T", " ").slice(0, 16) : "—";
+  const builtEl = document.getElementById("built");
+  if (stamps.length) {
+    const iso = stamps[stamps.length - 1];
+    const when = new Date(iso);
+    let rel = "";
+    if (!isNaN(when)) {
+      const mins = Math.max(0, Math.round((Date.now() - when.getTime()) / 60000));
+      if (mins < 1) rel = "vừa xong";
+      else if (mins < 60) rel = mins + " phút trước";
+      else if (mins < 1440) rel = Math.floor(mins / 60) + " giờ trước";
+      else rel = Math.floor(mins / 1440) + " ngày trước";
+    }
+    builtEl.textContent = iso.replace("T", " ").slice(0, 16) + (rel ? " · " + rel : "");
+  } else {
+    builtEl.textContent = "—";
+  }
   const ptEl = document.getElementById("pageTitle");
   if (ptEl) {
     ptEl.textContent = (ui.tab === "overview" && ui.stream && sMap()[ui.stream]) ? sMap()[ui.stream].name : (TAB_TITLES[ui.tab] || "Manulife Work");
@@ -2107,8 +2133,8 @@ function calcBudgetSummary(streamFilter = "") {
   return { count: entries.length, entries, planned, actual, paid, total };
 }
 
-function kpiCell(label, val, sub, tone = "", extraHtml = "") {
-  return '<div class="kpi-cell ' + tone + '"><span class="klbl">' + esc(label) + '</span><span class="kval">' + val + '</span>' + extraHtml + '<span class="ksub">' + sub + '</span></div>';
+function kpiCell(label, val, sub, tone = "", extraHtml = "", attrs = "") {
+  return '<div class="kpi-cell ' + tone + '"' + (attrs ? " " + attrs : "") + '><span class="klbl">' + esc(label) + '</span><span class="kval">' + val + '</span>' + extraHtml + '<span class="ksub">' + sub + '</span></div>';
 }
 
 function renderOverview() {
@@ -2156,14 +2182,14 @@ function renderOverview() {
       '</div>' +
       stepperHtml +
       (s.objective ? '<p class="proj-obj"><b>Mục tiêu:</b> ' + esc(s.objective) + '</p>' : '') +
-      '<div class="proj-status-box">' + esc(s.status_line || "Chưa có cập nhật tổng quan — bấm “Cập nhật” để ghi nhận tiến độ hiện tại.") + '</div>' +
+      '<div class="proj-status-box">' + esc(s.status_line || "Chưa có cập nhật tổng quan: bấm “Cập nhật” để ghi nhận tiến độ hiện tại.") + '</div>' +
       '</section>';
 
     const pkpis = '<section class="kpi-strip cols-4">' + [
       kpiCell("Tiến độ", st.pct + "%", st.done + "/" + st.act.length + " hoàn tất" + (st.doing ? " · " + st.doing + " đang làm" : ""), "tone-green", '<div class="kpi-mini-bar"><i style="width:' + st.pct + '%"></i></div>'),
-      kpiCell("Việc đang mở", st.open, st.over ? (st.over + " quá hạn · " + st.doing + " đang làm") : (st.doing + " đang làm"), st.over ? "tone-red" : ""),
-      kpiCell("Thực chi", fmtCompactVND(bSum.actual), s.budget_allocated ? ("trên NS " + fmtCompactVND(s.budget_allocated)) : (bSum.count ? ("dự toán " + fmtCompactVND(bSum.planned)) : "chưa ghi chi phí")),
-      kpiCell("Quà gắn dự án", gOut, st.moves.length + " lượt giao dịch"),
+      kpiCell("Việc đang mở", st.open, st.over ? (st.over + " quá hạn · " + st.doing + " đang làm") : (st.doing + " đang làm"), st.over ? "tone-red" : "", "", 'data-goto-tab="tasks"'),
+      kpiCell("Thực chi", fmtCompactVND(bSum.actual), s.budget_allocated ? ("trên NS " + fmtCompactVND(s.budget_allocated)) : (bSum.count ? ("dự toán " + fmtCompactVND(bSum.planned)) : "chưa ghi chi phí"), "", "", 'data-goto-tab="budget"'),
+      kpiCell("Quà gắn dự án", gOut, st.moves.length + " lượt giao dịch", "", "", 'data-goto-tab="gifts"'),
     ].join("") + '</section>';
 
     const openTasks = sortItems(st.its.filter(i => !CLOSED.includes(i.status)));
@@ -2225,13 +2251,36 @@ function renderOverview() {
   const gUnits = (STORE.gifts.items || []).reduce((s, x) => s + (Number(x.stock) || 0), 0);
 
   const metricStrip = '<section class="kpi-strip">' + [
-    kpiCell("Đang triển khai", activeProjs.length, "trên " + streams.length + " luồng"),
-    kpiCell("Cần chú ý", riskProjs.length, "rủi ro, kẹt hoặc quá hạn", riskProjs.length ? "tone-red" : ""),
+    kpiCell("Đang triển khai", activeProjs.length, "trên " + streams.length + " luồng", "", "", 'data-kpi="active"'),
+    kpiCell("Cần chú ý", riskProjs.length, "rủi ro, kẹt hoặc quá hạn", riskProjs.length ? "tone-red" : "", "", 'data-kpi="risk"'),
     kpiCell("Mốc tiếp theo", nextEv ? fmtShort(nextEv.s.date) : "—", nextEv ? esc(nextEv.s.name) + (deltaDays(nextEv.s.date) === 0 ? " (hôm nay)" : " (còn " + deltaDays(nextEv.s.date) + "n)") : "không có mốc sắp tới", nextEv && deltaDays(nextEv.s.date) === 0 ? "tone-amber" : ""),
     kpiCell("Tiến độ trung bình", avgPct + "%", "các luồng đang chạy"),
-    kpiCell("Thực chi", fmtCompactVND(bSum.actual), bSum.total !== null ? "trên NS " + fmtCompactVND(bSum.total) : (bSum.count ? "dự toán " + fmtCompactVND(bSum.planned) : "chưa ghi chi phí")),
-    kpiCell("Tồn kho quà", gUnits, (STORE.gifts.items || []).length + " mặt hàng"),
+    kpiCell("Thực chi", fmtCompactVND(bSum.actual), bSum.total !== null ? "trên NS " + fmtCompactVND(bSum.total) : (bSum.count ? "dự toán " + fmtCompactVND(bSum.planned) : "chưa ghi chi phí"), "", "", 'data-goto-tab="budget"'),
+    kpiCell("Tồn kho quà", gUnits, (STORE.gifts.items || []).length + " mặt hàng", "", "", 'data-goto-tab="gifts"'),
   ].join("") + '</section>';
+
+  const attnAll = sortItems((STORE.work.items || []).filter(i => {
+    if (CLOSED.includes(i.status) || !i.due) return false;
+    const d = deltaDays(i.due);
+    return d !== null && d <= 3;
+  }));
+  const attnOver = attnAll.filter(i => deltaDays(i.due) < 0).length;
+  const attnToday = attnAll.filter(i => deltaDays(i.due) === 0).length;
+  const attnSoon = attnAll.filter(i => deltaDays(i.due) > 0).length;
+  const attnLimit = 6;
+  const attnBits = [];
+  if (attnOver) attnBits.push('<span class="as-over">' + attnOver + ' quá hạn</span>');
+  if (attnToday) attnBits.push('<span class="as-today">' + attnToday + ' đến hạn hôm nay</span>');
+  if (attnSoon) attnBits.push('<span>' + attnSoon + ' trong 3 ngày tới</span>');
+  const openCount = (STORE.work.items || []).filter(i => !CLOSED.includes(i.status)).length;
+  const attentionCard = attnAll.length
+    ? '<section class="card attn-card"><div class="card-head"><h2>Việc cần xử lý ngay</h2>' +
+      '<div class="attn-sum">' + attnBits.join("") + '</div>' +
+      '<button type="button" class="btn-link" data-goto-tab="tasks">Bảng việc (' + openCount + ')</button></div>' +
+      '<ul class="items" style="margin:0;">' + attnAll.slice(0, attnLimit).map(it => renderTaskRow(it, map[it.stream]?.name || it.stream, true)).join("") + '</ul>' +
+      (attnAll.length > attnLimit ? '<div class="attn-more"><button type="button" class="btn-link" data-goto-tab="tasks">Còn ' + (attnAll.length - attnLimit) + ' việc nữa · mở bảng Công việc</button></div>' : '') +
+      '</section>'
+    : '';
 
   const datedProjs = pList.filter(p => p.s.date).sort((a, b) => a.s.date.localeCompare(b.s.date));
   const rmStrip = datedProjs.length
@@ -2307,7 +2356,7 @@ function renderOverview() {
     }).join("") + '</div>';
   }
 
-  document.getElementById("overviewContent").innerHTML = metricStrip + rmStrip + pToolbar + portfolioBody;
+  document.getElementById("overviewContent").innerHTML = metricStrip + attentionCard + rmStrip + pToolbar + portfolioBody;
 }
 
 function renderRoadmap() {
@@ -2470,7 +2519,7 @@ function buildVendorReminderText(list) {
   targets.forEach((v, i) => {
     const miss = vendorMissingList(v);
     const ev = map[v.stream]?.name || "Chung";
-    lines.push((i + 1) + ". " + v.name + " [" + ev + "]" + (v.owner ? " — đầu mối: " + v.owner : "") +
+    lines.push((i + 1) + ". " + v.name + " [" + ev + "]" + (v.owner ? " · đầu mối: " + v.owner : "") +
       (miss.length ? ": còn thiếu " + miss.join(", ") : ": đã gửi đủ hồ sơ, chờ duyệt onboard") + ".");
   });
   return lines.join("\n");
@@ -2575,12 +2624,12 @@ function renderBudget() {
 
   let tableCard = '<section class="card">';
   if (entries.length) {
-    tableCard += '<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="budget-caption"><table class="data-table"><caption id="budget-caption">' + entries.length + ' khoản chi · thực chi ' + fmtVND(entries.filter(e => e.status !== "cancelled").reduce((s, e) => s + (Number(e.actual) || 0), 0)) + '</caption>' +
+    tableCard += '<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="budget-caption"><table class="data-table wide"><caption id="budget-caption">' + entries.length + ' khoản chi · thực chi ' + fmtVND(entries.filter(e => e.status !== "cancelled").reduce((s, e) => s + (Number(e.actual) || 0), 0)) + '</caption>' +
       '<thead><tr><th>Nội dung chi</th><th>Dự án</th><th>NCC</th><th>Người chi</th><th>Hạng mục</th><th class="num">Dự toán</th><th class="num">Đã chi / Ứng</th><th class="num">Còn lại</th><th>Trạng thái</th><th>Chứng từ</th><th>Ngày</th><th></th></tr></thead><tbody>' +
       entries.map(e => {
         const rem = Math.max(0, (Number(e.planned) || 0) - (Number(e.actual) || 0));
         return '<tr><th>' + esc(e.title) + (e.note ? '<div style="font-weight:400;font-size:11.5px;color:var(--muted);">' + esc(e.note) + '</div>' : '') + '</th>' +
-          '<td data-label="Dự án">' + esc(map[e.stream]?.name || e.stream || "Chung") + '</td><td data-label="NCC">' + esc(e.vendor || "—") + '</td>' +
+          '<td data-label="Dự án" title="' + esc(map[e.stream]?.name || "") + '">' + esc(shortStreamName(e.stream)) + '</td><td data-label="NCC">' + esc(e.vendor || "—") + '</td>' +
           '<td data-label="Người chi">' + esc(e.payer || "—") + '</td>' +
           '<td data-label="Hạng mục">' + esc(EXP_CAT_VI[e.category] || e.category) + '</td><td class="num" data-label="Dự toán">' + fmtVND(e.planned) + '</td>' +
           '<td class="num" data-label="Đã chi / Ứng"><b>' + fmtVND(e.actual) + '</b></td>' +
@@ -2921,7 +2970,7 @@ function buildReportText(fmt = "zalo", scopeStream = "") {
     L.push(""); L.push(isMd ? "## Điểm nghẽn NCC" : "Điểm nghẽn NCC:");
     vMiss.forEach(v => {
       const m = vendorMissingList(v);
-      L.push("- " + v.name + " (" + (map[v.stream]?.name || "Chung") + "): " + (VENDOR_STATUS_VI[v.status] || v.status) + (m.length ? " — thiếu " + m.join(", ") : ""));
+      L.push("- " + v.name + " (" + (map[v.stream]?.name || "Chung") + "): " + (VENDOR_STATUS_VI[v.status] || v.status) + (m.length ? ": thiếu " + m.join(", ") : ""));
     });
   }
   if (!scopeStream) {
@@ -3365,6 +3414,7 @@ document.addEventListener("click", async e => {
   const gotoTab = e.target.closest("[data-goto-tab]"); if (gotoTab) { selectTab(gotoTab.dataset.gotoTab); renderAll(); return; }
   const pfBtn = e.target.closest("#projFilterSeg button"); if (pfBtn) { ui.projFilter = pfBtn.dataset.pfilter; renderOverview(); return; }
   const pvBtn = e.target.closest("#projViewSeg button"); if (pvBtn) { ui.projView = pvBtn.dataset.pview; renderOverview(); return; }
+  const kpiBtn = e.target.closest("[data-kpi]"); if (kpiBtn) { ui.projFilter = kpiBtn.dataset.kpi; renderOverview(); return; }
   const rfBtn = e.target.closest("#reportFmtSeg button"); if (rfBtn) { ui.reportFmt = rfBtn.dataset.rfmt; refreshReportView(); return; }
   const editVendor = e.target.closest("[data-edit-vendor]"); if (editVendor) { openVendorModal(editVendor.dataset.editVendor); return; }
   const openSt = e.target.closest("[data-open-stream]"); if (openSt) { ui.stream = openSt.dataset.openStream; selectTab("overview"); renderAll(); return; }

@@ -71,10 +71,11 @@
   --scrollbar-thumb: light-dark(#BFC7C3, #3E4843);
   --scrollbar-track: light-dark(#F1F3F2, #121614);
 
-  --r-xs: 4px;
-  --r-sm: 6px;
-  --r-md: 8px;
-  --r-lg: 10px;
+  --r-xs: 5px;
+  --r-sm: 7px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --shadow-card: light-dark(0 1px 2px rgba(20, 25, 23, 0.04), 0 1px 2px rgba(0, 0, 0, 0.3));
 
   accent-color: var(--green);
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
@@ -322,7 +323,7 @@ code { font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono",
   gap: 16px; flex-wrap: wrap; margin-bottom: 14px;
 }
 .top-left h1 {
-  margin: 0; font-size: 22px; line-height: 1.25;
+  margin: 0; font-size: 24px; line-height: 1.25;
   letter-spacing: -0.02em; font-weight: 600; color: var(--ink);
 }
 .top-left .sub {
@@ -378,7 +379,7 @@ code { font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono",
 
 [role="tabpanel"] { display: block; }
 [role="tabpanel"][hidden] { display: none !important; }
-.panel-inner { display: flex; flex-direction: column; gap: 16px; }
+.panel-inner { display: flex; flex-direction: column; gap: 18px; }
 
 /* ---------------- Auth Gate ---------------- */
 .gate-wrap { max-width: 520px; margin: 48px auto 0; }
@@ -418,6 +419,7 @@ code { font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono",
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   overflow: hidden;
+  box-shadow: var(--shadow-card);
 }
 .kpi-strip.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .kpi-cell {
@@ -464,6 +466,7 @@ code { font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono",
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   overflow: hidden;
+  box-shadow: var(--shadow-card);
 }
 .card-head {
   display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
@@ -529,11 +532,12 @@ code { font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono",
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  padding: 15px 16px;
+  padding: 17px 18px;
   display: flex; flex-direction: column; gap: 10px;
-  transition: border-color .12s ease;
+  box-shadow: var(--shadow-card);
+  transition: border-color .12s ease, box-shadow .12s ease;
 }
-.scard:hover { border-color: var(--line-strong); }
+.scard:hover { border-color: var(--line-strong); box-shadow: light-dark(0 6px 18px -10px rgba(20, 25, 23, 0.22), 0 6px 18px -10px rgba(0, 0, 0, 0.55)); }
 .scard-name {
   font-size: 14.5px; font-weight: 600; color: var(--ink);
   cursor: pointer; border: 0; background: transparent; text-align: left; padding: 0; line-height: 1.35;
@@ -736,6 +740,75 @@ table.data-table tbody tr:hover td, table.data-table tbody tr:hover th { backgro
 
 @container (width >= 860px) {
   table.data-table.wide { min-width: 1140px; }
+}
+
+
+/* ---------------- Workflow view (Quy trình) ---------------- */
+.wf-list { display: flex; flex-direction: column; gap: 14px; }
+.wf-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-md); padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 14px;
+  box-shadow: var(--shadow-card);
+}
+.wf-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.wf-titlewrap { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.wf-idx {
+  width: 34px; height: 34px; border-radius: 10px; flex: 0 0 34px;
+  background: var(--green-soft); color: var(--green-ink); border: 1px solid var(--green-line);
+  display: grid; place-items: center; font-size: 12.5px; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.wf-name {
+  border: 0; background: transparent; padding: 0; cursor: pointer;
+  font-size: 17px; font-weight: 650; letter-spacing: -0.02em; color: var(--ink); text-align: left;
+}
+.wf-name:hover { color: var(--green-ink); }
+.wf-pin { color: var(--amber); font-size: 12px; vertical-align: 1px; }
+.wf-statusline { margin: 0; color: var(--ink-2); font-size: 13px; line-height: 1.55; }
+.wf-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.wf-step { display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; color: var(--muted); }
+.wf-bar { height: 5px; border-radius: 999px; background: var(--line); display: block; }
+.wf-step.done .wf-bar { background: var(--green); opacity: .5; }
+.wf-step.cur .wf-bar { background: var(--green); }
+.wf-step-lbl { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wf-step.cur .wf-step-lbl { color: var(--ink); font-weight: 650; }
+.wf-step.done .wf-step-lbl { color: var(--ink-2); }
+.wf-cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; }
+.wf-panel {
+  border: 1px solid var(--line-soft); background: var(--surface-2);
+  border-radius: var(--r-sm); padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 8px; min-width: 0;
+}
+.wf-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 650; color: var(--ink-2); }
+.wf-panel-head .cnt { font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wf-tasks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.wf-task { display: flex; align-items: center; gap: 8px; font-size: 12.6px; color: var(--ink-2); line-height: 1.4; }
+.wf-task .dot { width: 6px; height: 6px; border-radius: 50%; flex: 0 0 6px; background: var(--line-strong); }
+.wf-task.st-doing .dot { background: var(--blue); }
+.wf-task.st-waiting .dot { background: var(--amber); }
+.wf-task .t-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.wf-task .due { font-size: 11px; flex: 0 0 auto; }
+.wf-empty { font-size: 12.3px; color: var(--muted); margin: 0; }
+.wf-pay-row { display: flex; justify-content: space-between; gap: 10px; font-size: 12.3px; color: var(--ink-2); }
+.wf-pay-row b { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+.wf-paylist { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.wf-paylist li { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
+.wf-paylist .pt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.wf-paylist .pv { flex: 0 0 auto; font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 500; }
+.wf-more { align-self: flex-start; }
+.scard-tools { display: inline-flex; align-items: center; gap: 2px; }
+.tool-btn {
+  width: 24px; height: 24px; padding: 0; line-height: 1;
+  border: 1px solid transparent; background: transparent; border-radius: var(--r-xs);
+  color: var(--muted); font-size: 13px; cursor: pointer;
+}
+.tool-btn:hover { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+.tool-btn.on { color: var(--amber); }
+@media (max-width: 820px) {
+  .wf-cols { grid-template-columns: 1fr; }
+  .wf-name { font-size: 15.5px; }
+  .wf-step { font-size: 10.5px; }
 }
 
 /* ---------------- Project Drill-down ---------------- */
@@ -997,12 +1070,6 @@ dialog::backdrop { background: rgba(12, 16, 14, 0.44); backdrop-filter: blur(2px
         <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
         <span>Thêm việc</span>
       </button>
-      <div class="mini-actions">
-        <button type="button" class="mini-btn" data-action="new-stream" title="Thêm dự án">Dự án</button>
-        <button type="button" class="mini-btn" data-action="new-vendor" title="Thêm nhà cung cấp (NCC)">NCC</button>
-        <button type="button" class="mini-btn" data-action="new-expense" title="Thêm khoản chi">Chi phí</button>
-        <button type="button" class="mini-btn" data-action="new-gift" title="Thêm quà tặng">Quà</button>
-      </div>
     </div>
 
     <div class="nav-section">
@@ -1075,7 +1142,7 @@ dialog::backdrop { background: rgba(12, 16, 14, 0.44); backdrop-filter: blur(2px
         <span>Dự án</span><span class="tab-badge" id="badgeProjects">0</span>
       </button>
       <button type="button" class="tab-btn" role="tab" id="tab-roadmap" aria-selected="false" tabindex="-1" data-tab="roadmap">
-        <span>Lộ trình</span>
+        <span>Quy trình</span>
       </button>
       <button type="button" class="tab-btn" role="tab" id="tab-tasks" aria-selected="false" tabindex="-1" data-tab="tasks">
         <span>Công việc</span><span class="tab-badge" id="badgeTasks">0</span>
@@ -1410,8 +1477,8 @@ dialog::backdrop { background: rgba(12, 16, 14, 0.44); backdrop-filter: blur(2px
         </div>
         <div class="field full">
           <label style="display:flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;">
-            <input id="ghSessionOnly" type="checkbox" checked style="min-height:18px;width:18px;accent-color:var(--green);">
-            <span>Chỉ nhớ trong phiên mở tab này (<code>sessionStorage</code>, an toàn cho máy công ty)</span>
+            <input id="ghSessionOnly" type="checkbox" style="min-height:18px;width:18px;accent-color:var(--green);">
+            <span>Chỉ nhớ trong phiên mở tab này (bỏ tích để lưu trên máy, lần sau tự kết nối)</span>
           </label>
           <span class="hint">Bỏ tích để lưu lâu dài trên máy cá nhân. Token chỉ gửi thẳng tới <code>api.github.com</code>.</span>
         </div>
@@ -1551,11 +1618,11 @@ const GH_STORE_KEY = "mw_gh_sync_v1";
 const GH_FILES = ["work.json", "budget.json", "gifts.json", "vendors.json", "audit.jsonl"];
 
 const STORE = {
-  work: {"meta": {"name": "Manulife Work", "note": "So viec Manulife cua Toan. Nguon su that (source of truth) cho moi dau muc viec Manulife. Sua qua mw.py; board.html duoc build lai sau moi thay doi.", "created": "2026-12-17T15:30:00", "updated": "2026-12-22T08:52:49"}, "streams": [{"id": "su-kien-cop-20-12", "name": "Sự kiện COP 20/12", "date": "2026-12-20", "status_line": "Sự kiện đã diễn ra xong (20/12). Đang đợi onboard NCC và công ty thanh toán trực tiếp 3.000.000đ để hoàn lại 1.500.000đ cho anh Sơn. Đã chi 120.000đ tiền bút (Toàn trả).", "note_ref": "notes/cop-event-2026-12-20.md", "phase": "wrapping", "health": "on_track"}, {"id": "su-kien-cs-22-12", "name": "Sự kiện CS 22/12", "date": "2026-12-22", "status_line": "Đã xong hậu cần & onboard NCC. Đợi sự kiện xong thu biên bản nghiệm thu + báo giá mộc đỏ bản in (Coco Green, Top Show Event), gửi DS tham dự & hoá đơn. Chi phí: Coco Green 15tr (anh Sơn ứng 7,56tr), Ban nhạc 14tr (chưa TT), In ấn 140k (chưa TT), Top Show Event (chưa có giá/chưa TT).", "note_ref": "notes/cs-event-2026-12-22.md", "health": "on_track", "phase": "executing"}, {"id": "ngan-sach-kho-qua", "name": "Ngân sách & kho quà"}, {"id": "bao-cao-van-hanh", "name": "Báo cáo & vận hành"}, {"id": "tuyen-dung", "name": "Tuyển dụng (MAC / AM)"}, {"id": "mba", "name": "MBA & chỉ số kinh doanh"}, {"id": "dao-tao", "name": "Đào tạo (MIT, SBW)"}, {"id": "thu-vien", "name": "Thư viện nghề Manulife"}, {"id": "su-kien-thu-sau-25-12", "name": "Sự kiện Thứ Sáu hàng tuần", "status_line": "Xác nhận Thứ Sáu 25/12 VẪN DIỄN RA bình thường. Lặp Thứ Sáu hàng tuần, trừ ngày lễ (loại trừ 01/01/2027 → kỳ kế tiếp 08/01/2027). Thứ Tư hàng tuần xuất vinh danh & làm slide.", "date": "2026-12-25", "phase": "preparing", "health": "on_track"}, {"id": "su-kien-cs-13-12", "name": "Sự kiện CS 13/12", "status_line": "Anh Sơn đã trả trước toàn bộ 29.000.000đ. Đang đợi công ty TT cho NCC rồi vendor hoàn lại 29.000.000đ cho anh Sơn.", "date": "2026-12-13", "phase": "wrapping", "health": "on_track"}], "items": [{"id": "m1", "stream": "su-kien-cop-20-12", "title": "Khai báo NCC", "status": "done", "prio": "high", "due": "2026-12-19", "note": "Sự kiện COP 20/12. Bước tiếp theo sau khi đã gửi lại báo giá và các giấy tờ liên quan.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:41", "done_at": "2026-12-19T07:22:41"}, {"id": "m2", "stream": "su-kien-cop-20-12", "title": "Đặt ly theo mã sự kiện", "status": "done", "prio": "high", "due": "2026-12-19", "note": "Sự kiện COP 20/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:43", "done_at": "2026-12-19T07:22:43"}, {"id": "m3", "stream": "su-kien-cs-22-12", "title": "Khai báo NCC", "status": "done", "prio": "high", "due": "2026-12-21", "note": "Sự kiện CS 22/12. Cập nhật 20/12: đang dừng ở bước onboard NCC, đang đợi giấy báo giá có mộc đỏ từ NCC.", "created": "2026-12-17T15:30:00", "updated": "2026-12-22T07:34:11", "done_at": "2026-12-22T07:34:11"}, {"id": "m4", "stream": "su-kien-cs-22-12", "title": "Gửi lại kế hoạch sự kiện để duyệt NS đám mây", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Sự kiện CS 22/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m5", "stream": "su-kien-cs-22-12", "title": "Làm vinh danh đại sứ bảo vệ", "status": "done", "prio": "high", "due": "2026-12-21", "note": "Sự kiện CS 22/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:42:36", "done_at": "2026-12-19T07:42:36"}, {"id": "m6", "stream": "su-kien-cs-22-12", "title": "In tờ rơi sản phẩm cho sự kiện", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Chừa ngày in. Sự kiện CS 22/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m8", "stream": "ngan-sach-kho-qua", "title": "Thống kê ngân sách đã dùng, ngân sách còn lại và kho quà hiện có", "status": "todo", "prio": "medium", "due": "2026-12-19", "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m9", "stream": "bao-cao-van-hanh", "title": "Hỏi nguồn: 61 ly kim cương gửi cho anh Quyền là từ đâu", "status": "todo", "prio": "medium", "due": "2026-12-18", "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m10", "stream": "bao-cao-van-hanh", "title": "Gửi báo cáo hằng ngày vào T6 hàng tuần", "status": "done", "prio": "medium", "due": "2026-12-18", "cadence": "T6 hàng tuần", "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:38", "done_at": "2026-12-19T07:22:38"}, {"id": "m12", "stream": "bao-cao-van-hanh", "title": "HR/policy: xin Staff Handbook hoặc Code of Conduct về công việc ngoài giờ, hoặc gửi câu hỏi 1 dòng cho chị Phan Thị Thủy Dương (HR Ops Partner)", "status": "done", "prio": "high", "due": "2026-11-27", "note": "Đóng 17/12: hợp đồng lao động đọc 22/11 không có điều khoản cấm làm ngoài; Toàn xác nhận HR ổn (22/11). Câu hỏi không gửi, bản nháp ở SideVenture/ops/outside-business-question.md.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:29", "done_at": "2026-12-17T17:06:29"}, {"id": "m13", "stream": "bao-cao-van-hanh", "title": "Xin sếp 15 phút chạy 1 đoạn trong buổi training tuần này, xong tự debrief 5 phút", "status": "dropped", "prio": "medium", "due": null, "note": "Đóng 17/12: việc của tuần 23-27/11, đã trôi; mở lại khi có lớp training mới.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:29"}, {"id": "m14", "stream": "tuyen-dung", "title": "MAC: xin anh Sơn approval trước khi liên hệ ứng viên", "status": "todo", "prio": "high", "due": null, "note": "Gộp m15-m17 vào đây (17/12): cả chuỗi quá hạn từ 11/11-21/11, tin xin phép 21/11 chưa gửi. Kế tiếp: Toàn gửi tin Zalo xin anh Sơn duyệt hướng MAC (nháp AgencyRecruiting/reports/zalo-xin-phep-MACD-2026-11-21.md, cập nhật mốc mới). Sau khi duyệt: gửi 1 trang 4 điều kiện thương mại cho Agency Development/Finance/Legal, rồi gọi call sheet 10 người.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:30"}, {"id": "m15", "stream": "tuyen-dung", "title": "MAC: gửi 1 trang 4 điều kiện thương mại cho Agency Development, Finance, Legal", "status": "dropped", "prio": "high", "due": null, "note": "Gộp vào m14 (17/12): chờ anh Sơn duyệt hướng MAC. Bản 4 điều kiện thương mại chưa làm.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:30"}, {"id": "m16", "stream": "tuyen-dung", "title": "MAC: gọi 3 người có số trực tiếp sau khi có approval", "status": "dropped", "prio": "high", "due": null, "note": "Gộp vào m14 (17/12): chờ anh Sơn duyệt hướng MAC.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:31"}, {"id": "m17", "stream": "tuyen-dung", "title": "MAC: gọi/nhắn 8 người còn lại trong call sheet", "status": "dropped", "prio": "high", "due": null, "note": "Gộp vào m14 (17/12): chờ anh Sơn duyệt hướng MAC.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:31"}, {"id": "m18", "stream": "tuyen-dung", "title": "Review đầu ra AM Sourcing miền Trung (thứ Hai 08:00)", "status": "todo", "prio": "medium", "due": null, "cadence": "Thứ Hai hàng tuần", "note": "Cron AM Sourcing đang tắt (kiểm 17/12).", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m19", "stream": "mba", "title": "Draft 3-year Da Nang career plan (MBA staff track: scope growth toward Regional MBA Central)", "status": "todo", "prio": "medium", "due": null, "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m20", "stream": "mba", "title": "Review Manulife catchup prep", "status": "todo", "prio": "low", "due": null, "note": "Đọc Manulife_MFL_catchup_prep.html", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m21", "stream": "dao-tao", "title": "Xin dự 1 lớp MIT 3 ngày với vai trò trợ giảng trong tháng 12 (MIT, rồi SBW)", "status": "todo", "prio": "low", "due": "2026-12-31", "note": "Chờ lịch lớp.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m22", "stream": "thu-vien", "title": "Chốt cấu trúc Library/INDEX.md, nạp 3 nhóm đầu: chính sách FA/UM/PSM, hệ chỉ số MBA, deck MIT", "status": "done", "prio": "medium", "due": "2026-11-30", "note": "Đóng 17/12: Thư viện đã dựng và đăng 12/11 (38 bài: FA 14, UM 8, PSM 7, chỉ số 5, đào tạo 2, tuân thủ 2; 5 công cụ; 6 PDF mã hoá) tại thjntoan.github.io/manulife-library.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:32", "done_at": "2026-12-17T17:06:32"}, {"id": "m23", "stream": "bao-cao-van-hanh", "title": "Gửi lại data cho anh Quyền", "status": "done", "prio": "high", "due": "2026-12-17", "note": "9h tối nay 17/12 (21:00).", "created": "2026-12-17T17:13:07", "updated": "2026-12-19T07:22:33", "done_at": "2026-12-19T07:22:33"}, {"id": "m24", "stream": "su-kien-cop-20-12", "title": "Lên set up bàn sự kiện lúc 07:00 sáng Chủ Nhật", "status": "done", "prio": "high", "due": "2026-12-20", "note": "Sự kiện COP 20/12. Có mặt lúc 07:00 sáng Chủ Nhật.", "created": "2026-12-19T07:44:32", "updated": "2026-12-22T07:34:10", "done_at": "2026-12-22T07:34:10"}, {"id": "m25", "stream": "su-kien-cop-20-12", "title": "Thu thập bảng báo giá gốc có dấu mộc", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Thu sau khi set up bàn. Kiểm tra đầy đủ dấu mộc, thông tin người đại diện và SĐT liên hệ của người đại diện.", "created": "2026-12-19T07:44:33", "updated": "2026-12-19T07:44:33"}, {"id": "m26", "stream": "su-kien-cs-22-12", "title": "Nhắc toàn bộ NCC nộp bảng giá có dấu mộc + thông tin & SĐT người đại diện", "status": "done", "prio": "high", "due": "2026-12-20", "note": "Áp dụng cho tất cả vendor sự kiện CS 22/12 (bắt buộc: dấu mộc, họ tên người đại diện, SĐT người đại diện).", "created": "2026-12-19T07:44:33", "updated": "2026-12-22T07:34:11", "done_at": "2026-12-22T07:34:11"}, {"id": "m27", "stream": "bao-cao-van-hanh", "title": "Nhắc toàn bộ vendor các sự kiện tới: bảng giá có dấu mộc, thông tin & SĐT người đại diện", "status": "todo", "prio": "high", "due": null, "note": "Lưu ý chung khi làm việc với mọi nhà cung cấp cho tất cả sự kiện sắp tới.", "created": "2026-12-19T07:44:33", "updated": "2026-12-19T07:44:33"}, {"id": "m28", "stream": "su-kien-cop-20-12", "title": "Chờ onboard NCC và các bước tiếp theo từ chị Hà", "status": "waiting", "prio": "high", "due": null, "note": "Đang đợi onboard NCC và công ty thanh toán trực tiếp 3.000.000đ (rồi hoàn lại 1.500.000đ anh Sơn ứng trước).", "created": "2026-12-20T21:07:23", "updated": "2026-12-22T07:34:10"}, {"id": "m29", "stream": "bao-cao-van-hanh", "title": "Ban nhạc: chờ kết quả onboard NCC", "status": "waiting", "prio": "high", "due": null, "note": "Cập nhật 20/12: đã gửi lại các giấy tờ để onboard NCC thành công, đang chờ kết quả. (Chưa xác định thuộc sự kiện nào — cần gắn vào COP 20/12, CS 22/12 hoặc luồng riêng nếu cần.)", "created": "2026-12-20T21:07:24", "updated": "2026-12-20T21:07:24"}, {"id": "m30", "stream": "su-kien-cop-20-12", "title": "Chờ công ty TT trực tiếp 3.000.000đ cho NCC và hoàn lại 1.500.000đ cho anh Sơn", "status": "waiting", "prio": "high", "due": null, "note": "Anh Sơn đã chuyển trước 1.500.000đ. Sau khi công ty TT 3.000.000đ trực tiếp cho NCC thì hoàn lại 1.500.000đ cho anh Sơn.", "created": "2026-12-22T07:34:10", "updated": "2026-12-22T07:34:10"}, {"id": "m31", "stream": "su-kien-cs-22-12", "title": "Thu biên bản xác nhận hoàn thành dịch vụ & báo giá mộc đỏ bản in — Coco Green", "status": "todo", "prio": "high", "due": "2026-12-22", "note": "Thu sau khi sự kiện CS 22/12 kết thúc.", "created": "2026-12-22T07:34:12", "updated": "2026-12-22T07:34:12"}, {"id": "m32", "stream": "su-kien-cs-22-12", "title": "Thu biên bản xác nhận hoàn thành dịch vụ & báo giá mộc đỏ bản in — Top Show Event", "status": "todo", "prio": "high", "due": "2026-12-22", "note": "Thu sau khi sự kiện CS 22/12 kết thúc.", "created": "2026-12-22T07:34:12", "updated": "2026-12-22T07:34:12"}, {"id": "m33", "stream": "su-kien-cs-22-12", "title": "Gửi lại danh sách tham dự sự kiện CS 22/12", "status": "todo", "prio": "high", "due": "2026-12-23", "note": "Bổ sung chứng từ sau sự kiện CS 22/12.", "created": "2026-12-22T07:34:12", "updated": "2026-12-22T07:34:12"}, {"id": "m34", "stream": "su-kien-cs-22-12", "title": "Gửi lại hoá đơn sự kiện CS 22/12", "status": "todo", "prio": "high", "due": "2026-12-23", "note": "Bổ sung chứng từ thanh toán sau sự kiện CS 22/12.", "created": "2026-12-22T07:34:13", "updated": "2026-12-22T07:34:13"}, {"id": "m35", "stream": "tuyen-dung", "title": "Xử lý trường hợp ngoại lệ cho ứng viên ở Quy Nhơn", "status": "todo", "prio": "high", "due": null, "note": "Cần bổ sung tên ứng viên và chi tiết ngoại lệ.", "created": "2026-12-22T07:34:13", "updated": "2026-12-22T07:34:13"}, {"id": "m36", "stream": "su-kien-thu-sau-25-12", "title": "Xuất vinh danh cho sự kiện Thứ Sáu", "status": "todo", "prio": "high", "due": "2026-12-23", "note": "Chuẩn bị trước sự kiện Thứ Sáu hàng tuần (loại trừ tuần 01/01/2027).", "created": "2026-12-22T07:34:14", "updated": "2026-12-22T07:39:12", "cadence": "Thứ Tư hàng tuần (trừ tuần lễ)"}, {"id": "m37", "stream": "su-kien-thu-sau-25-12", "title": "Làm slide cho sự kiện Thứ Sáu", "status": "todo", "prio": "high", "due": "2026-12-23", "note": "Chuẩn bị trước sự kiện Thứ Sáu hàng tuần (loại trừ tuần 01/01/2027).", "created": "2026-12-22T07:34:14", "updated": "2026-12-22T07:39:12", "cadence": "Thứ Tư hàng tuần (trừ tuần lễ)"}, {"id": "m38", "stream": "su-kien-thu-sau-25-12", "title": "Tổ chức sự kiện Thứ Sáu (trừ lễ 01/01/2027)", "status": "todo", "prio": "high", "due": "2026-12-25", "note": "Lặp hàng tuần vào Thứ Sáu. Loại trừ ngày lễ 01/01/2027 (Tết Dương lịch) → kỳ kế tiếp sau 25/12 là 08/01/2027.", "created": "2026-12-22T07:34:15", "updated": "2026-12-22T07:39:13", "cadence": "Thứ Sáu hàng tuần (trừ lễ)"}, {"id": "m39", "stream": "bao-cao-van-hanh", "title": "Xuất data báo cáo & gửi lại hình ảnh báo cáo", "status": "todo", "prio": "high", "due": "2026-12-26", "note": "Cần làm ngay Thứ Bảy 26/12.", "created": "2026-12-22T07:39:13", "updated": "2026-12-22T07:39:13", "cadence": "Thứ Bảy hàng tuần"}, {"id": "m40", "stream": "bao-cao-van-hanh", "title": "Làm slide cập nhật với CAO", "status": "todo", "prio": "high", "due": "2026-12-26", "note": "Cần làm ngay Thứ Bảy 26/12.", "created": "2026-12-22T07:39:13", "updated": "2026-12-22T07:39:13", "cadence": "Thứ Bảy hàng tuần"}, {"id": "m41", "stream": "su-kien-cs-13-12", "title": "Chờ công ty TT 29.000.000đ cho NCC & vendor hoàn ngược lại anh Sơn", "status": "waiting", "prio": "high", "due": null, "note": "Anh Sơn đã ứng toàn bộ 29.000.000đ cho sự kiện CS 13/12.", "created": "2026-12-22T07:46:17", "updated": "2026-12-22T07:46:17"}, {"id": "m42", "stream": "bao-cao-van-hanh", "title": "Hỏi bên UCM phân khách hàng mồ côi từ SCB về cho Central", "status": "todo", "prio": "medium", "due": null, "note": "Phối hợp với UCM về việc phân bổ tệp khách hàng mồ côi từ SCB về miền Trung (Central).", "created": "2026-12-22T08:52:49", "updated": "2026-12-22T08:52:49"}]},
+  work: {"meta": {"name": "Manulife Work", "note": "So viec Manulife cua Toan. Nguon su that (source of truth) cho moi dau muc viec Manulife. Sua qua mw.py; board.html duoc build lai sau moi thay doi.", "created": "2026-12-17T15:30:00", "updated": "2026-12-23T22:47:18"}, "streams": [{"id": "su-kien-cop-20-12", "name": "Sự kiện COP 20/12", "date": "2026-12-20", "status_line": "Sự kiện đã diễn ra xong (20/12). Đang đợi onboard NCC và công ty thanh toán trực tiếp 3.000.000đ để hoàn lại 1.500.000đ cho anh Sơn. Đã chi 120.000đ tiền bút (Toàn trả).", "note_ref": "notes/cop-event-2026-12-20.md", "phase": "wrapping", "health": "on_track", "order": 0}, {"id": "su-kien-cs-22-12", "name": "Sự kiện CS 22/12", "date": "2026-12-22", "status_line": "Đã xong hậu cần & onboard NCC. Đợi sự kiện xong thu biên bản nghiệm thu + báo giá mộc đỏ bản in (Coco Green, Top Show Event), gửi DS tham dự & hoá đơn. Chi phí: Coco Green 15tr (anh Sơn ứng 7,56tr), Ban nhạc 14tr (chưa TT), In ấn 140k (chưa TT), Top Show Event (chưa có giá/chưa TT).", "note_ref": "notes/cs-event-2026-12-22.md", "health": "on_track", "phase": "executing", "order": 1}, {"id": "ngan-sach-kho-qua", "name": "Ngân sách & kho quà", "order": 2}, {"id": "bao-cao-van-hanh", "name": "Báo cáo & vận hành", "order": 3}, {"id": "tuyen-dung", "name": "Tuyển dụng (MAC / AM)", "order": 4}, {"id": "mba", "name": "MBA & chỉ số kinh doanh", "order": 5}, {"id": "dao-tao", "name": "Đào tạo (MIT, SBW)", "order": 6}, {"id": "thu-vien", "name": "Thư viện nghề Manulife", "order": 7}, {"id": "su-kien-thu-sau-25-12", "name": "Sự kiện Thứ Sáu hàng tuần", "status_line": "Xác nhận Thứ Sáu 25/12 VẪN DIỄN RA bình thường. Lặp Thứ Sáu hàng tuần, trừ ngày lễ (loại trừ 01/01/2027 → kỳ kế tiếp 08/01/2027). Thứ Tư hàng tuần xuất vinh danh & làm slide.", "date": "2026-12-25", "phase": "preparing", "health": "on_track", "order": 8}, {"id": "su-kien-cs-13-12", "name": "Sự kiện CS 13/12", "status_line": "Anh Sơn đã trả trước toàn bộ 29.000.000đ. Đang đợi công ty TT cho NCC rồi vendor hoàn lại 29.000.000đ cho anh Sơn.", "date": "2026-12-13", "phase": "wrapping", "health": "on_track", "order": 9}], "items": [{"id": "m1", "stream": "su-kien-cop-20-12", "title": "Khai báo NCC", "status": "done", "prio": "high", "due": "2026-12-19", "note": "Sự kiện COP 20/12. Bước tiếp theo sau khi đã gửi lại báo giá và các giấy tờ liên quan.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:41", "done_at": "2026-12-19T07:22:41"}, {"id": "m2", "stream": "su-kien-cop-20-12", "title": "Đặt ly theo mã sự kiện", "status": "done", "prio": "high", "due": "2026-12-19", "note": "Sự kiện COP 20/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:43", "done_at": "2026-12-19T07:22:43"}, {"id": "m3", "stream": "su-kien-cs-22-12", "title": "Khai báo NCC", "status": "done", "prio": "high", "due": "2026-12-21", "note": "Sự kiện CS 22/12. Cập nhật 20/12: đang dừng ở bước onboard NCC, đang đợi giấy báo giá có mộc đỏ từ NCC.", "created": "2026-12-17T15:30:00", "updated": "2026-12-22T07:34:11", "done_at": "2026-12-22T07:34:11"}, {"id": "m4", "stream": "su-kien-cs-22-12", "title": "Gửi lại kế hoạch sự kiện để duyệt NS đám mây", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Sự kiện CS 22/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m5", "stream": "su-kien-cs-22-12", "title": "Làm vinh danh đại sứ bảo vệ", "status": "done", "prio": "high", "due": "2026-12-21", "note": "Sự kiện CS 22/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:42:36", "done_at": "2026-12-19T07:42:36"}, {"id": "m6", "stream": "su-kien-cs-22-12", "title": "In tờ rơi sản phẩm cho sự kiện", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Chừa ngày in. Sự kiện CS 22/12.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m8", "stream": "ngan-sach-kho-qua", "title": "Thống kê ngân sách đã dùng, ngân sách còn lại và kho quà hiện có", "status": "todo", "prio": "medium", "due": "2026-12-19", "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m9", "stream": "bao-cao-van-hanh", "title": "Hỏi nguồn: 61 ly kim cương gửi cho anh Quyền là từ đâu", "status": "todo", "prio": "medium", "due": "2026-12-18", "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m10", "stream": "bao-cao-van-hanh", "title": "Gửi báo cáo hằng ngày vào T6 hàng tuần", "status": "done", "prio": "medium", "due": "2026-12-18", "cadence": "T6 hàng tuần", "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-19T07:22:38", "done_at": "2026-12-19T07:22:38"}, {"id": "m12", "stream": "bao-cao-van-hanh", "title": "HR/policy: xin Staff Handbook hoặc Code of Conduct về công việc ngoài giờ, hoặc gửi câu hỏi 1 dòng cho chị Phan Thị Thủy Dương (HR Ops Partner)", "status": "done", "prio": "high", "due": "2026-11-27", "note": "Đóng 17/12: hợp đồng lao động đọc 22/11 không có điều khoản cấm làm ngoài; Toàn xác nhận HR ổn (22/11). Câu hỏi không gửi, bản nháp ở SideVenture/ops/outside-business-question.md.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:29", "done_at": "2026-12-17T17:06:29"}, {"id": "m13", "stream": "bao-cao-van-hanh", "title": "Xin sếp 15 phút chạy 1 đoạn trong buổi training tuần này, xong tự debrief 5 phút", "status": "dropped", "prio": "medium", "due": null, "note": "Đóng 17/12: việc của tuần 23-27/11, đã trôi; mở lại khi có lớp training mới.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:29"}, {"id": "m14", "stream": "tuyen-dung", "title": "MAC: xin anh Sơn approval trước khi liên hệ ứng viên", "status": "todo", "prio": "high", "due": null, "note": "Gộp m15-m17 vào đây (17/12): cả chuỗi quá hạn từ 11/11-21/11, tin xin phép 21/11 chưa gửi. Kế tiếp: Toàn gửi tin Zalo xin anh Sơn duyệt hướng MAC (nháp AgencyRecruiting/reports/zalo-xin-phep-MACD-2026-11-21.md, cập nhật mốc mới). Sau khi duyệt: gửi 1 trang 4 điều kiện thương mại cho Agency Development/Finance/Legal, rồi gọi call sheet 10 người.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:30"}, {"id": "m15", "stream": "tuyen-dung", "title": "MAC: gửi 1 trang 4 điều kiện thương mại cho Agency Development, Finance, Legal", "status": "dropped", "prio": "high", "due": null, "note": "Gộp vào m14 (17/12): chờ anh Sơn duyệt hướng MAC. Bản 4 điều kiện thương mại chưa làm.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:30"}, {"id": "m16", "stream": "tuyen-dung", "title": "MAC: gọi 3 người có số trực tiếp sau khi có approval", "status": "dropped", "prio": "high", "due": null, "note": "Gộp vào m14 (17/12): chờ anh Sơn duyệt hướng MAC.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:31"}, {"id": "m17", "stream": "tuyen-dung", "title": "MAC: gọi/nhắn 8 người còn lại trong call sheet", "status": "dropped", "prio": "high", "due": null, "note": "Gộp vào m14 (17/12): chờ anh Sơn duyệt hướng MAC.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:31"}, {"id": "m18", "stream": "tuyen-dung", "title": "Review đầu ra AM Sourcing miền Trung (thứ Hai 08:00)", "status": "todo", "prio": "medium", "due": null, "cadence": "Thứ Hai hàng tuần", "note": "Cron AM Sourcing đang tắt (kiểm 17/12).", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m19", "stream": "mba", "title": "Draft 3-year Da Nang career plan (MBA staff track: scope growth toward Regional MBA Central)", "status": "todo", "prio": "medium", "due": null, "note": "", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m20", "stream": "mba", "title": "Review Manulife catchup prep", "status": "todo", "prio": "low", "due": null, "note": "Đọc Manulife_MFL_catchup_prep.html", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m21", "stream": "dao-tao", "title": "Xin dự 1 lớp MIT 3 ngày với vai trò trợ giảng trong tháng 12 (MIT, rồi SBW)", "status": "todo", "prio": "low", "due": "2026-12-31", "note": "Chờ lịch lớp.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T15:30:00"}, {"id": "m22", "stream": "thu-vien", "title": "Chốt cấu trúc Library/INDEX.md, nạp 3 nhóm đầu: chính sách FA/UM/PSM, hệ chỉ số MBA, deck MIT", "status": "done", "prio": "medium", "due": "2026-11-30", "note": "Đóng 17/12: Thư viện đã dựng và đăng 12/11 (38 bài: FA 14, UM 8, PSM 7, chỉ số 5, đào tạo 2, tuân thủ 2; 5 công cụ; 6 PDF mã hoá) tại thjntoan.github.io/manulife-library.", "created": "2026-12-17T15:30:00", "updated": "2026-12-17T17:06:32", "done_at": "2026-12-17T17:06:32"}, {"id": "m23", "stream": "bao-cao-van-hanh", "title": "Gửi lại data cho anh Quyền", "status": "done", "prio": "high", "due": "2026-12-17", "note": "9h tối nay 17/12 (21:00).", "created": "2026-12-17T17:13:07", "updated": "2026-12-19T07:22:33", "done_at": "2026-12-19T07:22:33"}, {"id": "m24", "stream": "su-kien-cop-20-12", "title": "Lên set up bàn sự kiện lúc 07:00 sáng Chủ Nhật", "status": "done", "prio": "high", "due": "2026-12-20", "note": "Sự kiện COP 20/12. Có mặt lúc 07:00 sáng Chủ Nhật.", "created": "2026-12-19T07:44:32", "updated": "2026-12-22T07:34:10", "done_at": "2026-12-22T07:34:10"}, {"id": "m25", "stream": "su-kien-cop-20-12", "title": "Thu thập bảng báo giá gốc có dấu mộc", "status": "todo", "prio": "high", "due": "2026-12-20", "note": "Thu sau khi set up bàn. Kiểm tra đầy đủ dấu mộc, thông tin người đại diện và SĐT liên hệ của người đại diện.", "created": "2026-12-19T07:44:33", "updated": "2026-12-19T07:44:33"}, {"id": "m26", "stream": "su-kien-cs-22-12", "title": "Nhắc toàn bộ NCC nộp bảng giá có dấu mộc + thông tin & SĐT người đại diện", "status": "done", "prio": "high", "due": "2026-12-20", "note": "Áp dụng cho tất cả vendor sự kiện CS 22/12 (bắt buộc: dấu mộc, họ tên người đại diện, SĐT người đại diện).", "created": "2026-12-19T07:44:33", "updated": "2026-12-22T07:34:11", "done_at": "2026-12-22T07:34:11"}, {"id": "m27", "stream": "bao-cao-van-hanh", "title": "Nhắc toàn bộ vendor các sự kiện tới: bảng giá có dấu mộc, thông tin & SĐT người đại diện", "status": "todo", "prio": "high", "due": null, "note": "Lưu ý chung khi làm việc với mọi nhà cung cấp cho tất cả sự kiện sắp tới.", "created": "2026-12-19T07:44:33", "updated": "2026-12-19T07:44:33"}, {"id": "m28", "stream": "su-kien-cop-20-12", "title": "Chờ onboard NCC và các bước tiếp theo từ chị Hà", "status": "waiting", "prio": "high", "due": null, "note": "Đang đợi onboard NCC và công ty thanh toán trực tiếp 3.000.000đ (rồi hoàn lại 1.500.000đ anh Sơn ứng trước).", "created": "2026-12-20T21:07:23", "updated": "2026-12-22T07:34:10"}, {"id": "m29", "stream": "bao-cao-van-hanh", "title": "Ban nhạc: chờ kết quả onboard NCC", "status": "waiting", "prio": "high", "due": null, "note": "Cập nhật 20/12: đã gửi lại các giấy tờ để onboard NCC thành công, đang chờ kết quả. (Chưa xác định thuộc sự kiện nào — cần gắn vào COP 20/12, CS 22/12 hoặc luồng riêng nếu cần.)", "created": "2026-12-20T21:07:24", "updated": "2026-12-20T21:07:24"}, {"id": "m30", "stream": "su-kien-cop-20-12", "title": "Chờ công ty TT trực tiếp 3.000.000đ cho NCC và hoàn lại 1.500.000đ cho anh Sơn", "status": "waiting", "prio": "high", "due": null, "note": "Anh Sơn đã chuyển trước 1.500.000đ. Sau khi công ty TT 3.000.000đ trực tiếp cho NCC thì hoàn lại 1.500.000đ cho anh Sơn.", "created": "2026-12-22T07:34:10", "updated": "2026-12-22T07:34:10"}, {"id": "m31", "stream": "su-kien-cs-22-12", "title": "Thu biên bản xác nhận hoàn thành dịch vụ & báo giá mộc đỏ bản in — Coco Green", "status": "todo", "prio": "high", "due": "2026-12-22", "note": "Thu sau khi sự kiện CS 22/12 kết thúc.", "created": "2026-12-22T07:34:12", "updated": "2026-12-22T07:34:12"}, {"id": "m32", "stream": "su-kien-cs-22-12", "title": "Thu biên bản xác nhận hoàn thành dịch vụ & báo giá mộc đỏ bản in — Top Show Event", "status": "todo", "prio": "high", "due": "2026-12-22", "note": "Thu sau khi sự kiện CS 22/12 kết thúc.", "created": "2026-12-22T07:34:12", "updated": "2026-12-22T07:34:12"}, {"id": "m33", "stream": "su-kien-cs-22-12", "title": "Gửi lại danh sách tham dự sự kiện CS 22/12", "status": "todo", "prio": "high", "due": "2026-12-23", "note": "Bổ sung chứng từ sau sự kiện CS 22/12.", "created": "2026-12-22T07:34:12", "updated": "2026-12-22T07:34:12"}, {"id": "m34", "stream": "su-kien-cs-22-12", "title": "Gửi lại hoá đơn sự kiện CS 22/12", "status": "todo", "prio": "high", "due": "2026-12-23", "note": "Bổ sung chứng từ thanh toán sau sự kiện CS 22/12.", "created": "2026-12-22T07:34:13", "updated": "2026-12-22T07:34:13"}, {"id": "m35", "stream": "tuyen-dung", "title": "Xử lý trường hợp ngoại lệ cho ứng viên ở Quy Nhơn", "status": "todo", "prio": "high", "due": null, "note": "Cần bổ sung tên ứng viên và chi tiết ngoại lệ.", "created": "2026-12-22T07:34:13", "updated": "2026-12-22T07:34:13"}, {"id": "m36", "stream": "su-kien-thu-sau-25-12", "title": "Xuất vinh danh cho sự kiện Thứ Sáu", "status": "todo", "prio": "high", "due": "2026-12-23", "note": "Chuẩn bị trước sự kiện Thứ Sáu hàng tuần (loại trừ tuần 01/01/2027).", "created": "2026-12-22T07:34:14", "updated": "2026-12-22T07:39:12", "cadence": "Thứ Tư hàng tuần (trừ tuần lễ)"}, {"id": "m37", "stream": "su-kien-thu-sau-25-12", "title": "Làm slide cho sự kiện Thứ Sáu", "status": "todo", "prio": "high", "due": "2026-12-23", "note": "Chuẩn bị trước sự kiện Thứ Sáu hàng tuần (loại trừ tuần 01/01/2027).", "created": "2026-12-22T07:34:14", "updated": "2026-12-22T07:39:12", "cadence": "Thứ Tư hàng tuần (trừ tuần lễ)"}, {"id": "m38", "stream": "su-kien-thu-sau-25-12", "title": "Tổ chức sự kiện Thứ Sáu (trừ lễ 01/01/2027)", "status": "todo", "prio": "high", "due": "2026-12-25", "note": "Lặp hàng tuần vào Thứ Sáu. Loại trừ ngày lễ 01/01/2027 (Tết Dương lịch) → kỳ kế tiếp sau 25/12 là 08/01/2027.", "created": "2026-12-22T07:34:15", "updated": "2026-12-22T07:39:13", "cadence": "Thứ Sáu hàng tuần (trừ lễ)"}, {"id": "m39", "stream": "bao-cao-van-hanh", "title": "Xuất data báo cáo & gửi lại hình ảnh báo cáo", "status": "todo", "prio": "high", "due": "2026-12-26", "note": "Cần làm ngay Thứ Bảy 26/12.", "created": "2026-12-22T07:39:13", "updated": "2026-12-22T07:39:13", "cadence": "Thứ Bảy hàng tuần"}, {"id": "m40", "stream": "bao-cao-van-hanh", "title": "Làm slide cập nhật với CAO", "status": "todo", "prio": "high", "due": "2026-12-26", "note": "Cần làm ngay Thứ Bảy 26/12.", "created": "2026-12-22T07:39:13", "updated": "2026-12-22T07:39:13", "cadence": "Thứ Bảy hàng tuần"}, {"id": "m41", "stream": "su-kien-cs-13-12", "title": "Chờ công ty TT 29.000.000đ cho NCC & vendor hoàn ngược lại anh Sơn", "status": "waiting", "prio": "high", "due": null, "note": "Anh Sơn đã ứng toàn bộ 29.000.000đ cho sự kiện CS 13/12.", "created": "2026-12-22T07:46:17", "updated": "2026-12-22T07:46:17"}, {"id": "m42", "stream": "bao-cao-van-hanh", "title": "Hỏi bên UCM phân khách hàng mồ côi từ SCB về cho Central", "status": "todo", "prio": "medium", "due": null, "note": "Phối hợp với UCM về việc phân bổ tệp khách hàng mồ côi từ SCB về miền Trung (Central).", "created": "2026-12-22T08:52:49", "updated": "2026-12-22T08:52:49"}, {"id": "m43", "stream": "bao-cao-van-hanh", "title": "Gửi lại biên bản xác nhận chuyến đi Đà Lạt cho mọi người", "status": "todo", "prio": "high", "due": "2026-12-24", "note": "Gửi lại biên bản xác nhận chuyến đi Đà Lạt 19/12 cho mọi người (Toàn note 23/12).", "created": "2026-12-23T22:42:50", "updated": "2026-12-23T22:42:50"}]},
   budget: {"meta": {"currency": "VND", "total_budget": null, "note": "Sổ ngân sách và chi phí Manulife (lưu local, không đẩy public). Sửa qua Dashboard localhost hoặc mw.py budget.", "updated": "2026-12-22T07:46:18"}, "entries": [{"id": "b1", "stream": "su-kien-cop-20-12", "title": "Chi phí NCC COP 20/12 (anh Sơn ứng trước 1,5tr)", "vendor": "", "category": "other", "planned": 3000000, "actual": 1500000, "status": "pending_approval", "invoice_status": "submitted", "date": "2026-12-20", "note": "Anh Sơn đã chuyển trước 1.500.000đ. Chờ công ty TT trực tiếp 3.000.000đ cho NCC rồi hoàn lại 1.500.000đ cho anh Sơn.", "created": "2026-12-22T07:34:15", "updated": "2026-12-22T07:39:09", "payer": "Anh Sơn (ứng trước)"}, {"id": "b2", "stream": "su-kien-cop-20-12", "title": "Tiền bút sự kiện COP 20/12 (Toàn trả)", "vendor": "", "category": "other", "planned": 120000, "actual": 120000, "status": "paid", "invoice_status": "none", "date": "2026-12-20", "note": "Toàn đã tự thanh toán 120.000đ.", "created": "2026-12-22T07:34:15", "updated": "2026-12-22T07:39:10", "payer": "Toàn (tiền túi)"}, {"id": "b3", "stream": "su-kien-cs-22-12", "title": "Coco Green — chuyển trước sự kiện CS 22/12", "vendor": "Coco Green", "category": "other", "planned": 15000000, "actual": 7560000, "status": "paid", "invoice_status": "pending", "date": "2026-12-22", "note": "Tổng báo giá theo lời kể: 15.000.000đ (lưu ý: 7.560.000 x 2 = 15.120.000đ — cần check lại lệch 120k/VAT). Anh Sơn đã ứng trước 7.560.000đ. Còn lại dự kiến: 7.440.000đ. Chờ biên bản nghiệm thu, báo giá mộc đỏ bản in & hoá đơn.", "created": "2026-12-22T07:34:16", "updated": "2026-12-22T07:46:18", "payer": "Anh Sơn (ứng trước)"}, {"id": "b4", "stream": "su-kien-cs-22-12", "title": "Top Show Event — sự kiện CS 22/12 (chưa thanh toán)", "vendor": "Top Show Event", "category": "other", "planned": 0, "actual": 0, "status": "pending_approval", "invoice_status": "pending", "date": "2026-12-22", "note": "Chưa thanh toán. Cập nhật số tiền khi có báo giá mộc đỏ bản in & biên bản nghiệm thu.", "created": "2026-12-22T07:34:16", "updated": "2026-12-22T07:39:10", "payer": "Chưa thanh toán"}, {"id": "b5", "stream": "su-kien-cs-22-12", "title": "Ban nhạc — sự kiện CS 22/12 (chưa thanh toán)", "vendor": "Ban nhạc", "category": "other", "planned": 14000000, "actual": 0, "status": "pending_approval", "invoice_status": "pending", "date": "2026-12-22", "note": "Tổng chi phí ban nhạc: 14.000.000đ. Chưa thanh toán (xem thêm m29 chờ kết quả onboard NCC).", "created": "2026-12-22T07:34:16", "updated": "2026-12-22T07:39:11", "payer": "Chưa thanh toán"}, {"id": "b6", "stream": "su-kien-cs-22-12", "title": "In ấn sự kiện CS 22/12", "vendor": "", "category": "print", "planned": 140000, "actual": 0, "status": "pending_approval", "invoice_status": "none", "payer": "Chưa thanh toán", "date": "2026-12-22", "note": "Phải trả 140.000đ chi phí in ấn CS 22/12 nhưng CHƯA thanh toán.", "created": "2026-12-22T07:39:11", "updated": "2026-12-22T07:46:18"}, {"id": "b7", "stream": "su-kien-cop-20-12", "title": "In ấn sự kiện COP/SUB (Toàn tiền túi)", "vendor": "", "category": "print", "planned": 30000, "actual": 30000, "status": "paid", "invoice_status": "none", "payer": "Toàn (tiền túi)", "date": "2026-12-20", "note": "Toàn tự trả tiền túi 30.000đ tiền in ấn (xem lại nếu gộp/tách với b2 120.000đ mua bút COP 20/12).", "created": "2026-12-22T07:39:11", "updated": "2026-12-22T07:46:18"}, {"id": "b8", "stream": "su-kien-cs-13-12", "title": "Chi phí NCC sự kiện CS 13/12 (anh Sơn ứng toàn bộ)", "vendor": "", "category": "other", "planned": 29000000, "actual": 29000000, "status": "pending_approval", "invoice_status": "submitted", "payer": "Anh Sơn (ứng trước)", "date": "2026-12-13", "note": "Anh Sơn đã trả trước toàn bộ 29.000.000đ. Chờ công ty TT cho NCC rồi vendor chi trả ngược lại cho anh Sơn.", "created": "2026-12-22T07:46:17", "updated": "2026-12-22T07:46:17"}]},
   gifts: {"meta": {"note": "Sổ kho quà tặng và ấn phẩm Manulife (lưu local, không đẩy public). Sửa qua Dashboard localhost hoặc mw.py gift.", "updated": "2026-12-19T07:03:00"}, "items": [], "movements": []},
   vendors: {"meta": {"note": "Sổ theo dõi nhà cung cấp (NCC / Vendor) và tiến độ onboard, chứng từ Manulife. Không đưa số điện thoại cá nhân nhạy cảm nếu publish public.", "updated": "2026-12-22T07:16:00"}, "vendors": [{"id": "v1", "name": "NCC Sự kiện COP 20/12", "category": "other", "stream": "su-kien-cop-20-12", "contact_name": "", "contact_phone": "", "owner": "chị Hà", "status": "submitted", "quote_stamped": false, "rep_info": false, "docs_submitted": true, "onboarded": false, "quoted_amount": 0, "due": "2026-12-20", "note": "Khởi tạo từ m28: đã gửi lại chứng từ ngày 20/12/2026, đang chờ onboard NCC và các bước tiếp theo từ chị Hà. Cập nhật tên NCC thực tế khi chốt.", "created": "2026-12-22T07:16:00", "updated": "2026-12-22T07:16:00"}, {"id": "v2", "name": "NCC Sự kiện CS 22/12", "category": "other", "stream": "su-kien-cs-22-12", "contact_name": "", "contact_phone": "", "owner": "", "status": "blocked", "quote_stamped": false, "rep_info": false, "docs_submitted": false, "onboarded": false, "quoted_amount": 0, "due": "2026-12-21", "note": "Khởi tạo từ m3/m26: đang dừng ở bước onboard NCC — đợi giấy báo giá có dấu mộc đỏ và thông tin + SĐT người đại diện.", "created": "2026-12-22T07:16:00", "updated": "2026-12-22T07:16:00"}, {"id": "v3", "name": "Ban nhạc", "category": "media", "stream": "bao-cao-van-hanh", "contact_name": "", "contact_phone": "", "owner": "", "status": "submitted", "quote_stamped": false, "rep_info": false, "docs_submitted": true, "onboarded": false, "quoted_amount": 0, "due": null, "note": "Khởi tạo từ m29: đã gửi lại giấy tờ để onboard NCC (20/12), đang chờ kết quả. Gắn vào đúng sự kiện (COP 20/12 hoặc CS 22/12) khi xác nhận.", "created": "2026-12-22T07:16:00", "updated": "2026-12-22T07:16:00"}]},
-  audit: [{"ts": "2026-12-22T08:52:49", "actor": "cli", "action": "add", "detail": "m42 [Báo cáo & vận hành] Hỏi bên UCM phân khách hàng mồ côi từ SCB về cho Central"}, {"ts": "2026-12-22T07:46:19", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-22-12 status_line"}, {"ts": "2026-12-22T07:46:19", "actor": "cli", "action": "stream edit", "detail": "su-kien-thu-sau-25-12 status_line"}, {"ts": "2026-12-22T07:46:18", "actor": "cli", "action": "budget edit", "detail": "b7 In ấn sự kiện COP/SUB (Toàn tiền túi)"}, {"ts": "2026-12-22T07:46:18", "actor": "cli", "action": "budget edit", "detail": "b6 In ấn sự kiện CS 22/12"}, {"ts": "2026-12-22T07:46:18", "actor": "cli", "action": "budget edit", "detail": "b3 Coco Green — chuyển trước sự kiện CS 22/12"}, {"ts": "2026-12-22T07:46:17", "actor": "cli", "action": "budget add", "detail": "b8 Chi phí NCC sự kiện CS 13/12 (anh Sơn ứng toàn bộ) (planned=29000000, actual=29000000)"}, {"ts": "2026-12-22T07:46:17", "actor": "cli", "action": "add", "detail": "m41 [Sự kiện CS 13/12] Chờ công ty TT 29.000.000đ cho NCC & vendor hoàn ngược lại anh Sơn"}, {"ts": "2026-12-22T07:46:17", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-13-12 phase=wrapping, health=on_track, status_line"}, {"ts": "2026-12-22T07:46:16", "actor": "cli", "action": "stream add", "detail": "su-kien-cs-13-12 Sự kiện CS 13/12"}, {"ts": "2026-12-22T07:39:14", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-22-12 status_line"}, {"ts": "2026-12-22T07:39:13", "actor": "cli", "action": "add", "detail": "m40 [Báo cáo & vận hành] Làm slide cập nhật với CAO"}, {"ts": "2026-12-22T07:39:13", "actor": "cli", "action": "add", "detail": "m39 [Báo cáo & vận hành] Xuất data báo cáo & gửi lại hình ảnh báo cáo"}, {"ts": "2026-12-22T07:39:13", "actor": "cli", "action": "edit", "detail": "m38 title, note, cadence"}, {"ts": "2026-12-22T07:39:12", "actor": "cli", "action": "edit", "detail": "m37 title, note, cadence"}, {"ts": "2026-12-22T07:39:12", "actor": "cli", "action": "edit", "detail": "m36 title, note, cadence"}, {"ts": "2026-12-22T07:39:12", "actor": "cli", "action": "stream edit", "detail": "su-kien-thu-sau-25-12 phase=preparing, health=on_track, status_line, date=2026-12-25"}, {"ts": "2026-12-22T07:39:11", "actor": "cli", "action": "stream rename", "detail": "su-kien-thu-sau-25-12 -> Sự kiện Thứ Sáu hàng tuần"}, {"ts": "2026-12-22T07:39:11", "actor": "cli", "action": "budget add", "detail": "b7 In ấn sự kiện SUB (Toàn tiền túi) (planned=30000, actual=30000)"}, {"ts": "2026-12-22T07:39:11", "actor": "cli", "action": "budget add", "detail": "b6 In ấn sự kiện CS 22/12 (planned=140000, actual=140000)"}, {"ts": "2026-12-22T07:39:11", "actor": "cli", "action": "budget edit", "detail": "b5 Ban nhạc — sự kiện CS 22/12 (chưa thanh toán)"}, {"ts": "2026-12-22T07:39:10", "actor": "cli", "action": "budget edit", "detail": "b4 Top Show Event — sự kiện CS 22/12 (chưa thanh toán)"}, {"ts": "2026-12-22T07:39:10", "actor": "cli", "action": "budget edit", "detail": "b3 Coco Green — chuyển trước sự kiện CS 22/12"}, {"ts": "2026-12-22T07:39:10", "actor": "cli", "action": "budget edit", "detail": "b2 Tiền bút sự kiện COP 20/12 (Toàn trả)"}, {"ts": "2026-12-22T07:39:09", "actor": "cli", "action": "budget edit", "detail": "b1 Chi phí NCC COP 20/12 (anh Sơn ứng trước 1,5tr)"}, {"ts": "2026-12-22T07:34:16", "actor": "cli", "action": "budget add", "detail": "b5 Ban nhạc — sự kiện CS 22/12 (chưa thanh toán) (planned=0, actual=0)"}, {"ts": "2026-12-22T07:34:16", "actor": "cli", "action": "budget add", "detail": "b4 Top Show Event — sự kiện CS 22/12 (chưa thanh toán) (planned=0, actual=0)"}, {"ts": "2026-12-22T07:34:16", "actor": "cli", "action": "budget add", "detail": "b3 Coco Green — chuyển trước sự kiện CS 22/12 (planned=7560000, actual=7560000)"}, {"ts": "2026-12-22T07:34:15", "actor": "cli", "action": "budget add", "detail": "b2 Tiền bút sự kiện COP 20/12 (Toàn trả) (planned=120000, actual=120000)"}, {"ts": "2026-12-22T07:34:15", "actor": "cli", "action": "budget add", "detail": "b1 Chi phí NCC COP 20/12 (anh Sơn ứng trước 1,5tr) (planned=3000000, actual=1500000)"}, {"ts": "2026-12-22T07:34:15", "actor": "cli", "action": "add", "detail": "m38 [Sự kiện Thứ Sáu 25/12] Tổ chức sự kiện Thứ Sáu 25/12"}, {"ts": "2026-12-22T07:34:14", "actor": "cli", "action": "add", "detail": "m37 [Sự kiện Thứ Sáu 25/12] Làm slide cho sự kiện Thứ Sáu 25/12"}, {"ts": "2026-12-22T07:34:14", "actor": "cli", "action": "add", "detail": "m36 [Sự kiện Thứ Sáu 25/12] Xuất vinh danh cho sự kiện Thứ Sáu 25/12"}, {"ts": "2026-12-22T07:34:14", "actor": "cli", "action": "stream edit", "detail": "su-kien-thu-sau-25-12 phase=preparing, health=on_track, status_line"}, {"ts": "2026-12-22T07:34:13", "actor": "cli", "action": "stream add", "detail": "su-kien-thu-sau-25-12 Sự kiện Thứ Sáu 25/12"}, {"ts": "2026-12-22T07:34:13", "actor": "cli", "action": "add", "detail": "m35 [Tuyển dụng (MAC / AM)] Xử lý trường hợp ngoại lệ cho ứng viên ở Quy Nhơn"}, {"ts": "2026-12-22T07:34:13", "actor": "cli", "action": "add", "detail": "m34 [Sự kiện CS 22/12] Gửi lại hoá đơn sự kiện CS 22/12"}, {"ts": "2026-12-22T07:34:12", "actor": "cli", "action": "add", "detail": "m33 [Sự kiện CS 22/12] Gửi lại danh sách tham dự sự kiện CS 22/12"}, {"ts": "2026-12-22T07:34:12", "actor": "cli", "action": "add", "detail": "m32 [Sự kiện CS 22/12] Thu biên bản xác nhận hoàn thành dịch vụ & báo giá mộc đỏ bản in — Top Show Event"}, {"ts": "2026-12-22T07:34:12", "actor": "cli", "action": "add", "detail": "m31 [Sự kiện CS 22/12] Thu biên bản xác nhận hoàn thành dịch vụ & báo giá mộc đỏ bản in — Coco Green"}, {"ts": "2026-12-22T07:34:11", "actor": "cli", "action": "done", "detail": "m26 Nhắc toàn bộ NCC nộp bảng giá có dấu mộc + thông tin & SĐT người đại diện"}, {"ts": "2026-12-22T07:34:11", "actor": "cli", "action": "done", "detail": "m3 Khai báo NCC"}, {"ts": "2026-12-22T07:34:11", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-22-12 phase=executing, health=on_track, status_line"}, {"ts": "2026-12-22T07:34:10", "actor": "cli", "action": "add", "detail": "m30 [Sự kiện COP 20/12] Chờ công ty TT trực tiếp 3.000.000đ cho NCC và hoàn lại 1.500.000đ cho anh Sơn"}, {"ts": "2026-12-22T07:34:10", "actor": "cli", "action": "edit", "detail": "m28 status=waiting, note"}, {"ts": "2026-12-22T07:34:10", "actor": "cli", "action": "done", "detail": "m24 Lên set up bàn sự kiện lúc 07:00 sáng Chủ Nhật"}, {"ts": "2026-12-22T07:34:09", "actor": "cli", "action": "stream edit", "detail": "su-kien-cop-20-12 phase=wrapping, health=on_track, status_line"}, {"ts": "2026-12-20T21:07:24", "actor": "cli", "action": "add", "detail": "m29 [Báo cáo & vận hành] Ban nhạc: chờ kết quả onboard NCC"}, {"ts": "2026-12-20T21:07:23", "actor": "cli", "action": "edit", "detail": "m3 status=waiting, note"}, {"ts": "2026-12-20T21:07:23", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-22-12 health=blocked, status_line"}, {"ts": "2026-12-20T21:07:23", "actor": "cli", "action": "add", "detail": "m28 [Sự kiện COP 20/12] Chờ onboard NCC và các bước tiếp theo từ chị Hà"}, {"ts": "2026-12-20T21:07:23", "actor": "cli", "action": "stream edit", "detail": "su-kien-cop-20-12 status_line"}, {"ts": "2026-12-19T07:47:59", "actor": "cli", "action": "stream del", "detail": "su-kien-da-lat-19-12 (completed, removed per user)"}, {"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m27 [Báo cáo & vận hành] Nhắc toàn bộ vendor các sự kiện tới: bảng giá có dấu mộc, thông tin & SĐT người đại diện"}, {"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m26 [Sự kiện CS 22/12] Nhắc toàn bộ NCC nộp bảng giá có dấu mộc + thông tin & SĐT người đại diện"}, {"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m25 [Sự kiện COP 20/12] Thu thập bảng báo giá gốc có dấu mộc"}, {"ts": "2026-12-19T07:44:32", "actor": "cli", "action": "add", "detail": "m24 [Sự kiện COP 20/12] Lên set up bàn sự kiện lúc 07:00 sáng Chủ Nhật"}, {"ts": "2026-12-19T07:44:32", "actor": "cli", "action": "stream edit", "detail": "su-kien-cop-20-12 phase=executing, health=on_track, status_line"}, {"ts": "2026-12-19T07:42:36", "actor": "ui", "action": "edit", "detail": "m5 status=done"}, {"ts": "2026-12-19T07:27:30", "actor": "ui", "action": "del", "detail": "m11 Chốt lịch tuần với sếp (mỗi thứ Hai 08:30)"}],
+  audit: [{"ts": "2026-12-23T22:47:18", "actor": "ui", "action": "stream edit", "detail": "su-kien-cop-20-12 pinned"}, {"ts": "2026-12-23T22:47:18", "actor": "ui", "action": "stream reorder", "detail": "su-kien-cop-20-12 su-kien-cs-22-12 ngan-sach-kho-qua bao-cao-van-hanh tuyen-dung mba dao-tao thu-vien su-kien-thu-sau-25-12 su-kien-cs-13-12"}, {"ts": "2026-12-23T22:47:18", "actor": "ui", "action": "stream reorder", "detail": "su-kien-cs-13-12 su-kien-thu-sau-25-12 thu-vien dao-tao mba tuyen-dung bao-cao-van-hanh ngan-sach-kho-qua su-kien-cs-22-12 su-kien-cop-20-12"}, {"ts": "2026-12-23T22:47:18", "actor": "ui", "action": "stream edit", "detail": "su-kien-cop-20-12 pinned"}, {"ts": "2026-12-23T22:42:50", "actor": "cli", "action": "add", "detail": "m43 [Báo cáo & vận hành] Gửi lại biên bản xác nhận chuyến đi Đà Lạt cho mọi người"}, {"ts": "2026-12-22T08:52:49", "actor": "cli", "action": "add", "detail": "m42 [Báo cáo & vận hành] Hỏi bên UCM phân khách hàng mồ côi từ SCB về cho Central"}, {"ts": "2026-12-22T07:46:19", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-22-12 status_line"}, {"ts": "2026-12-22T07:46:19", "actor": "cli", "action": "stream edit", "detail": "su-kien-thu-sau-25-12 status_line"}, {"ts": "2026-12-22T07:46:18", "actor": "cli", "action": "budget edit", "detail": "b7 In ấn sự kiện COP/SUB (Toàn tiền túi)"}, {"ts": "2026-12-22T07:46:18", "actor": "cli", "action": "budget edit", "detail": "b6 In ấn sự kiện CS 22/12"}, {"ts": "2026-12-22T07:46:18", "actor": "cli", "action": "budget edit", "detail": "b3 Coco Green — chuyển trước sự kiện CS 22/12"}, {"ts": "2026-12-22T07:46:17", "actor": "cli", "action": "budget add", "detail": "b8 Chi phí NCC sự kiện CS 13/12 (anh Sơn ứng toàn bộ) (planned=29000000, actual=29000000)"}, {"ts": "2026-12-22T07:46:17", "actor": "cli", "action": "add", "detail": "m41 [Sự kiện CS 13/12] Chờ công ty TT 29.000.000đ cho NCC & vendor hoàn ngược lại anh Sơn"}, {"ts": "2026-12-22T07:46:17", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-13-12 phase=wrapping, health=on_track, status_line"}, {"ts": "2026-12-22T07:46:16", "actor": "cli", "action": "stream add", "detail": "su-kien-cs-13-12 Sự kiện CS 13/12"}, {"ts": "2026-12-22T07:39:14", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-22-12 status_line"}, {"ts": "2026-12-22T07:39:13", "actor": "cli", "action": "add", "detail": "m40 [Báo cáo & vận hành] Làm slide cập nhật với CAO"}, {"ts": "2026-12-22T07:39:13", "actor": "cli", "action": "add", "detail": "m39 [Báo cáo & vận hành] Xuất data báo cáo & gửi lại hình ảnh báo cáo"}, {"ts": "2026-12-22T07:39:13", "actor": "cli", "action": "edit", "detail": "m38 title, note, cadence"}, {"ts": "2026-12-22T07:39:12", "actor": "cli", "action": "edit", "detail": "m37 title, note, cadence"}, {"ts": "2026-12-22T07:39:12", "actor": "cli", "action": "edit", "detail": "m36 title, note, cadence"}, {"ts": "2026-12-22T07:39:12", "actor": "cli", "action": "stream edit", "detail": "su-kien-thu-sau-25-12 phase=preparing, health=on_track, status_line, date=2026-12-25"}, {"ts": "2026-12-22T07:39:11", "actor": "cli", "action": "stream rename", "detail": "su-kien-thu-sau-25-12 -> Sự kiện Thứ Sáu hàng tuần"}, {"ts": "2026-12-22T07:39:11", "actor": "cli", "action": "budget add", "detail": "b7 In ấn sự kiện SUB (Toàn tiền túi) (planned=30000, actual=30000)"}, {"ts": "2026-12-22T07:39:11", "actor": "cli", "action": "budget add", "detail": "b6 In ấn sự kiện CS 22/12 (planned=140000, actual=140000)"}, {"ts": "2026-12-22T07:39:11", "actor": "cli", "action": "budget edit", "detail": "b5 Ban nhạc — sự kiện CS 22/12 (chưa thanh toán)"}, {"ts": "2026-12-22T07:39:10", "actor": "cli", "action": "budget edit", "detail": "b4 Top Show Event — sự kiện CS 22/12 (chưa thanh toán)"}, {"ts": "2026-12-22T07:39:10", "actor": "cli", "action": "budget edit", "detail": "b3 Coco Green — chuyển trước sự kiện CS 22/12"}, {"ts": "2026-12-22T07:39:10", "actor": "cli", "action": "budget edit", "detail": "b2 Tiền bút sự kiện COP 20/12 (Toàn trả)"}, {"ts": "2026-12-22T07:39:09", "actor": "cli", "action": "budget edit", "detail": "b1 Chi phí NCC COP 20/12 (anh Sơn ứng trước 1,5tr)"}, {"ts": "2026-12-22T07:34:16", "actor": "cli", "action": "budget add", "detail": "b5 Ban nhạc — sự kiện CS 22/12 (chưa thanh toán) (planned=0, actual=0)"}, {"ts": "2026-12-22T07:34:16", "actor": "cli", "action": "budget add", "detail": "b4 Top Show Event — sự kiện CS 22/12 (chưa thanh toán) (planned=0, actual=0)"}, {"ts": "2026-12-22T07:34:16", "actor": "cli", "action": "budget add", "detail": "b3 Coco Green — chuyển trước sự kiện CS 22/12 (planned=7560000, actual=7560000)"}, {"ts": "2026-12-22T07:34:15", "actor": "cli", "action": "budget add", "detail": "b2 Tiền bút sự kiện COP 20/12 (Toàn trả) (planned=120000, actual=120000)"}, {"ts": "2026-12-22T07:34:15", "actor": "cli", "action": "budget add", "detail": "b1 Chi phí NCC COP 20/12 (anh Sơn ứng trước 1,5tr) (planned=3000000, actual=1500000)"}, {"ts": "2026-12-22T07:34:15", "actor": "cli", "action": "add", "detail": "m38 [Sự kiện Thứ Sáu 25/12] Tổ chức sự kiện Thứ Sáu 25/12"}, {"ts": "2026-12-22T07:34:14", "actor": "cli", "action": "add", "detail": "m37 [Sự kiện Thứ Sáu 25/12] Làm slide cho sự kiện Thứ Sáu 25/12"}, {"ts": "2026-12-22T07:34:14", "actor": "cli", "action": "add", "detail": "m36 [Sự kiện Thứ Sáu 25/12] Xuất vinh danh cho sự kiện Thứ Sáu 25/12"}, {"ts": "2026-12-22T07:34:14", "actor": "cli", "action": "stream edit", "detail": "su-kien-thu-sau-25-12 phase=preparing, health=on_track, status_line"}, {"ts": "2026-12-22T07:34:13", "actor": "cli", "action": "stream add", "detail": "su-kien-thu-sau-25-12 Sự kiện Thứ Sáu 25/12"}, {"ts": "2026-12-22T07:34:13", "actor": "cli", "action": "add", "detail": "m35 [Tuyển dụng (MAC / AM)] Xử lý trường hợp ngoại lệ cho ứng viên ở Quy Nhơn"}, {"ts": "2026-12-22T07:34:13", "actor": "cli", "action": "add", "detail": "m34 [Sự kiện CS 22/12] Gửi lại hoá đơn sự kiện CS 22/12"}, {"ts": "2026-12-22T07:34:12", "actor": "cli", "action": "add", "detail": "m33 [Sự kiện CS 22/12] Gửi lại danh sách tham dự sự kiện CS 22/12"}, {"ts": "2026-12-22T07:34:12", "actor": "cli", "action": "add", "detail": "m32 [Sự kiện CS 22/12] Thu biên bản xác nhận hoàn thành dịch vụ & báo giá mộc đỏ bản in — Top Show Event"}, {"ts": "2026-12-22T07:34:12", "actor": "cli", "action": "add", "detail": "m31 [Sự kiện CS 22/12] Thu biên bản xác nhận hoàn thành dịch vụ & báo giá mộc đỏ bản in — Coco Green"}, {"ts": "2026-12-22T07:34:11", "actor": "cli", "action": "done", "detail": "m26 Nhắc toàn bộ NCC nộp bảng giá có dấu mộc + thông tin & SĐT người đại diện"}, {"ts": "2026-12-22T07:34:11", "actor": "cli", "action": "done", "detail": "m3 Khai báo NCC"}, {"ts": "2026-12-22T07:34:11", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-22-12 phase=executing, health=on_track, status_line"}, {"ts": "2026-12-22T07:34:10", "actor": "cli", "action": "add", "detail": "m30 [Sự kiện COP 20/12] Chờ công ty TT trực tiếp 3.000.000đ cho NCC và hoàn lại 1.500.000đ cho anh Sơn"}, {"ts": "2026-12-22T07:34:10", "actor": "cli", "action": "edit", "detail": "m28 status=waiting, note"}, {"ts": "2026-12-22T07:34:10", "actor": "cli", "action": "done", "detail": "m24 Lên set up bàn sự kiện lúc 07:00 sáng Chủ Nhật"}, {"ts": "2026-12-22T07:34:09", "actor": "cli", "action": "stream edit", "detail": "su-kien-cop-20-12 phase=wrapping, health=on_track, status_line"}, {"ts": "2026-12-20T21:07:24", "actor": "cli", "action": "add", "detail": "m29 [Báo cáo & vận hành] Ban nhạc: chờ kết quả onboard NCC"}, {"ts": "2026-12-20T21:07:23", "actor": "cli", "action": "edit", "detail": "m3 status=waiting, note"}, {"ts": "2026-12-20T21:07:23", "actor": "cli", "action": "stream edit", "detail": "su-kien-cs-22-12 health=blocked, status_line"}, {"ts": "2026-12-20T21:07:23", "actor": "cli", "action": "add", "detail": "m28 [Sự kiện COP 20/12] Chờ onboard NCC và các bước tiếp theo từ chị Hà"}, {"ts": "2026-12-20T21:07:23", "actor": "cli", "action": "stream edit", "detail": "su-kien-cop-20-12 status_line"}, {"ts": "2026-12-19T07:47:59", "actor": "cli", "action": "stream del", "detail": "su-kien-da-lat-19-12 (completed, removed per user)"}, {"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m27 [Báo cáo & vận hành] Nhắc toàn bộ vendor các sự kiện tới: bảng giá có dấu mộc, thông tin & SĐT người đại diện"}, {"ts": "2026-12-19T07:44:33", "actor": "cli", "action": "add", "detail": "m26 [Sự kiện CS 22/12] Nhắc toàn bộ NCC nộp bảng giá có dấu mộc + thông tin & SĐT người đại diện"}],
 };
 
 // ---------------- Theme Toggle (System / Light / Dark) ----------------
@@ -1608,6 +1675,7 @@ function clearGhCfg() {
 }
 ghState.cfg = IS_GH ? loadGhCfg() : null;
 function canEdit() { return IS_LOCAL || (IS_GH && ghState.connected && !!ghState.cfg?.token); }
+function editUi() { return canEdit() || IS_PUBLIC; }
 
 function nowIso() {
   const d = new Date(), p = n => String(n).padStart(2, "0");
@@ -1763,6 +1831,17 @@ async function ghApiMutate(url, method, body) {
     await ghPutFile("work.json", JSON.stringify(d, null, 2) + "\n", "Add stream " + sid);
     STORE.work = d; await ghAppendAudit("stream add", sid + " " + name); renderAll(); return { ok: true, stream: s };
   }
+  if (method === "POST" && url === "/api/streams/reorder") {
+    const d = cloneObj(STORE.work), ids = Array.isArray(body.ids) ? body.ids : [];
+    if (!ids.length) throw new Error("Thiếu danh sách thứ tự dự án");
+    const byId = {}; d.streams.forEach(s => { byId[s.id] = s; });
+    const ordered = ids.map(i => byId[i]).filter(Boolean);
+    d.streams = ordered.concat(d.streams.filter(s => !ids.includes(s.id)));
+    d.streams.forEach((s, idx) => { s.order = idx; });
+    d.meta.updated = nowIso();
+    await ghPutFile("work.json", JSON.stringify(d, null, 2) + "\n", "Reorder projects");
+    STORE.work = d; await ghAppendAudit("stream reorder", d.streams.map(s => s.id).join(" ")); renderAll(); return { ok: true };
+  }
   if ((m = /^\/api\/streams\/([^/]+)$/.exec(url)) && method === "PATCH") {
     const sid = decodeURIComponent(m[1]), d = cloneObj(STORE.work), s = d.streams.find(x => x.id === sid);
     if (!s) throw new Error("Không tìm thấy luồng " + sid);
@@ -1772,6 +1851,7 @@ async function ghApiMutate(url, method, body) {
     ["phase", "health"].forEach(k => { if (k in body) { if (body[k]) s[k] = body[k]; else delete s[k]; } });
     ["owner", "objective"].forEach(k => { if (k in body) s[k] = String(body[k] || "").trim(); });
     if ("budget_allocated" in body) { if (body.budget_allocated === null || body.budget_allocated === "") delete s.budget_allocated; else s.budget_allocated = Math.max(0, Math.round(Number(body.budget_allocated))); }
+    if ("pinned" in body) { if (body.pinned) s.pinned = true; else delete s.pinned; }
     d.meta.updated = nowIso();
     await ghPutFile("work.json", JSON.stringify(d, null, 2) + "\n", "Update stream " + sid);
     STORE.work = d; await ghAppendAudit("stream edit", sid); renderAll(); return { ok: true, stream: s };
@@ -1909,7 +1989,7 @@ const MOVE_TYPE_VI = { in: "Nhập kho", out: "Xuất kho", adjust: "Kiểm kê"
 const VENDOR_CAT_VI = { venue: "Địa điểm", fb: "F&B / Tea-break", gift: "Quà tặng", print: "In ấn", logistics: "Hậu cần / Vận chuyển", media: "Âm thanh / Ban nhạc / Media", other: "Khác" };
 const VENDOR_STATUS_VI = { collecting: "Đang gom hồ sơ", submitted: "Đã gửi chờ duyệt", onboarded: "Đã onboard", blocked: "Đang kẹt", inactive: "Ngưng" };
 const VENDOR_CHECKS = [["quote_stamped", "Báo giá mộc"], ["rep_info", "TT đại diện"], ["docs_submitted", "Hồ sơ"], ["onboarded", "Onboard"]];
-const TAB_TITLES = { overview: "Danh mục dự án", roadmap: "Lộ trình", tasks: "Công việc", vendors: "Nhà cung cấp (NCC)", budget: "Chi phí", gifts: "Kho quà", audit: "Nhật ký thay đổi" };
+const TAB_TITLES = { overview: "Danh mục dự án", roadmap: "Quy trình dự án", tasks: "Công việc", vendors: "Nhà cung cấp (NCC)", budget: "Chi phí", gifts: "Kho quà", audit: "Nhật ký thay đổi" };
 
 const SVG = {
   cal: '<svg class="ico ico-sm" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
@@ -1926,7 +2006,7 @@ const SVG = {
 
 const PHASE_VI = { planning: "Lên kế hoạch", preparing: "Chuẩn bị", executing: "Đang triển khai", wrapping: "Nghiệm thu / TT", done: "Hoàn tất", paused: "Tạm dừng" };
 const HEALTH_VI = { on_track: "Đúng tiến độ", at_risk: "Có rủi ro", blocked: "Đang kẹt" };
-const ui = { tab: "overview", stream: "", qTask: "", status: "open", taskView: "stream", projFilter: "all", projView: "table", qVendor: "", vStatus: "", vCat: "", qBudget: "", bCat: "", bStatus: "", qGift: "", reportFmt: "zalo", reportScope: "" };
+const ui = { tab: "overview", stream: "", qTask: "", status: "open", taskView: "stream", projFilter: "all", projView: "cards", qVendor: "", vStatus: "", vCat: "", qBudget: "", bCat: "", bStatus: "", qGift: "", reportFmt: "zalo", reportScope: "" };
 function projectStats(s) {
   const its = (STORE.work.items || []).filter(i => i.stream === s.id);
   const act = its.filter(i => i.status !== "dropped");
@@ -1956,6 +2036,28 @@ function fmtCompactVND(n) {
   return v + "đ";
 }
 function sMap() { const m = {}; (STORE.work.streams || []).forEach(s => { m[s.id] = s; }); return m; }
+function orderedStreams() {
+  return (STORE.work.streams || []).map((s, i) => ({ s, i })).sort((a, b) => {
+    const pa = a.s.pinned ? 0 : 1, pb = b.s.pinned ? 0 : 1;
+    if (pa !== pb) return pa - pb;
+    const oa = a.s.order !== undefined && a.s.order !== null ? Number(a.s.order) : a.i;
+    const ob = b.s.order !== undefined && b.s.order !== null ? Number(b.s.order) : b.i;
+    return (isNaN(oa) ? a.i : oa) - (isNaN(ob) ? b.i : ob) || a.i - b.i;
+  }).map(x => x.s);
+}
+async function togglePinStream(id) {
+  if (!requireLive()) return;
+  const s = sMap()[id]; if (!s) return;
+  try { await apiFetch("/api/streams/" + encodeURIComponent(id), { method: "PATCH", body: JSON.stringify({ pinned: !s.pinned }) }); toast(!s.pinned ? "Đã ghim dự án lên đầu" : "Đã bỏ ghim dự án"); } catch (_) {}
+}
+async function moveStream(id, dir) {
+  if (!requireLive()) return;
+  const ids = orderedStreams().map(x => x.id);
+  const i = ids.indexOf(id), j = dir === "up" ? i - 1 : i + 1;
+  if (i < 0 || j < 0 || j >= ids.length) return;
+  [ids[i], ids[j]] = [ids[j], ids[i]];
+  try { await apiFetch("/api/streams/reorder", { method: "POST", body: JSON.stringify({ ids }) }); toast("Đã sắp xếp lại thứ tự dự án"); } catch (_) {}
+}
 function shortStreamName(id) { const s = sMap()[id]; return s ? s.name.replace(/^Sự kiện\s+/i, "") : (id || "Chung"); }
 function dueBits(it) {
   if (!it.due) return { txt: "", cls: "" };
@@ -2044,11 +2146,13 @@ function renderChrome() {
     mainTabs.hidden = false; exportBtn.hidden = false; quickActions.hidden = false; navHead.hidden = false; navEl.hidden = false; railFoot.hidden = false; subLine.hidden = false;
     refreshBtn.hidden = false;
     if (ghState.connected && ghState.cfg?.token) {
-      chip.className = "sync-pill live"; modeText.textContent = "GitHub Sync (" + (ghState.storage === "session" ? "phiên" : "lưu") + ")";
+      chip.className = "sync-pill live"; modeText.textContent = "Đang chỉnh sửa · GitHub (" + (ghState.storage === "session" ? "phiên" : "lưu") + ")";
+      ghBtn.textContent = "GitHub ✓"; ghBtn.className = "btn btn-sm";
       if (footText) footText.textContent = "Manulife Work · đang sửa trực tiếp trên repo " + ghState.cfg.owner + "/" + ghState.cfg.repo + ".";
     } else {
-      chip.className = "sync-pill warn"; modeText.textContent = "Bản công khai · Chỉ xem";
-      if (footText) footText.textContent = "Manulife Work · GitHub Pages công khai (bấm nút GitHub góc phải nếu muốn đăng nhập token để sửa trực tiếp).";
+      chip.className = "sync-pill warn"; modeText.textContent = "Công khai · Bấm Chỉnh sửa để sửa";
+      ghBtn.textContent = "Chỉnh sửa"; ghBtn.className = "btn btn-primary btn-sm";
+      if (footText) footText.textContent = "Manulife Work · trang công khai, bấm Chỉnh sửa (góc trên bên phải) để bật chỉnh sửa trực tiếp.";
     }
   } else if (IS_GH) {
     snapBanner.hidden = true; ghBtn.hidden = false;
@@ -2069,10 +2173,10 @@ function renderChrome() {
     mainTabs.hidden = false; exportBtn.hidden = false; quickActions.hidden = false; navHead.hidden = false; navEl.hidden = false; railFoot.hidden = false; subLine.hidden = false;
   }
 
-  const editable = canEdit();
+  const editable = editUi();
   document.querySelectorAll("#quickActions button, [data-action]").forEach(btn => { btn.disabled = !editable; });
 
-  const items = STORE.work.items || [], streams = STORE.work.streams || [];
+  const items = STORE.work.items || [], streams = orderedStreams();
   const openItems = items.filter(i => !CLOSED.includes(i.status));
   const overItems = openItems.filter(i => { const d = deltaDays(i.due); return d !== null && d < 0; });
   const doneItems = items.filter(i => i.status === "done");
@@ -2138,7 +2242,7 @@ function kpiCell(label, val, sub, tone = "", extraHtml = "", attrs = "") {
 }
 
 function renderOverview() {
-  const streams = STORE.work.streams || [], map = sMap();
+  const streams = orderedStreams(), map = sMap();
 
   // ---- SINGLE PROJECT WORKSPACE (drill-down) ----
   if (ui.stream && map[ui.stream]) {
@@ -2175,7 +2279,10 @@ function renderOverview() {
       (dateBadge ? '<span class="meta-sep">·</span>' + dateBadge : '') +
       (s.owner ? '<span class="meta-sep">·</span><span class="proj-owner">' + esc(s.owner) + '</span>' : '') +
       '</div></div>' +
-      (canEdit() ? '<div class="proj-actions">' +
+      (editUi() ? '<div class="proj-actions">' +
+        '<button type="button" class="tool-btn' + (s.pinned ? " on" : "") + '" data-pin-stream="' + esc(s.id) + '" title="' + (s.pinned ? "Bỏ ghim" : "Ghim lên đầu") + '" aria-label="Ghim dự án">' + (s.pinned ? "★" : "☆") + '</button>' +
+        '<button type="button" class="tool-btn" data-move-stream="' + esc(s.id) + '|up" title="Chuyển lên" aria-label="Chuyển lên">↑</button>' +
+        '<button type="button" class="tool-btn" data-move-stream="' + esc(s.id) + '|down" title="Chuyển xuống" aria-label="Chuyển xuống">↓</button>' +
         '<button type="button" class="btn btn-sm" data-edit-stream="' + esc(s.id) + '">Cập nhật</button>' +
         '<button type="button" class="btn btn-sm" data-action="new-expense">+ Chi phí</button>' +
         '<button type="button" class="btn btn-primary btn-sm" data-action="new-task">+ Đầu mục</button></div>' : '') +
@@ -2201,10 +2308,10 @@ function renderOverview() {
       '</section>';
 
     const expCard = '<section class="card"><div class="card-head"><h2>Chi phí dự án (' + bSum.entries.length + ')</h2>' +
-      (canEdit() ? '<button type="button" class="btn-link" data-action="new-expense">+ Thêm</button>' : '') + '</div>' +
+      (editUi() ? '<button type="button" class="btn-link" data-action="new-expense">+ Thêm</button>' : '') + '</div>' +
       (bSum.entries.length
         ? '<div class="table-wrapper" tabindex="0" role="region" aria-label="Chi phí dự án"><table class="data-table"><thead><tr><th>Nội dung</th><th class="num">Thực chi</th><th>Trạng thái</th><th></th></tr></thead><tbody>' +
-          bSum.entries.map(e => '<tr><th>' + esc(e.title) + '</th><td class="num" data-label="Thực chi">' + fmtCompactVND(e.actual) + '</td><td data-label="Trạng thái"><span class="pill st-' + esc(e.status) + '">' + esc(EXP_STATUS_VI[e.status] || e.status) + '</span></td><td class="num">' + (canEdit() ? '<button type="button" class="btn btn-ghost btn-sm" data-edit-exp="' + esc(e.id) + '">Sửa</button>' : '') + '</td></tr>').join("") +
+          bSum.entries.map(e => '<tr><th>' + esc(e.title) + '</th><td class="num" data-label="Thực chi">' + fmtCompactVND(e.actual) + '</td><td data-label="Trạng thái"><span class="pill st-' + esc(e.status) + '">' + esc(EXP_STATUS_VI[e.status] || e.status) + '</span></td><td class="num">' + (editUi() ? '<button type="button" class="btn btn-ghost btn-sm" data-edit-exp="' + esc(e.id) + '">Sửa</button>' : '') + '</td></tr>').join("") +
           '</tbody></table></div>'
         : '<div class="empty" style="padding:18px;"><p>Chưa có khoản chi gắn với dự án này.</p></div>') +
       '</section>';
@@ -2220,7 +2327,7 @@ function renderOverview() {
     const pVendors = (STORE.vendors?.vendors || []).filter(v => v.stream === s.id && v.status !== "inactive");
     const vendorCard = '<section class="card"><div class="card-head"><h2>NCC gắn dự án (' + pVendors.length + ')</h2>' +
       '<div style="display:flex;gap:10px;align-items:center;"><button type="button" class="btn-link" data-goto-tab="vendors">Mở sổ NCC</button>' +
-      (canEdit() ? '<button type="button" class="btn-link" data-action="new-vendor">+ Thêm</button>' : '') + '</div></div>' +
+      (editUi() ? '<button type="button" class="btn-link" data-action="new-vendor">+ Thêm</button>' : '') + '</div></div>' +
       (pVendors.length
         ? '<div class="table-wrapper" tabindex="0" role="region" aria-label="NCC gắn dự án"><table class="data-table"><thead><tr><th>NCC</th><th>Checklist</th><th>Trạng thái</th><th></th></tr></thead><tbody>' +
           pVendors.map(v => {
@@ -2228,7 +2335,7 @@ function renderOverview() {
             return '<tr><th>' + esc(v.name) + (v.owner ? '<div style="font-weight:400;font-size:11.5px;color:var(--muted);">Đầu mối: ' + esc(v.owner) + '</div>' : '') + '</th>' +
               '<td data-label="Checklist" class="num-tab">' + cnt + '/4</td>' +
               '<td data-label="Trạng thái"><span class="pill st-' + esc(v.status) + '">' + esc(VENDOR_STATUS_VI[v.status] || v.status) + '</span></td>' +
-              '<td class="num">' + (canEdit() ? '<button type="button" class="btn btn-ghost btn-sm" data-edit-vendor="' + esc(v.id) + '">Sửa</button>' : '') + '</td></tr>';
+              '<td class="num">' + (editUi() ? '<button type="button" class="btn btn-ghost btn-sm" data-edit-vendor="' + esc(v.id) + '">Sửa</button>' : '') + '</td></tr>';
           }).join("") +
           '</tbody></table></div>'
         : '<div class="empty" style="padding:18px;"><p>Chưa gắn NCC nào với dự án này.</p></div>') +
@@ -2267,7 +2374,7 @@ function renderOverview() {
   const attnOver = attnAll.filter(i => deltaDays(i.due) < 0).length;
   const attnToday = attnAll.filter(i => deltaDays(i.due) === 0).length;
   const attnSoon = attnAll.filter(i => deltaDays(i.due) > 0).length;
-  const attnLimit = 6;
+  const attnLimit = 4;
   const attnBits = [];
   if (attnOver) attnBits.push('<span class="as-over">' + attnOver + ' quá hạn</span>');
   if (attnToday) attnBits.push('<span class="as-today">' + attnToday + ' đến hạn hôm nay</span>');
@@ -2312,7 +2419,7 @@ function renderOverview() {
     '<div class="seg" id="projViewSeg" role="group" aria-label="Chế độ xem dự án">' +
     '<button type="button" data-pview="table"' + (ui.projView === "table" ? ' class="on"' : "") + '>Bảng</button>' +
     '<button type="button" data-pview="cards"' + (ui.projView === "cards" ? ' class="on"' : "") + '>Thẻ</button></div>' +
-    (canEdit() ? '<button type="button" class="btn btn-primary btn-sm" data-action="new-stream">Dự án mới</button>' : '') +
+    (editUi() ? '<button type="button" class="btn btn-primary btn-sm" data-action="new-stream">Dự án mới</button>' : '') +
     '</div></div>';
 
   let portfolioBody = "";
@@ -2351,52 +2458,61 @@ function renderOverview() {
         '<div class="progress' + (st.health === "blocked" ? " danger" : st.health === "at_risk" ? " warn" : "") + '"><i style="width:' + st.pct + '%"></i></div>' +
         '<div class="scard-meta"><span>' + st.open + ' mở · ' + st.done + ' xong' + (st.over ? ' · <span style="color:var(--red);font-weight:600;">' + st.over + ' quá hạn</span>' : '') + '</span><span>' + st.pct + '%</span></div>' +
         ((s.budget_allocated || st.bSum.actual || st.bSum.planned) ? '<div class="scard-budget"><span>Chi phí</span><span>' + fmtCompactVND(st.bSum.actual) + (s.budget_allocated ? ' / ' + fmtCompactVND(s.budget_allocated) : '') + '</span></div>' : '') +
-        '<div class="scard-foot"><button type="button" class="btn-link" data-open-project="' + esc(s.id) + '">Mở chi tiết</button>' +
-        (canEdit() ? '<button type="button" class="btn btn-ghost btn-sm" data-edit-stream="' + esc(s.id) + '">Cập nhật</button>' : '') + '</div></article>';
+        '<div class="scard-foot"><button type="button" class="btn-link" data-open-project="' + esc(s.id) + '">' + (s.pinned ? '★ ' : '') + 'Mở chi tiết</button>' +
+        (editUi() ? '<div class="scard-tools">' +
+          '<button type="button" class="tool-btn' + (s.pinned ? " on" : "") + '" data-pin-stream="' + esc(s.id) + '" title="' + (s.pinned ? "Bỏ ghim" : "Ghim lên đầu") + '" aria-label="Ghim dự án">' + (s.pinned ? "★" : "☆") + '</button>' +
+          '<button type="button" class="tool-btn" data-move-stream="' + esc(s.id) + '|up" title="Chuyển lên" aria-label="Chuyển lên">↑</button>' +
+          '<button type="button" class="tool-btn" data-move-stream="' + esc(s.id) + '|down" title="Chuyển xuống" aria-label="Chuyển xuống">↓</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-edit-stream="' + esc(s.id) + '">Sửa</button></div>' : '') + '</div></article>';
     }).join("") + '</div>';
   }
 
-  document.getElementById("overviewContent").innerHTML = metricStrip + attentionCard + rmStrip + pToolbar + portfolioBody;
+  document.getElementById("overviewContent").innerHTML = metricStrip + attentionCard + pToolbar + portfolioBody;
 }
 
 function renderRoadmap() {
-  const streams = STORE.work.streams || [];
-  const pList = streams.map(s => ({ s, st: projectStats(s) }));
-  const dated = pList.filter(p => p.s.date).sort((a, b) => a.s.date.localeCompare(b.s.date));
-  const undated = pList.filter(p => !p.s.date);
-
-  let html = '<section class="card"><div class="card-head"><h2>Dự án có mốc thời gian</h2><span class="hint">Vạch dọc thể hiện hôm nay</span></div>';
-  if (dated.length) {
-    const deltas = dated.map(p => deltaDays(p.s.date));
-    const minD = Math.min(-3, ...deltas), maxD = Math.max(14, ...deltas), span = Math.max(1, maxD - minD);
-    const todayPct = ((0 - minD) / span) * 100;
-    html += '<div class="rm-list">' + dated.map(({ s, st }) => {
-      const dd = deltaDays(s.date);
-      const endPct = Math.max(4, Math.min(100, ((dd - minD) / span) * 100));
-      const dTxt = dd === 0 ? "Hôm nay" : (dd > 0 ? "Còn " + dd + " ngày" : "Đã qua " + (-dd) + " ngày");
-      return '<div class="rm-row"><div><button type="button" class="rm-row-title" data-open-project="' + esc(s.id) + '">' + esc(s.name) + '</button>' +
-        '<div class="meta-line" style="margin-top:4px;"><span class="health-pill h-' + esc(st.health) + '">' + esc(HEALTH_VI[st.health]) + '</span><span class="meta-sep">·</span><span class="phase-pill ph-' + esc(st.phase) + '">' + esc(PHASE_VI[st.phase]) + '</span></div></div>' +
-        '<div class="rm-track" title="Mốc ' + esc(fmtLong(s.date)) + ' · ' + st.pct + '% hoàn thành"><span class="rm-today" style="left:' + todayPct.toFixed(1) + '%;"></span>' +
-        '<div class="rm-bar ' + esc(st.phase === "done" ? "done" : st.health) + '" style="width:' + endPct.toFixed(1) + '%;"></div></div>' +
-        '<div style="text-align:right;"><b style="font-weight:600;font-variant-numeric:tabular-nums;">' + esc(fmtShort(s.date)) + '</b><div style="font-size:11.5px;color:var(--muted);">' + esc(dTxt) + '</div></div></div>';
+  const streams = orderedStreams();
+  const WF_STEPS = [["planning", "Kế hoạch"], ["preparing", "Chuẩn bị"], ["executing", "Triển khai"], ["wrapping", "Nghiệm thu"], ["done", "Hoàn tất"]];
+  const cards = streams.map((s, idx) => {
+    const st = projectStats(s);
+    const cur = st.phase === "paused" ? -1 : WF_STEPS.findIndex(x => x[0] === st.phase);
+    const stepsHtml = '<div class="wf-steps" role="list" aria-label="Quy trình dự án">' + WF_STEPS.map(([k, lbl], i) => {
+      const cls = (cur >= 0 && i < cur) ? "done" : (i === cur ? "cur" : "");
+      return '<div class="wf-step ' + cls + '" role="listitem"><span class="wf-bar"></span><span class="wf-step-lbl">' + esc(lbl) + '</span></div>';
     }).join("") + '</div>';
-  } else {
-    html += '<div class="empty"><p>Chưa có dự án nào gắn ngày mốc.</p></div>';
-  }
-  html += '</section>';
-
-  if (undated.length) {
-    html += '<section class="card"><div class="card-head"><h2>Vận hành thường xuyên</h2><span class="hint">' + undated.length + ' luồng</span></div>' +
-      '<div class="card-body"><div class="grid-streams">' + undated.map(({ s, st }) =>
-        '<article class="scard"><div class="meta-line"><span class="health-pill h-' + esc(st.health) + '">' + esc(HEALTH_VI[st.health]) + '</span><span class="meta-sep">·</span><span class="phase-pill ph-' + esc(st.phase) + '">' + esc(PHASE_VI[st.phase]) + '</span></div>' +
-        '<button type="button" class="scard-name" data-open-project="' + esc(s.id) + '">' + esc(s.name) + '</button>' +
-        '<div class="progress"><i style="width:' + st.pct + '%"></i></div>' +
-        '<div class="scard-meta"><span>' + st.open + ' mở · ' + st.done + ' xong</span><span>' + st.pct + '%</span></div></article>'
-      ).join("") + '</div></div></section>';
-  }
-  document.getElementById("roadmapContent").innerHTML = html;
+    const openItems = sortItems(st.its.filter(i => !CLOSED.includes(i.status)));
+    const topTasks = openItems.slice(0, 4).map(it => {
+      const db = dueBits(it);
+      return '<li class="wf-task st-' + esc(it.status) + '"><span class="dot"></span><span class="t-title" title="' + esc(it.title) + '">' + esc(it.title) + '</span>' + (db.txt ? '<span class="due ' + db.cls + '">' + esc(db.txt) + '</span>' : '') + '</li>';
+    }).join("");
+    const bEnt = (STORE.budget.entries || []).filter(e => e.stream === s.id && e.status !== "cancelled");
+    const paid = bEnt.reduce((a, e) => a + (e.status === "paid" ? (Number(e.actual) || 0) : 0), 0);
+    const pend = bEnt.filter(e => e.status !== "paid");
+    const pendAmt = pend.reduce((a, e) => a + (Number(e.actual) || Number(e.planned) || 0), 0);
+    const budgetLine = bEnt.length
+      ? '<div class="wf-pay-row"><span>Thực chi</span><b>' + fmtCompactVND(st.bSum.actual) + '</b></div>' +
+        '<div class="wf-pay-row"><span>Đã thanh toán</span><b>' + fmtCompactVND(paid) + '</b></div>' +
+        (pend.length
+          ? '<div class="wf-pay-row"><span>Chờ thanh toán (' + pend.length + ')</span><b style="color:var(--amber);">' + fmtCompactVND(pendAmt) + '</b></div>' +
+            '<ul class="wf-paylist">' + pend.slice(0, 2).map(e => '<li><span class="pt" title="' + esc(e.title) + '">' + esc(e.title) + ' · ' + esc(EXP_STATUS_VI[e.status] || e.status) + '</span><span class="pv">' + fmtCompactVND(e.actual || e.planned) + '</span></li>').join("") + '</ul>'
+          : '<div class="wf-pay-row"><span>Trạng thái</span><b style="color:var(--green-ink);">Đã thanh toán xong</b></div>')
+      : '<p class="wf-empty">Chưa ghi chi phí cho dự án này.</p>';
+    const dd = s.date ? deltaDays(s.date) : null;
+    const dateBit = s.date ? '<span class="sdate' + (dd === 0 ? " today" : dd < 0 ? " past" : "") + '">' + esc(fmtShort(s.date) + (dd === 0 ? " · Hôm nay" : dd > 0 ? " · còn " + dd + "n" : "")) + '</span>' : "";
+    return '<article class="wf-card h-' + esc(st.health) + '">' +
+      '<div class="wf-top"><div class="wf-titlewrap"><span class="wf-idx">' + String(idx + 1).padStart(2, "0") + '</span><div>' +
+      '<button type="button" class="wf-name" data-open-project="' + esc(s.id) + '">' + esc(s.name) + (s.pinned ? ' <span class="wf-pin" title="Đã ghim">★</span>' : '') + '</button>' +
+      '<div class="meta-line" style="margin-top:4px;"><span class="health-pill h-' + esc(st.health) + '">' + esc(HEALTH_VI[st.health] || st.health) + '</span><span class="meta-sep">·</span><span class="phase-pill ph-' + esc(st.phase) + '">' + esc(PHASE_VI[st.phase] || st.phase) + '</span>' +
+      (dateBit ? '<span class="meta-sep">·</span>' + dateBit : '') + (s.owner ? '<span class="meta-sep">·</span><span>' + esc(s.owner) + '</span>' : '') + '</div></div></div>' +
+      '<span style="font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;">' + st.pct + '% hoàn tất · ' + openItems.length + ' việc mở</span></div>' +
+      '<p class="wf-statusline">' + esc(s.status_line || "Chưa có cập nhật tổng quan.") + '</p>' +
+      stepsHtml +
+      '<div class="wf-cols"><div class="wf-panel"><div class="wf-panel-head"><span>Việc còn lại</span><span class="cnt">' + openItems.length + '</span></div>' +
+      (openItems.length ? '<ul class="wf-tasks">' + topTasks + '</ul>' + (openItems.length > 4 ? '<button type="button" class="btn-link wf-more" data-open-project="' + esc(s.id) + '">Còn ' + (openItems.length - 4) + ' việc nữa</button>' : '') : '<p class="wf-empty">Không còn việc đang mở.</p>') + '</div>' +
+      '<div class="wf-panel"><div class="wf-panel-head"><span>Dòng tiền & thanh toán</span></div>' + budgetLine + '</div></div></article>';
+  }).join("");
+  document.getElementById("roadmapContent").innerHTML = '<section class="wf-list">' + cards + '</section>';
 }
-
 function taskMatches(it, streamName) {
   if (ui.stream && it.stream !== ui.stream) return false;
   if (ui.status !== "all") {
@@ -2432,9 +2548,9 @@ function renderTasks() {
         '<div class="kcol-head"><span class="kcol-dot"></span><span>' + esc(lbl) + '</span><span class="ni-count">' + colItems.length + '</span></div>' +
         (colItems.length ? colItems.map(it => {
           const db = dueBits(it), pr = it.prio || "medium";
-          return '<article class="kcard" draggable="' + (canEdit() ? "true" : "false") + '" data-drag-id="' + esc(it.id) + '">' +
+          return '<article class="kcard" draggable="' + (editUi() ? "true" : "false") + '" data-drag-id="' + esc(it.id) + '">' +
             '<div class="kcard-top"><span class="kcard-stream" title="' + esc(map[it.stream]?.name || it.stream) + '">' + esc(map[it.stream]?.name || it.stream) + '</span>' +
-            (canEdit() ? '<button type="button" class="btn btn-ghost btn-sm" style="padding:0 5px;height:22px;font-size:11.5px;" data-edit-task="' + esc(it.id) + '" aria-label="Sửa ' + esc(it.title) + '">Sửa</button>' : '') + '</div>' +
+            (editUi() ? '<button type="button" class="btn btn-ghost btn-sm" style="padding:0 5px;height:22px;font-size:11.5px;" data-edit-task="' + esc(it.id) + '" aria-label="Sửa ' + esc(it.title) + '">Sửa</button>' : '') + '</div>' +
             '<div class="kcard-title">' + esc(it.title) + '</div>' +
             (db.txt ? '<div class="kcard-due ' + db.cls + '">' + SVG.cal + '<span>' + esc(db.txt) + '</span></div>' : '') +
             '<div class="kcard-foot"><span class="prio-pill p-' + esc(pr) + '">' + esc(PRIO_VI[pr] || "") + '</span><span class="iid">' + esc(it.id) + '</span></div></article>';
@@ -2477,7 +2593,7 @@ function renderTasks() {
     const pct = active.length ? Math.round(doneN / active.length * 100) : 0;
     let h = '<div class="stream-head"><h2>' + esc(s.name) + '</h2>' + (s.date ? '<span class="sdate">' + esc(fmtShort(s.date)) + '</span>' : '') +
       '<span class="scount">' + openN + ' mở' + (doneN ? ' · ' + doneN + ' xong' : '') + '</span>' +
-      (canEdit() ? '<button type="button" class="btn btn-ghost btn-sm" data-edit-stream="' + esc(s.id) + '">Sửa</button>' : '') + '</div>';
+      (editUi() ? '<button type="button" class="btn btn-ghost btn-sm" data-edit-stream="' + esc(s.id) + '">Sửa</button>' : '') + '</div>';
     if (all.length) h += '<div class="progress"><i style="width:' + pct + '%"></i></div>';
     if (s.status_line) h += '<p class="stream-line">' + esc(s.status_line) + '</p>';
     h += vis.length ? '<ul class="items">' + vis.map(it => renderTaskRow(it, s.name, false)).join("") + '</ul>' : '<div class="empty" style="padding:14px;"><p>Không có việc nào.</p></div>';
@@ -2555,7 +2671,7 @@ function renderVendors() {
   const buf = document.getElementById("vendorRemindBuf");
   if (buf) buf.value = buildVendorReminderText(vis);
 
-  const editable = canEdit();
+  const editable = editUi();
   let card = '<section class="card">';
   if (vis.length) {
     card += '<div class="table-wrapper" tabindex="0" role="region" aria-labelledby="vendor-caption"><table class="data-table"><caption id="vendor-caption">' + vis.length + ' nhà cung cấp · tích trực tiếp để cập nhật tiến độ chứng từ</caption>' +
@@ -2637,12 +2753,12 @@ function renderBudget() {
           '<td data-label="Trạng thái"><span class="pill st-' + esc(e.status) + '">' + esc(EXP_STATUS_VI[e.status] || e.status) + '</span></td>' +
           '<td data-label="Chứng từ"><span class="pill st-' + esc(e.invoice_status || "none") + '">' + esc(INV_STATUS_VI[e.invoice_status || "none"] || "") + '</span></td>' +
           '<td data-label="Ngày" class="num-tab">' + esc(e.date ? fmtShort(e.date) : "—") + '</td>' +
-          '<td class="num" data-label="">' + (canEdit() ? '<button type="button" class="btn btn-ghost btn-sm" data-edit-exp="' + esc(e.id) + '">Sửa</button>' : '<span class="iid">' + esc(e.id) + '</span>') + '</td></tr>';
+          '<td class="num" data-label="">' + (editUi() ? '<button type="button" class="btn btn-ghost btn-sm" data-edit-exp="' + esc(e.id) + '">Sửa</button>' : '<span class="iid">' + esc(e.id) + '</span>') + '</td></tr>';
       }).join("") + '</tbody></table></div>';
   } else {
     tableCard += '<div class="empty"><strong>Chưa có khoản chi nào</strong>' +
       '<p>Bấm <b>Thêm khoản chi</b> để nhập tay, hoặc gửi ghi chú / báo giá để nạp vào <code>budget.json</code>.</p>' +
-      (canEdit() ? '<button type="button" class="btn btn-primary btn-sm" data-action="new-expense">Thêm khoản chi</button>' : '') + '</div>';
+      (editUi() ? '<button type="button" class="btn btn-primary btn-sm" data-action="new-expense">Thêm khoản chi</button>' : '') + '</div>';
   }
   tableCard += '</section>';
 
@@ -2685,12 +2801,12 @@ function renderGifts() {
           '<td class="num" data-label="Khả dụng" style="color:' + (avail < 0 ? "var(--red)" : "var(--green-ink)") + ';font-weight:600;">' + avail + '</td>' +
           '<td class="num" data-label="Đơn giá">' + fmtVND(it.unit_cost) + '</td><td class="num" data-label="Giá trị">' + fmtVND(stock * (Number(it.unit_cost) || 0)) + '</td>' +
           '<td data-label="Vị trí">' + esc(it.location || "—") + '</td>' +
-          '<td class="num" data-label="">' + (canEdit() ? '<div class="row-actions"><button type="button" class="btn btn-sm" data-move-gift="' + esc(it.id) + '">Nhập/Xuất</button><button type="button" class="btn btn-ghost btn-sm" data-edit-gift="' + esc(it.id) + '">Sửa</button></div>' : '<span class="iid">' + esc(it.id) + '</span>') + '</td></tr>';
+          '<td class="num" data-label="">' + (editUi() ? '<div class="row-actions"><button type="button" class="btn btn-sm" data-move-gift="' + esc(it.id) + '">Nhập/Xuất</button><button type="button" class="btn btn-ghost btn-sm" data-edit-gift="' + esc(it.id) + '">Sửa</button></div>' : '<span class="iid">' + esc(it.id) + '</span>') + '</td></tr>';
       }).join("") + '</tbody></table></div>';
   } else {
     invCard += '<div class="empty"><strong>Kho quà đang trống</strong>' +
       '<p>Bấm <b>Thêm mặt hàng</b> hoặc gửi danh sách tồn kho để nạp vào <code>gifts.json</code>.</p>' +
-      (canEdit() ? '<button type="button" class="btn btn-primary btn-sm" data-action="new-gift">Thêm mặt hàng</button>' : '') + '</div>';
+      (editUi() ? '<button type="button" class="btn btn-primary btn-sm" data-action="new-gift">Thêm mặt hàng</button>' : '') + '</div>';
   }
   invCard += '</section>';
 
@@ -3173,7 +3289,7 @@ function openGhModal() {
   document.getElementById("ghRepo").value = cfg.repo || DEFAULT_GH_REPO;
   document.getElementById("ghBranch").value = cfg.branch || "main";
   document.getElementById("ghToken").value = cfg.token || "";
-  document.getElementById("ghSessionOnly").checked = cfg.token ? (ghState.storage === "session") : true;
+  document.getElementById("ghSessionOnly").checked = cfg.token ? (ghState.storage === "session") : !IS_PUBLIC;
   document.getElementById("ghDisconnectBtn").hidden = !cfg.token;
   document.getElementById("ghErr").hidden = true;
   document.getElementById("ghDialog").showModal();
@@ -3395,6 +3511,10 @@ document.getElementById("ghForm").addEventListener("submit", async e => {
 
 // ---------------- Delegated Events ----------------
 document.addEventListener("click", async e => {
+  if (IS_PUBLIC && !canEdit()) {
+    const need = e.target.closest("[data-action], [data-edit-task], [data-edit-stream], [data-edit-exp], [data-edit-gift], [data-edit-vendor], [data-move-gift], [data-pin-stream], [data-move-stream]");
+    if (need) { e.preventDefault(); openGhModal(); toast("Kết nối GitHub một lần để bật chỉnh sửa"); return; }
+  }
   const closeBtn = e.target.closest("[data-close-dlg]");
   if (closeBtn) { document.getElementById(closeBtn.dataset.closeDlg).close(); return; }
   const act = e.target.closest("[data-action]");
@@ -3423,12 +3543,18 @@ document.addEventListener("click", async e => {
   const editTask = e.target.closest("[data-edit-task]"); if (editTask) { openTaskModal(editTask.dataset.editTask); return; }
   const doneTask = e.target.closest("[data-done-task]");
   if (doneTask) { try { await apiFetch("/api/items/" + encodeURIComponent(doneTask.dataset.doneTask), { method: "PATCH", body: JSON.stringify({ status: "done" }) }); toast("Đã đánh dấu hoàn thành"); } catch (_) {} return; }
+  const pinBtn = e.target.closest("[data-pin-stream]"); if (pinBtn) { await togglePinStream(pinBtn.dataset.pinStream); return; }
+  const moveBtn = e.target.closest("[data-move-stream]");
+  if (moveBtn) { const mb = moveBtn.dataset.moveStream.split("|"); await moveStream(mb[0], mb[1]); return; }
   const editStream = e.target.closest("[data-edit-stream]"); if (editStream) { openStreamModal(editStream.dataset.editStream); return; }
   const editExp = e.target.closest("[data-edit-exp]"); if (editExp) { openExpenseModal(editExp.dataset.editExp); return; }
   const editGift = e.target.closest("[data-edit-gift]"); if (editGift) { openGiftModal(editGift.dataset.editGift); return; }
   const mvGift = e.target.closest("[data-move-gift]"); if (mvGift) { openMoveModal(mvGift.dataset.moveGift); return; }
 });
 document.addEventListener("change", async e => {
+  if (IS_PUBLIC && !canEdit() && e.target.closest("[data-quick-status], [data-vchk]")) {
+    e.preventDefault(); openGhModal(); toast("Kết nối GitHub một lần để bật chỉnh sửa"); renderAll(); return;
+  }
   const qs = e.target.closest("[data-quick-status]");
   if (qs) { try { await apiFetch("/api/items/" + encodeURIComponent(qs.dataset.quickStatus), { method: "PATCH", body: JSON.stringify({ status: qs.value }) }); toast("Đã chuyển sang: " + STATUS_VI[qs.value]); } catch (_) { renderTasks(); } return; }
   const vchk = e.target.closest("[data-vchk]");

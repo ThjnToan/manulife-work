@@ -3,7 +3,7 @@
     "name": "Manulife Work",
     "note": "So viec Manulife cua Toan. Nguon su that (source of truth) cho moi dau muc viec Manulife. Sua qua mw.py; board.html duoc build lai sau moi thay doi.",
     "created": "2026-12-17T15:30:00",
-    "updated": "2026-12-22T08:52:49"
+    "updated": "2026-12-23T22:47:18"
   },
   "streams": [
     {
@@ -13,7 +13,8 @@
       "status_line": "Sự kiện đã diễn ra xong (20/12). Đang đợi onboard NCC và công ty thanh toán trực tiếp 3.000.000đ để hoàn lại 1.500.000đ cho anh Sơn. Đã chi 120.000đ tiền bút (Toàn trả).",
       "note_ref": "notes/cop-event-2026-12-20.md",
       "phase": "wrapping",
-      "health": "on_track"
+      "health": "on_track",
+      "order": 0
     },
     {
       "id": "su-kien-cs-22-12",
@@ -22,31 +23,38 @@
       "status_line": "Đã xong hậu cần & onboard NCC. Đợi sự kiện xong thu biên bản nghiệm thu + báo giá mộc đỏ bản in (Coco Green, Top Show Event), gửi DS tham dự & hoá đơn. Chi phí: Coco Green 15tr (anh Sơn ứng 7,56tr), Ban nhạc 14tr (chưa TT), In ấn 140k (chưa TT), Top Show Event (chưa có giá/chưa TT).",
       "note_ref": "notes/cs-event-2026-12-22.md",
       "health": "on_track",
-      "phase": "executing"
+      "phase": "executing",
+      "order": 1
     },
     {
       "id": "ngan-sach-kho-qua",
-      "name": "Ngân sách & kho quà"
+      "name": "Ngân sách & kho quà",
+      "order": 2
     },
     {
       "id": "bao-cao-van-hanh",
-      "name": "Báo cáo & vận hành"
+      "name": "Báo cáo & vận hành",
+      "order": 3
     },
     {
       "id": "tuyen-dung",
-      "name": "Tuyển dụng (MAC / AM)"
+      "name": "Tuyển dụng (MAC / AM)",
+      "order": 4
     },
     {
       "id": "mba",
-      "name": "MBA & chỉ số kinh doanh"
+      "name": "MBA & chỉ số kinh doanh",
+      "order": 5
     },
     {
       "id": "dao-tao",
-      "name": "Đào tạo (MIT, SBW)"
+      "name": "Đào tạo (MIT, SBW)",
+      "order": 6
     },
     {
       "id": "thu-vien",
-      "name": "Thư viện nghề Manulife"
+      "name": "Thư viện nghề Manulife",
+      "order": 7
     },
     {
       "id": "su-kien-thu-sau-25-12",
@@ -54,7 +62,8 @@
       "status_line": "Xác nhận Thứ Sáu 25/12 VẪN DIỄN RA bình thường. Lặp Thứ Sáu hàng tuần, trừ ngày lễ (loại trừ 01/01/2027 → kỳ kế tiếp 08/01/2027). Thứ Tư hàng tuần xuất vinh danh & làm slide.",
       "date": "2026-12-25",
       "phase": "preparing",
-      "health": "on_track"
+      "health": "on_track",
+      "order": 8
     },
     {
       "id": "su-kien-cs-13-12",
@@ -62,7 +71,8 @@
       "status_line": "Anh Sơn đã trả trước toàn bộ 29.000.000đ. Đang đợi công ty TT cho NCC rồi vendor hoàn lại 29.000.000đ cho anh Sơn.",
       "date": "2026-12-13",
       "phase": "wrapping",
-      "health": "on_track"
+      "health": "on_track",
+      "order": 9
     }
   ],
   "items": [
@@ -522,6 +532,17 @@
       "note": "Phối hợp với UCM về việc phân bổ tệp khách hàng mồ côi từ SCB về miền Trung (Central).",
       "created": "2026-12-22T08:52:49",
       "updated": "2026-12-22T08:52:49"
+    },
+    {
+      "id": "m43",
+      "stream": "bao-cao-van-hanh",
+      "title": "Gửi lại biên bản xác nhận chuyến đi Đà Lạt cho mọi người",
+      "status": "todo",
+      "prio": "high",
+      "due": "2026-12-24",
+      "note": "Gửi lại biên bản xác nhận chuyến đi Đà Lạt 19/12 cho mọi người (Toàn note 23/12).",
+      "created": "2026-12-23T22:42:50",
+      "updated": "2026-12-23T22:42:50"
     }
   ]
 }

@@ -3,7 +3,7 @@
     "name": "Manulife Work",
     "note": "So viec Manulife cua Toan. Nguon su that (source of truth) cho moi dau muc viec Manulife. Sua qua mw.py; board.html duoc build lai sau moi thay doi.",
     "created": "2026-12-17T15:30:00",
-    "updated": "2026-12-23T22:47:18"
+    "updated": "2026-12-24T07:16:54"
   },
   "streams": [
     {
@@ -73,6 +73,14 @@
       "phase": "wrapping",
       "health": "on_track",
       "order": 9
+    },
+    {
+      "id": "thi-dua-tu-thang-1",
+      "name": "Thi đua từ tháng 1",
+      "status_line": "Đang tìm hiểu quy trình thiết kế thi đua bên Manulife; chưa chốt cơ chế và quy trình.",
+      "phase": "planning",
+      "health": "on_track",
+      "objective": "Thiết kế chương trình thi đua từ tháng 1: từ ngày 10 đến 20 có hoạt động 18 triệu FYP thưởng 1 suất ăn nhà hàng 300.000đ (tiệc tất niên?)"
     }
   ],
   "items": [
@@ -543,6 +551,61 @@
       "note": "Gửi lại biên bản xác nhận chuyến đi Đà Lạt 19/12 cho mọi người (Toàn note 23/12).",
       "created": "2026-12-23T22:42:50",
       "updated": "2026-12-23T22:42:50"
+    },
+    {
+      "id": "m44",
+      "stream": "thi-dua-tu-thang-1",
+      "title": "Hỏi quy trình thiết kế thi đua tháng 1 bên Manulife (từ 10-20, hoạt động 18 triệu FYP thưởng suất ăn 300.000đ)",
+      "status": "todo",
+      "prio": "high",
+      "due": "2026-12-26",
+      "note": "Toàn note 24/12: thiết kế thi đua từ tháng 1 trở đi, từ ngày 10 tới ngày 20 phải có 1 hoạt động 18 triệu FYP thì thưởng 1 suất ăn ở nhà hàng 300.000đ (để tiệc tất niên hay sao ấy). Cần hỏi quy trình làm bên Manulife.",
+      "created": "2026-12-24T07:16:44",
+      "updated": "2026-12-24T07:16:44"
+    },
+    {
+      "id": "m45",
+      "stream": "bao-cao-van-hanh",
+      "title": "Khai báo sự kiện ngày 28/12 sắp tới",
+      "status": "todo",
+      "prio": "high",
+      "due": "2026-12-26",
+      "note": "Toàn note 24/12: kiểm tra xem đã có việc khai báo sự kiện cho ngày 28/12 sắp tới chưa; Work chưa có đầu mục này.",
+      "created": "2026-12-24T07:16:52",
+      "updated": "2026-12-24T07:16:52"
+    },
+    {
+      "id": "m46",
+      "stream": "bao-cao-van-hanh",
+      "title": "Đi ăn với bộ phận Tài chính",
+      "status": "todo",
+      "prio": "medium",
+      "due": null,
+      "note": "Toàn note 24/12: đi ăn với bộ phận Tài chính (nghe là 'bộ thả chính').",
+      "created": "2026-12-24T07:16:52",
+      "updated": "2026-12-24T07:16:52"
+    },
+    {
+      "id": "m47",
+      "stream": "bao-cao-van-hanh",
+      "title": "Đi ăn với staff",
+      "status": "todo",
+      "prio": "medium",
+      "due": null,
+      "note": "Toàn note 24/12: đi ăn với staff.",
+      "created": "2026-12-24T07:16:53",
+      "updated": "2026-12-24T07:16:53"
+    },
+    {
+      "id": "m48",
+      "stream": "ngan-sach-kho-qua",
+      "title": "Follow-up tất cả khoản thanh toán & dự án chưa được thanh toán",
+      "status": "todo",
+      "prio": "high",
+      "due": "2026-12-26",
+      "note": "Toàn note 24/12: follow-up lại tất cả khoản thanh toán và dự án thanh toán hiện chưa được thanh toán. Đang chờ: COP 20/12 b1 1.500.000đ chờ công ty TT trực tiếp 3.000.000đ cho NCC và hoàn 1.500.000đ anh Sơn; CS 22/12 b3 Coco Green còn ~7.440.000đ (tổng 15tr, anh Sơn ứng 7.56tr), b4 Top Show Event chưa có giá, b5 Ban nhạc 14.000.000đ, b6 In ấn 140.000đ; CS 13/12 b8 29.000.000đ anh Sơn ứng chờ công ty TT hoàn.",
+      "created": "2026-12-24T07:16:54",
+      "updated": "2026-12-24T07:16:54"
     }
   ]
 }

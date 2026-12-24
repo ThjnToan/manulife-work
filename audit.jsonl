@@ -79,3 +79,10 @@
 {"ts": "2026-12-23T22:47:18", "actor": "ui", "action": "stream reorder", "detail": "su-kien-cs-13-12 su-kien-thu-sau-25-12 thu-vien dao-tao mba tuyen-dung bao-cao-van-hanh ngan-sach-kho-qua su-kien-cs-22-12 su-kien-cop-20-12"}
 {"ts": "2026-12-23T22:47:18", "actor": "ui", "action": "stream reorder", "detail": "su-kien-cop-20-12 su-kien-cs-22-12 ngan-sach-kho-qua bao-cao-van-hanh tuyen-dung mba dao-tao thu-vien su-kien-thu-sau-25-12 su-kien-cs-13-12"}
 {"ts": "2026-12-23T22:47:18", "actor": "ui", "action": "stream edit", "detail": "su-kien-cop-20-12 pinned"}
+{"ts": "2026-12-24T07:16:43", "actor": "cli", "action": "stream add", "detail": "thi-dua-tu-thang-1 Thi đua từ tháng 1"}
+{"ts": "2026-12-24T07:16:44", "actor": "cli", "action": "stream edit", "detail": "thi-dua-tu-thang-1 phase=planning, health=on_track, objective, status_line"}
+{"ts": "2026-12-24T07:16:44", "actor": "cli", "action": "add", "detail": "m44 [Thi đua từ tháng 1] Hỏi quy trình thiết kế thi đua tháng 1 bên Manulife (từ 10-20, hoạt động 18 triệu FYP thưởng suất ăn 300.000đ)"}
+{"ts": "2026-12-24T07:16:52", "actor": "cli", "action": "add", "detail": "m45 [Báo cáo & vận hành] Khai báo sự kiện ngày 28/12 sắp tới"}
+{"ts": "2026-12-24T07:16:52", "actor": "cli", "action": "add", "detail": "m46 [Báo cáo & vận hành] Đi ăn với bộ phận Tài chính"}
+{"ts": "2026-12-24T07:16:53", "actor": "cli", "action": "add", "detail": "m47 [Báo cáo & vận hành] Đi ăn với staff"}
+{"ts": "2026-12-24T07:16:54", "actor": "cli", "action": "add", "detail": "m48 [Ngân sách & kho quà] Follow-up tất cả khoản thanh toán & dự án chưa được thanh toán"}
